@@ -1,2 +1,2 @@
-# Preserve exact compiler output for certificate replay.
-docs/lf-verification/m2-results/sink-pass/certificate/model.rebeca -whitespace
+# Preserve historical study artifacts byte for byte, including generated whitespace.
+docs/lf-verification/m4-data/** -text -whitespace

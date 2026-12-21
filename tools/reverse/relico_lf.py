@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import xml.etree.ElementTree as ET
 
 from lf_frontend import ParseError, parse
@@ -22,6 +23,28 @@ BIN = ROOT / ".lake/build/bin"
 
 def write_json(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
+
+
+def file_hash(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_manifest(out, source, jar, tick_ns, verdict):
+    files = ["program.json", "source-map.json", "config.json", "query.json",
+             "model.rebeca", "model.property", "raw-target.json",
+             "bisim-certificate.json", "rmc-complete/statespace.xml",
+             "rmc-complete/complete.property", "rmc-complete/result.xml", "source.lf",
+             "reference.json", "report.json", "rmc/result.xml", "rmc/statespace.xml"]
+    if verdict == "assertion failed":
+        files.append("witness.json")
+    shutil.copyfile(source, out / "source.lf")
+    write_json(out / "manifest.json", {
+        "schema": 2, "tickNs": tick_ns, "sourceLabel": str(source),
+        "files": {f: file_hash(out / f) for f in files},
+        "rmcJarSha256": file_hash(jar),
+        "patchSha256": file_hash(ROOT / "tools/reverse/RmcTimedListenerPatch.java"),
+        "trust": "Hashes detect changes relative to this manifest; they do not authenticate RMC execution."
+    })
 
 
 def run_logged(cmd, cwd, log, timeout, env):
@@ -82,7 +105,8 @@ def certify_translation(out, java, program, timeout, env):
     verdict = ET.parse(full/"result.xml").findtext("./checked-property/result")
     if verdict != "satisfied":
         raise RuntimeError(f"complete RMC graph has verdict {verdict!r}")
-    write_json(out/"raw-target.json", raw_target(full/"statespace.xml", program))
+    config = json.loads((out / "config.json").read_text())
+    write_json(out/"raw-target.json", raw_target(full/"statespace.xml", program, config))
     run_logged([BIN / "relico-lf-explore",
                 out/"program.json", out/"config.json", out/"source-graph.json"],
                ROOT, out/"source-explore.log", timeout, env)
@@ -175,52 +199,56 @@ def decode_graph(path, reference, program, meta, query, verdict):
                 "referenceFirings": len(expected)}
 
     if verdict == "assertion failed":
-        result = ET.parse(path.parent / "result.xml").getroot()
-        trace = result.findall("./counter-example-trace/state")
-        # RMC's counterexample IDs can differ from exported graph IDs on merged
-        # paths. Read the embedded states in trace order.
-        trace_states = [s for s in trace if s.findall("rebec")]
-        fired = []
-        previous = {}
-        for node in trace_states:
-            current = owner_vars(node)
-            for variables in current.values():
-                if "lastR" not in variables:
-                    continue
-                marker = tuple(variables[k] for k in ("lastT", "lastM", "lastR"))
-                owner = next(k for k, v in current.items() if v is variables)
-                if marker[2] != "-1" and previous.get(owner) != marker:
-                    fired.append(tuple(map(int, marker)))
-                previous[owner] = marker
-        last = trace_states[-1]
-        rid = query["reaction"]
-        owner = program["reactions"][rid]["owner"]
-        rebec = next(r for r in last.findall("rebec") if r.attrib["name"] == f"a{owner}")
-        messages = [m.text or "" for m in rebec.findall("./queue/message")]
-        pending = [re.fullmatch(rf"react{rid}\((\d+),\s*(\d+)\)", m) for m in messages]
-        pending = [m for m in pending if m]
-        if not pending:
-            raise RuntimeError("assertion source is not the queried reaction; possible backend fault")
-        final = (int(pending[0][1]), int(pending[0][2]), rid)
-        if final not in expected:
-            raise RuntimeError("failed reaction absent from reference")
-        fired.append(final)
-        if len(set(fired)) != len(fired) or any(ev not in expected for ev in fired):
-            raise RuntimeError("counterexample firing sequence does not replay")
-        snap = next(s for s in reference["snapshots"]
-                    if s["tag"] == {"time": final[0], "micro": final[1]})
-        commits = [store for rid, store in snap["commits"] if rid == query["reaction"]]
-        if len(commits) != 1:
-            raise RuntimeError("queried reaction has no unique reference commit")
-        actual = dict(commits[0])[query["state"]]
-        if actual == query["expected"]:
-            raise RuntimeError("counterexample does not reproduce in reference")
-        return {"traceComparison": "replayed", "firings": [
-            {"time": t, "micro": m, "reaction": meta["reactions"][str(r)]["name"],
-             "sourceLine": meta["reactions"][str(r)]["line"]} for t, m, r in fired],
-            "state": meta["states"][str(query["state"])], "actual": actual,
-            "expected": query["expected"], "finalReactionInferredFromQueue": True}
+        # The query trace may end with a queued message rather than its
+        # execution. Obtain an actual path from the complete graph below.
+        return {"traceComparison": "pending complete-graph witness"}
     raise RuntimeError(f"RMC returned {verdict!r}, which is not a safety verdict")
+
+
+def violating_path(raw, program, query, meta):
+    """Find a reachable raw commit with a failing value, retaining every edge.
+
+    This witnesses the extracted graph, whose fidelity to RMC remains trusted.
+    The separate Lean correspondence check concerns the normalized systems.
+    """
+    outgoing = defaultdict(list)
+    for index, edge in enumerate(raw):
+        outgoing[edge["src"]].append((index, edge))
+    todo = deque([0])
+    previous = {0: None}
+    while todo:
+        src = todo.popleft()
+        for index, edge in outgoing[src]:
+            commit = edge.get("commit")
+            if commit and commit["reaction"] == query["reaction"]:
+                values = dict(commit["states"])
+                if query["state"] not in values:
+                    raise RuntimeError("queried state missing from raw commit")
+                actual = values[query["state"]]
+                if actual != query["expected"]:
+                    path = [(index, edge)]
+                    at = src
+                    while previous[at] is not None:
+                        parent, ix, e = previous[at]
+                        path.append((ix, e))
+                        at = parent
+                    path.reverse()
+                    firings = []
+                    for _, e in path:
+                        c = e.get("commit")
+                        if c:
+                            r = meta["reactions"][str(c["reaction"])]
+                            firings.append({**c["tag"], "reaction": r["name"],
+                                            "sourceLine": r["line"]})
+                    return {"traceComparison": "complete raw graph path",
+                            "edges": [i for i, _ in path], "firings": firings,
+                            "state": meta["states"][str(query["state"])],
+                            "actual": actual, "expected": query["expected"]}
+            dst = edge["dst"]
+            if dst not in previous:
+                previous[dst] = (src, index, edge)
+                todo.append(dst)
+    raise RuntimeError("no reachable violating raw commit")
 
 
 def main():
@@ -249,6 +277,8 @@ def main():
         env["JAVA_HOME"] = str(java17)
         env["PATH"] = str(java17 / "bin") + os.pathsep + env["PATH"]
     try:
+        started = time.perf_counter()
+        timings = {}
         program, meta = parse(args.source.read_text(), str(args.source), args.tick_ns)
         owner, index = args.on.rsplit(":", 1)
         matches = [int(k) for k, r in meta["reactions"].items()
@@ -270,22 +300,32 @@ def main():
         write_json(out / "source-map.json", meta)
         write_json(out / "config.json", config)
         write_json(out / "query.json", query)
+        timings["frontendSeconds"] = time.perf_counter() - started
+        phase = time.perf_counter()
         targets = ["Relico.Reverse.Rebeca"]
         if args.verify:
             targets += ["relico-lf-explore", "relico-lf-explore-target", "relico-lf-check-bisim"]
         run_logged(["lake", "build", *targets], ROOT, out/"lean-build.log", args.timeout, env)
+        timings["buildSeconds"] = time.perf_counter() - phase
+        phase = time.perf_counter()
         run_logged(["lake", "env", "lean", "--run", "tools/reverse/Main.lean",
                     out/"program.json", out/"config.json", out/"query.json", out],
                    ROOT, out/"translation.log", args.timeout, env)
+        timings["translationAndReferenceSeconds"] = time.perf_counter() - phase
         report = {"status": "translated", "query": query, "bounds": config,
                   "sourceSha256": hashlib.sha256(args.source.read_bytes()).hexdigest(),
                   "querySemantics": "state immediately after each named reaction",
                   "originalPropertiesTranslated": False,
                   "translationValidation": "not run"}
         reference = json.loads((out/"reference.json").read_text())
+        count = sum(s["fired"].count(query["reaction"]) for s in reference["snapshots"])
+        report["referenceQueryFirings"] = count
+        report["referenceQueryVacuous"] = count == 0
+        report["referenceCountScope"] = "one source execution within the horizon"
         if reference["stop"] == "fuelExhausted":
             raise RuntimeError("reference execution exhausted fuel")
         if args.verify:
+            phase = time.perf_counter()
             rmc = out / "rmc"; rmc.mkdir()
             jar = args.rmc_jar.resolve()
             java = prepare_rmc(out, jar, args.timeout, env)
@@ -298,18 +338,26 @@ def main():
             run_logged(["c++", *cpp, "-w", "-o", rmc/"checker"], rmc, rmc/"compile.log", args.timeout, env)
             run_logged([rmc/"checker", "-o", rmc/"result.xml"], rmc, rmc/"verify.log", args.timeout, env)
             verdict = ET.parse(rmc/"result.xml").findtext("./checked-property/result")
+            timings["rmcQuerySeconds"] = time.perf_counter() - phase
             report.update(verdict=verdict, evidence=decode_graph(rmc/"statespace.xml", reference,
                                                                 program, meta, query, verdict))
+            phase = time.perf_counter()
             safe = certify_translation(out, java, program, args.timeout, env)
+            timings["certificationSeconds"] = time.perf_counter() - phase
             if safe != (verdict == "satisfied"):
                 raise RuntimeError("RMC verdict disagrees with the certified tag observations")
             report["translationValidation"] = "bounded weak bisimulation certified"
             report["certifiedTargetSafety"] = safe
             report["rmcJarSha256"] = hashlib.sha256(jar.read_bytes()).hexdigest()
             if verdict == "assertion failed":
+                raw = json.loads((out / "raw-target.json").read_text())
+                report["evidence"] = violating_path(raw, program, query, meta)
                 write_json(out / "witness.json", report["evidence"])
             report["status"] = "checked"
+        report["timings"] = timings
         write_json(out/"report.json", report)
+        if args.verify:
+            write_manifest(out, args.source, jar, args.tick_ns, verdict)
         print(json.dumps(report, indent=2))
         return 0
     except (ParseError, ValueError, KeyError, OSError, RuntimeError, subprocess.TimeoutExpired, ET.ParseError) as e:

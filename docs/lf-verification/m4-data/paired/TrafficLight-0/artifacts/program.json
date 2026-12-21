@@ -1,0 +1,704 @@
+{
+  "owners": [
+    0,
+    1
+  ],
+  "states": [
+    {
+      "id": 0,
+      "owner": 0,
+      "initial": {
+        "int": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "id": 1,
+      "owner": 0,
+      "initial": {
+        "int": {
+          "n": 0
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": 0,
+      "owner": 0,
+      "ty": "int"
+    }
+  ],
+  "outputs": [
+    {
+      "id": 1,
+      "owner": 0,
+      "ty": "int"
+    },
+    {
+      "id": 2,
+      "owner": 0,
+      "ty": "int"
+    },
+    {
+      "id": 3,
+      "owner": 0,
+      "ty": "int"
+    },
+    {
+      "id": 4,
+      "owner": 1,
+      "ty": "int"
+    }
+  ],
+  "actions": [
+    {
+      "id": 0,
+      "owner": 0,
+      "minDelay": 0,
+      "payload": null
+    },
+    {
+      "id": 1,
+      "owner": 0,
+      "minDelay": 0,
+      "payload": null,
+      "timerOffset": 0,
+      "timerPeriod": 1
+    },
+    {
+      "id": 2,
+      "owner": 1,
+      "minDelay": 0,
+      "payload": null,
+      "timerOffset": 1,
+      "timerPeriod": 10
+    }
+  ],
+  "reactions": [
+    {
+      "id": 0,
+      "owner": 0,
+      "triggers": [
+        "startup"
+      ],
+      "reads": [],
+      "writes": [],
+      "locals": [],
+      "body": {
+        "seq": {
+          "a": {
+            "stateSet": {
+              "id": 1,
+              "e": {
+                "lit": {
+                  "v": {
+                    "int": {
+                      "n": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "b": {
+            "seq": {
+              "a": {
+                "stateSet": {
+                  "id": 0,
+                  "e": {
+                    "lit": {
+                      "v": {
+                        "int": {
+                          "n": 58
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "b": "skip"
+            }
+          }
+        }
+      },
+      "actionReads": [],
+      "schedules": []
+    },
+    {
+      "id": 1,
+      "owner": 0,
+      "triggers": [
+        {
+          "action": {
+            "id": 1
+          }
+        }
+      ],
+      "reads": [
+        0
+      ],
+      "writes": [
+        1,
+        2,
+        3
+      ],
+      "locals": [],
+      "body": {
+        "seq": {
+          "a": {
+            "ite": {
+              "cond": {
+                "bin": {
+                  "op": "eq",
+                  "a": {
+                    "state": {
+                      "id": 1
+                    }
+                  },
+                  "b": {
+                    "lit": {
+                      "v": {
+                        "int": {
+                          "n": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "yes": {
+                "seq": {
+                  "a": {
+                    "ite": {
+                      "cond": {
+                        "bin": {
+                          "op": "le",
+                          "a": {
+                            "lit": {
+                              "v": {
+                                "int": {
+                                  "n": 60
+                                }
+                              }
+                            }
+                          },
+                          "b": {
+                            "state": {
+                              "id": 0
+                            }
+                          }
+                        }
+                      },
+                      "yes": {
+                        "seq": {
+                          "a": {
+                            "emit": {
+                              "id": 2,
+                              "e": {
+                                "lit": {
+                                  "v": {
+                                    "int": {
+                                      "n": 1
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "b": {
+                            "seq": {
+                              "a": {
+                                "schedule": {
+                                  "id": 0,
+                                  "offset": 0,
+                                  "value": null
+                                }
+                              },
+                              "b": "skip"
+                            }
+                          }
+                        }
+                      },
+                      "no": {
+                        "seq": {
+                          "a": {
+                            "stateSet": {
+                              "id": 0,
+                              "e": {
+                                "bin": {
+                                  "op": "add",
+                                  "a": {
+                                    "state": {
+                                      "id": 0
+                                    }
+                                  },
+                                  "b": {
+                                    "lit": {
+                                      "v": {
+                                        "int": {
+                                          "n": 1
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "b": "skip"
+                        }
+                      }
+                    }
+                  },
+                  "b": "skip"
+                }
+              },
+              "no": {
+                "ite": {
+                  "cond": {
+                    "bin": {
+                      "op": "eq",
+                      "a": {
+                        "state": {
+                          "id": 1
+                        }
+                      },
+                      "b": {
+                        "lit": {
+                          "v": {
+                            "int": {
+                              "n": 1
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "yes": {
+                    "seq": {
+                      "a": {
+                        "ite": {
+                          "cond": {
+                            "present": {
+                              "id": 0
+                            }
+                          },
+                          "yes": {
+                            "seq": {
+                              "a": {
+                                "ite": {
+                                  "cond": {
+                                    "bin": {
+                                      "op": "le",
+                                      "a": {
+                                        "lit": {
+                                          "v": {
+                                            "int": {
+                                              "n": 60
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "b": {
+                                        "state": {
+                                          "id": 0
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "yes": {
+                                    "seq": {
+                                      "a": {
+                                        "emit": {
+                                          "id": 3,
+                                          "e": {
+                                            "lit": {
+                                              "v": {
+                                                "int": {
+                                                  "n": 1
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "b": {
+                                        "seq": {
+                                          "a": {
+                                            "schedule": {
+                                              "id": 0,
+                                              "offset": 0,
+                                              "value": null
+                                            }
+                                          },
+                                          "b": "skip"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "no": {
+                                    "seq": {
+                                      "a": {
+                                        "stateSet": {
+                                          "id": 0,
+                                          "e": {
+                                            "bin": {
+                                              "op": "add",
+                                              "a": {
+                                                "state": {
+                                                  "id": 0
+                                                }
+                                              },
+                                              "b": {
+                                                "lit": {
+                                                  "v": {
+                                                    "int": {
+                                                      "n": 1
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "b": "skip"
+                                    }
+                                  }
+                                }
+                              },
+                              "b": "skip"
+                            }
+                          },
+                          "no": {
+                            "seq": {
+                              "a": {
+                                "stateSet": {
+                                  "id": 0,
+                                  "e": {
+                                    "bin": {
+                                      "op": "add",
+                                      "a": {
+                                        "state": {
+                                          "id": 0
+                                        }
+                                      },
+                                      "b": {
+                                        "lit": {
+                                          "v": {
+                                            "int": {
+                                              "n": 1
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "b": "skip"
+                            }
+                          }
+                        }
+                      },
+                      "b": "skip"
+                    }
+                  },
+                  "no": {
+                    "ite": {
+                      "cond": {
+                        "bin": {
+                          "op": "eq",
+                          "a": {
+                            "state": {
+                              "id": 1
+                            }
+                          },
+                          "b": {
+                            "lit": {
+                              "v": {
+                                "int": {
+                                  "n": 2
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "yes": {
+                        "seq": {
+                          "a": {
+                            "ite": {
+                              "cond": {
+                                "bin": {
+                                  "op": "le",
+                                  "a": {
+                                    "lit": {
+                                      "v": {
+                                        "int": {
+                                          "n": 5
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "b": {
+                                    "state": {
+                                      "id": 0
+                                    }
+                                  }
+                                }
+                              },
+                              "yes": {
+                                "seq": {
+                                  "a": {
+                                    "emit": {
+                                      "id": 1,
+                                      "e": {
+                                        "lit": {
+                                          "v": {
+                                            "int": {
+                                              "n": 1
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "b": {
+                                    "seq": {
+                                      "a": {
+                                        "schedule": {
+                                          "id": 0,
+                                          "offset": 0,
+                                          "value": null
+                                        }
+                                      },
+                                      "b": "skip"
+                                    }
+                                  }
+                                }
+                              },
+                              "no": {
+                                "seq": {
+                                  "a": {
+                                    "stateSet": {
+                                      "id": 0,
+                                      "e": {
+                                        "bin": {
+                                          "op": "add",
+                                          "a": {
+                                            "state": {
+                                              "id": 0
+                                            }
+                                          },
+                                          "b": {
+                                            "lit": {
+                                              "v": {
+                                                "int": {
+                                                  "n": 1
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "b": "skip"
+                                }
+                              }
+                            }
+                          },
+                          "b": "skip"
+                        }
+                      },
+                      "no": {
+                        "seq": {
+                          "a": {
+                            "ite": {
+                              "cond": {
+                                "bin": {
+                                  "op": "le",
+                                  "a": {
+                                    "lit": {
+                                      "v": {
+                                        "int": {
+                                          "n": 60
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "b": {
+                                    "state": {
+                                      "id": 0
+                                    }
+                                  }
+                                }
+                              },
+                              "yes": {
+                                "seq": {
+                                  "a": {
+                                    "emit": {
+                                      "id": 3,
+                                      "e": {
+                                        "lit": {
+                                          "v": {
+                                            "int": {
+                                              "n": 1
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "b": {
+                                    "seq": {
+                                      "a": {
+                                        "schedule": {
+                                          "id": 0,
+                                          "offset": 0,
+                                          "value": null
+                                        }
+                                      },
+                                      "b": "skip"
+                                    }
+                                  }
+                                }
+                              },
+                              "no": {
+                                "seq": {
+                                  "a": {
+                                    "stateSet": {
+                                      "id": 0,
+                                      "e": {
+                                        "bin": {
+                                          "op": "add",
+                                          "a": {
+                                            "state": {
+                                              "id": 0
+                                            }
+                                          },
+                                          "b": {
+                                            "lit": {
+                                              "v": {
+                                                "int": {
+                                                  "n": 1
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "b": "skip"
+                                }
+                              }
+                            }
+                          },
+                          "b": "skip"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "b": "skip"
+        }
+      },
+      "actionReads": [
+        1
+      ],
+      "schedules": [
+        0
+      ]
+    },
+    {
+      "id": 2,
+      "owner": 0,
+      "triggers": [
+        {
+          "action": {
+            "id": 0
+          }
+        }
+      ],
+      "reads": [],
+      "writes": [],
+      "locals": [],
+      "body": {
+        "seq": {
+          "a": {
+            "stateSet": {
+              "id": 0,
+              "e": {
+                "lit": {
+                  "v": {
+                    "int": {
+                      "n": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "b": "skip"
+        }
+      },
+      "actionReads": [
+        0
+      ],
+      "schedules": []
+    },
+    {
+      "id": 3,
+      "owner": 1,
+      "triggers": [
+        {
+          "action": {
+            "id": 2
+          }
+        }
+      ],
+      "reads": [],
+      "writes": [
+        4
+      ],
+      "locals": [],
+      "body": {
+        "seq": {
+          "a": {
+            "emit": {
+              "id": 4,
+              "e": {
+                "lit": {
+                  "v": {
+                    "int": {
+                      "n": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "b": "skip"
+        }
+      },
+      "actionReads": [
+        2
+      ],
+      "schedules": []
+    }
+  ],
+  "connections": [
+    {
+      "output": 4,
+      "input": 0,
+      "delay": null
+    }
+  ]
+}

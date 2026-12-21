@@ -1,0 +1,11 @@
+{
+  "sourceSha256": "6319720faeca093198fba52e595822f003b568e626474e5e537b24152519a851",
+  "query": [
+    "s:0",
+    "s.sum",
+    3
+  ],
+  "tickNs": 1000000000,
+  "horizon": 1,
+  "lfSpec": "G[0, 1 sec]((TrainDoor2_s_reaction_1) ==> (TrainDoor2_s_sum == 3))"
+}

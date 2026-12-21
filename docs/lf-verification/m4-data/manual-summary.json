@@ -1,0 +1,196 @@
+[
+  {
+    "source": "benchmarks/src/ADASModel.lf",
+    "property": "rebeca/ADASModel/src/ADASModel.property",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/AircraftDoor.lf",
+    "property": "rebeca/AircraftDoor/src/AircraftDoor.property",
+    "alignment": "unreviewed",
+    "modelSha256": "435d7ade457ea325921b3f46e7cd56484d3e2658364042231e90cc9ff9392eca",
+    "propertySha256": "93e65e47046e77505350c8acf4dac54a8b703ea5fecf6ffa1cfbedd093534514",
+    "generation": {
+      "status": "completed",
+      "exitCode": 0,
+      "wallSeconds": 1.6679606559991953,
+      "peakRssKiB": 195684
+    },
+    "compilation": {
+      "status": "completed",
+      "exitCode": 0,
+      "wallSeconds": 5.8279158789991925,
+      "peakRssKiB": 115620
+    },
+    "verification": {
+      "status": "completed",
+      "exitCode": 0,
+      "wallSeconds": 0.5152039639997383,
+      "peakRssKiB": 921384
+    },
+    "verdict": "deadlock",
+    "status": "checked"
+  },
+  {
+    "source": "benchmarks/src/Alarm.lf",
+    "property": "rebeca/Alarm/src/Alarm.property",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/CoopSchedule.lf",
+    "property": "rebeca/CoopSchedule/src/CoopSchedule.property",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/Election.lf",
+    "property": "rebeca/Election/src/Election2.property",
+    "alignment": "unreviewed",
+    "modelSha256": "ed34f70aae662c67d0105ebb30e7998c295d5219575dbaa2568d0e453b5ee4a1",
+    "propertySha256": "0832799303d7d0c3fa7acaa097eaacc8fd8e311ab28e2ceef82c3f5fe7b09bc4",
+    "generation": {
+      "status": "completed",
+      "exitCode": 0,
+      "wallSeconds": 1.4760322780002753,
+      "peakRssKiB": 188028
+    },
+    "compilation": {
+      "status": "completed",
+      "exitCode": 0,
+      "wallSeconds": 4.975841483001204,
+      "peakRssKiB": 115308
+    },
+    "verification": {
+      "status": "completed",
+      "exitCode": 0,
+      "wallSeconds": 0.21456469199983985,
+      "peakRssKiB": 396916
+    },
+    "verdict": "satisfied",
+    "status": "checked"
+  },
+  {
+    "source": "benchmarks/src/Election2.lf",
+    "property": "rebeca/Election/src/Election2.property",
+    "alignment": "unreviewed",
+    "status": "shared-candidate"
+  },
+  {
+    "source": "benchmarks/src/Elevator.lf",
+    "property": "rebeca/Elevator/src/Elevator.property",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/Factorial.lf",
+    "property": "",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/Fibonacci.lf",
+    "property": "",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/PingPong.lf",
+    "property": "rebeca/PingPong/src/PingPong.property",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/Pipe.lf",
+    "property": "",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/ProcessMsg.lf",
+    "property": "",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/ProcessSync.lf",
+    "property": "",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/Railroad.lf",
+    "property": "rebeca/Railroad/src/Railroad.property",
+    "alignment": "unreviewed",
+    "modelSha256": "187b8bae01d2a1a7b791e573ad0bf15d5682ebc67c61b6469f62fcf332648d83",
+    "propertySha256": "1524a262c9627b76b7dd02068f374425aede0c0caf3ad3bfd2a3de051832c4c4",
+    "generation": {
+      "status": "completed",
+      "exitCode": 0,
+      "wallSeconds": 1.3670392720014206,
+      "peakRssKiB": 183268
+    },
+    "status": "generation-error"
+  },
+  {
+    "source": "benchmarks/src/Ring.lf",
+    "property": "",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/RoadsideUnit.lf",
+    "property": "",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/SafeSend.lf",
+    "property": "",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/Subway.lf",
+    "property": "",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/Thermostat.lf",
+    "property": "",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/TrafficLight.lf",
+    "property": "",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/TrainDoor.lf",
+    "property": "rebeca/TrainDoor/src/TrainDoor.property",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/TrainDoor2.lf",
+    "property": "rebeca/TrainDoor2/src/TrainDoor2.property",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/TrainDoorFeedback.lf",
+    "property": "rebeca/TrainDoorFeedback/src/TrainDoorFeedback.property",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  },
+  {
+    "source": "benchmarks/src/UnsafeSend.lf",
+    "property": "",
+    "alignment": "unreviewed",
+    "status": "missing-or-empty"
+  }
+]

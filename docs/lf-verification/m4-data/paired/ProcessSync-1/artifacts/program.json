@@ -1,0 +1,78 @@
+{
+  "owners": [
+    0
+  ],
+  "states": [
+    {
+      "id": 0,
+      "owner": 0,
+      "initial": {
+        "int": {
+          "n": 0
+        }
+      }
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "actions": [
+    {
+      "id": 0,
+      "owner": 0,
+      "minDelay": 0,
+      "payload": null,
+      "timerOffset": 0,
+      "timerPeriod": 1
+    }
+  ],
+  "reactions": [
+    {
+      "id": 0,
+      "owner": 0,
+      "triggers": [
+        {
+          "action": {
+            "id": 0
+          }
+        }
+      ],
+      "reads": [],
+      "writes": [],
+      "locals": [],
+      "body": {
+        "seq": {
+          "a": {
+            "stateSet": {
+              "id": 0,
+              "e": {
+                "bin": {
+                  "op": "add",
+                  "a": {
+                    "state": {
+                      "id": 0
+                    }
+                  },
+                  "b": {
+                    "lit": {
+                      "v": {
+                        "int": {
+                          "n": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "b": "skip"
+        }
+      },
+      "actionReads": [
+        0
+      ],
+      "schedules": []
+    }
+  ],
+  "connections": []
+}

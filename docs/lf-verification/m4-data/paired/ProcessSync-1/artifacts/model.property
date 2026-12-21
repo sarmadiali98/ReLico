@@ -1,0 +1,5 @@
+property {
+    Assertion {
+        Safety: a0.fault == 0 && a0.bad == 0;
+    }
+}

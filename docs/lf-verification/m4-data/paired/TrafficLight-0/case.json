@@ -1,0 +1,11 @@
+{
+  "sourceSha256": "5746ce54e2510a4ce52c80dff0f19a8015d1539e935e38df2af1b947aa4d40d1",
+  "query": [
+    "t:1",
+    "t._mode",
+    0
+  ],
+  "tickNs": 1000000000,
+  "horizon": 3,
+  "lfSpec": "G[0, 3 sec]((TrafficLight_t_reaction_2) ==> (TrafficLight_t__mode == 0))"
+}

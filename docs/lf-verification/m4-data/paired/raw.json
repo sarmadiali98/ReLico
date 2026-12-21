@@ -1,0 +1,950 @@
+[
+  {
+    "case": "TrainDoor2-3",
+    "tool": "lf-verifier",
+    "repetition": -1,
+    "warmup": true,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 7.396890534999329,
+    "peakRssKiB": 759724,
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-3",
+    "tool": "lf-runtime",
+    "repetition": -1,
+    "warmup": true,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.0035945109993917868,
+    "peakRssKiB": 1928,
+    "observations": [
+      [
+        1000000000,
+        0,
+        3
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-3",
+    "tool": "rmc",
+    "repetition": -1,
+    "warmup": true,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 22.444912172999466,
+    "peakRssKiB": 1576380,
+    "modelBytes": 5209,
+    "queryCppBytes": 167033,
+    "states": 13,
+    "transitions": 14,
+    "phaseSeconds": {
+      "frontendSeconds": 0.0013456479991873493,
+      "buildSeconds": 0.16441089099862438,
+      "translationAndReferenceSeconds": 0.9662770780014398,
+      "rmcQuerySeconds": 11.62553292099983,
+      "certificationSeconds": 9.467934666001383
+    },
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-3",
+    "tool": "rmc",
+    "repetition": 0,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 23.145680634999735,
+    "peakRssKiB": 1577440,
+    "modelBytes": 5209,
+    "queryCppBytes": 167033,
+    "states": 13,
+    "transitions": 14,
+    "phaseSeconds": {
+      "frontendSeconds": 0.001578498999151634,
+      "buildSeconds": 0.16458862500076066,
+      "translationAndReferenceSeconds": 0.9663995129994873,
+      "rmcQuerySeconds": 12.19984385999851,
+      "certificationSeconds": 9.59586480300095
+    },
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-3",
+    "tool": "lf-verifier",
+    "repetition": 0,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 7.6916239820002374,
+    "peakRssKiB": 759800,
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-3",
+    "tool": "lf-runtime",
+    "repetition": 0,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.0035222980004618876,
+    "peakRssKiB": 1960,
+    "observations": [
+      [
+        1000000000,
+        0,
+        3
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-3",
+    "tool": "lf-verifier",
+    "repetition": 1,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 7.840926656999727,
+    "peakRssKiB": 1031716,
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-3",
+    "tool": "rmc",
+    "repetition": 1,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 22.59963895799956,
+    "peakRssKiB": 1578408,
+    "modelBytes": 5209,
+    "queryCppBytes": 167033,
+    "states": 13,
+    "transitions": 14,
+    "phaseSeconds": {
+      "frontendSeconds": 0.0013838359991495963,
+      "buildSeconds": 0.16431470200041076,
+      "translationAndReferenceSeconds": 0.9161427449998882,
+      "rmcQuerySeconds": 11.751535038998554,
+      "certificationSeconds": 9.56609183799992
+    },
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-3",
+    "tool": "lf-runtime",
+    "repetition": 1,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.003614244000345934,
+    "peakRssKiB": 1928,
+    "observations": [
+      [
+        1000000000,
+        0,
+        3
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-3",
+    "tool": "lf-verifier",
+    "repetition": 2,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 7.69268654500047,
+    "peakRssKiB": 781704,
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-3",
+    "tool": "lf-runtime",
+    "repetition": 2,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.003582044000722817,
+    "peakRssKiB": 1824,
+    "observations": [
+      [
+        1000000000,
+        0,
+        3
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-3",
+    "tool": "rmc",
+    "repetition": 2,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 23.045267546000105,
+    "peakRssKiB": 1578716,
+    "modelBytes": 5209,
+    "queryCppBytes": 167033,
+    "states": 13,
+    "transitions": 14,
+    "phaseSeconds": {
+      "frontendSeconds": 0.001525236999441404,
+      "buildSeconds": 0.164375715999995,
+      "translationAndReferenceSeconds": 0.9664478949998738,
+      "rmcQuerySeconds": 11.665881783001169,
+      "certificationSeconds": 10.03409071600072
+    },
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-4",
+    "tool": "lf-verifier",
+    "repetition": -1,
+    "warmup": true,
+    "status": "completed",
+    "exitCode": 1,
+    "wallSeconds": 7.958678531998885,
+    "peakRssKiB": 982664,
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-4",
+    "tool": "lf-runtime",
+    "repetition": -1,
+    "warmup": true,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.0035470010006974917,
+    "peakRssKiB": 1904,
+    "observations": [
+      [
+        1000000000,
+        0,
+        3
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-4",
+    "tool": "rmc",
+    "repetition": -1,
+    "warmup": true,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 23.02998766500059,
+    "peakRssKiB": 1579884,
+    "modelBytes": 5209,
+    "queryCppBytes": 167033,
+    "states": 13,
+    "transitions": 14,
+    "phaseSeconds": {
+      "frontendSeconds": 0.0016615940003248397,
+      "buildSeconds": 0.16446295999958238,
+      "translationAndReferenceSeconds": 0.9663162409997312,
+      "rmcQuerySeconds": 11.924752389999412,
+      "certificationSeconds": 9.78218041099899
+    },
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-4",
+    "tool": "lf-runtime",
+    "repetition": 0,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.0036358970010041958,
+    "peakRssKiB": 1824,
+    "observations": [
+      [
+        1000000000,
+        0,
+        3
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-4",
+    "tool": "lf-verifier",
+    "repetition": 0,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 1,
+    "wallSeconds": 7.803071229000125,
+    "peakRssKiB": 869048,
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-4",
+    "tool": "rmc",
+    "repetition": 0,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 22.560416469999836,
+    "peakRssKiB": 1579100,
+    "modelBytes": 5209,
+    "queryCppBytes": 167033,
+    "states": 13,
+    "transitions": 14,
+    "phaseSeconds": {
+      "frontendSeconds": 0.0015279720009857556,
+      "buildSeconds": 0.1646578830004728,
+      "translationAndReferenceSeconds": 0.9666173009991326,
+      "rmcQuerySeconds": 11.632814608999979,
+      "certificationSeconds": 9.578811856999891
+    },
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-4",
+    "tool": "lf-verifier",
+    "repetition": 1,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 1,
+    "wallSeconds": 7.893680300001506,
+    "peakRssKiB": 998800,
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-4",
+    "tool": "rmc",
+    "repetition": 1,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 22.451054368999394,
+    "peakRssKiB": 1580176,
+    "modelBytes": 5209,
+    "queryCppBytes": 167033,
+    "states": 13,
+    "transitions": 14,
+    "phaseSeconds": {
+      "frontendSeconds": 0.0016244810012722155,
+      "buildSeconds": 0.16456561599989072,
+      "translationAndReferenceSeconds": 0.9161374790000991,
+      "rmcQuerySeconds": 11.673256975000186,
+      "certificationSeconds": 9.477924672000881
+    },
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-4",
+    "tool": "lf-runtime",
+    "repetition": 1,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.003771824000068591,
+    "peakRssKiB": 1956,
+    "observations": [
+      [
+        1000000000,
+        0,
+        3
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-4",
+    "tool": "lf-verifier",
+    "repetition": 2,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 1,
+    "wallSeconds": 8.195103385000039,
+    "peakRssKiB": 996676,
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-4",
+    "tool": "rmc",
+    "repetition": 2,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 22.648057137999785,
+    "peakRssKiB": 1576056,
+    "modelBytes": 5209,
+    "queryCppBytes": 167033,
+    "states": 13,
+    "transitions": 14,
+    "phaseSeconds": {
+      "frontendSeconds": 0.001386308000292047,
+      "buildSeconds": 0.1645384280000144,
+      "translationAndReferenceSeconds": 0.9161169859999063,
+      "rmcQuerySeconds": 11.718835163999756,
+      "certificationSeconds": 9.630865357999937
+    },
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "TrainDoor2-4",
+    "tool": "lf-runtime",
+    "repetition": 2,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.0035480330006976146,
+    "peakRssKiB": 1944,
+    "observations": [
+      [
+        1000000000,
+        0,
+        3
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "ProcessSync-1",
+    "tool": "lf-runtime",
+    "repetition": -1,
+    "warmup": true,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.0018284029993083095,
+    "peakRssKiB": 1460,
+    "observations": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        3
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "ProcessSync-1",
+    "tool": "lf-verifier",
+    "repetition": -1,
+    "warmup": true,
+    "status": "completed",
+    "exitCode": 1,
+    "wallSeconds": 4.525243527999919,
+    "peakRssKiB": 213964,
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "ProcessSync-1",
+    "tool": "rmc",
+    "repetition": -1,
+    "warmup": true,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 18.478664434000166,
+    "peakRssKiB": 1576732,
+    "modelBytes": 1395,
+    "queryCppBytes": 100562,
+    "states": 10,
+    "transitions": 10,
+    "phaseSeconds": {
+      "frontendSeconds": 0.0007745759994577384,
+      "buildSeconds": 0.16448126300019794,
+      "translationAndReferenceSeconds": 0.9161161270003504,
+      "rmcQuerySeconds": 9.550899719000881,
+      "certificationSeconds": 7.627585885998997
+    },
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "ProcessSync-1",
+    "tool": "lf-runtime",
+    "repetition": 0,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.0026051529985124944,
+    "peakRssKiB": 1524,
+    "observations": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        3
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "ProcessSync-1",
+    "tool": "lf-verifier",
+    "repetition": 0,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 1,
+    "wallSeconds": 4.939806807999048,
+    "peakRssKiB": 218168,
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "ProcessSync-1",
+    "tool": "rmc",
+    "repetition": 0,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 18.95264756600045,
+    "peakRssKiB": 1576688,
+    "modelBytes": 1395,
+    "queryCppBytes": 100562,
+    "states": 10,
+    "transitions": 10,
+    "phaseSeconds": {
+      "frontendSeconds": 0.0007446950003213715,
+      "buildSeconds": 0.16434968099929392,
+      "translationAndReferenceSeconds": 0.9661667199998192,
+      "rmcQuerySeconds": 9.959574048998547,
+      "certificationSeconds": 7.655298982999739
+    },
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "ProcessSync-1",
+    "tool": "rmc",
+    "repetition": 1,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 18.921923833999244,
+    "peakRssKiB": 1578808,
+    "modelBytes": 1395,
+    "queryCppBytes": 100562,
+    "states": 10,
+    "transitions": 10,
+    "phaseSeconds": {
+      "frontendSeconds": 0.0008337889994436409,
+      "buildSeconds": 0.1646575840004516,
+      "translationAndReferenceSeconds": 0.9162389140001324,
+      "rmcQuerySeconds": 9.967744153998865,
+      "certificationSeconds": 7.6541359959992405
+    },
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "ProcessSync-1",
+    "tool": "lf-verifier",
+    "repetition": 1,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 1,
+    "wallSeconds": 4.72605159700106,
+    "peakRssKiB": 213332,
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "ProcessSync-1",
+    "tool": "lf-runtime",
+    "repetition": 1,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.0014899170000717277,
+    "peakRssKiB": 1568,
+    "observations": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        3
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "ProcessSync-1",
+    "tool": "lf-verifier",
+    "repetition": 2,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 1,
+    "wallSeconds": 4.739727006000976,
+    "peakRssKiB": 214716,
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "ProcessSync-1",
+    "tool": "lf-runtime",
+    "repetition": 2,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.0036953700000594836,
+    "peakRssKiB": 1496,
+    "observations": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        3
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "ProcessSync-1",
+    "tool": "rmc",
+    "repetition": 2,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 18.970856560001266,
+    "peakRssKiB": 1579440,
+    "modelBytes": 1395,
+    "queryCppBytes": 100562,
+    "states": 10,
+    "transitions": 10,
+    "phaseSeconds": {
+      "frontendSeconds": 0.0009459679986321134,
+      "buildSeconds": 0.16457059100139304,
+      "translationAndReferenceSeconds": 1.0165499470003851,
+      "rmcQuerySeconds": 9.86922814999889,
+      "certificationSeconds": 7.70807454900023
+    },
+    "verdict": "assertion failed",
+    "aligned": true
+  },
+  {
+    "case": "TrafficLight-0",
+    "tool": "lf-runtime",
+    "repetition": -1,
+    "warmup": true,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.003503584999634768,
+    "peakRssKiB": 1832,
+    "observations": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1000000000,
+        0,
+        0
+      ],
+      [
+        2000000000,
+        0,
+        0
+      ],
+      [
+        3000000000,
+        0,
+        0
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "TrafficLight-0",
+    "tool": "lf-verifier",
+    "repetition": -1,
+    "warmup": true,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 13.210821904000113,
+    "peakRssKiB": 1956796,
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrafficLight-0",
+    "tool": "rmc",
+    "repetition": -1,
+    "warmup": true,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 21.568208548998882,
+    "peakRssKiB": 1582172,
+    "modelBytes": 34146,
+    "queryCppBytes": 188776,
+    "states": 23,
+    "transitions": 25,
+    "phaseSeconds": {
+      "frontendSeconds": 0.0027696510005625896,
+      "buildSeconds": 0.16458415300076012,
+      "translationAndReferenceSeconds": 0.9666114800002106,
+      "rmcQuerySeconds": 11.186670062999838,
+      "certificationSeconds": 9.068709241999386
+    },
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrafficLight-0",
+    "tool": "lf-runtime",
+    "repetition": 0,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.0037323449996620184,
+    "peakRssKiB": 1844,
+    "observations": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1000000000,
+        0,
+        0
+      ],
+      [
+        2000000000,
+        0,
+        0
+      ],
+      [
+        3000000000,
+        0,
+        0
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "TrafficLight-0",
+    "tool": "lf-verifier",
+    "repetition": 0,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 12.110661559998334,
+    "peakRssKiB": 1912084,
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrafficLight-0",
+    "tool": "rmc",
+    "repetition": 0,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 21.823001647999263,
+    "peakRssKiB": 1578824,
+    "modelBytes": 34146,
+    "queryCppBytes": 188776,
+    "states": 23,
+    "transitions": 25,
+    "phaseSeconds": {
+      "frontendSeconds": 0.0026886010000453098,
+      "buildSeconds": 0.1646543910010223,
+      "translationAndReferenceSeconds": 0.9664857970001322,
+      "rmcQuerySeconds": 11.362638535001679,
+      "certificationSeconds": 9.135305554000297
+    },
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrafficLight-0",
+    "tool": "lf-verifier",
+    "repetition": 1,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 13.406920897999953,
+    "peakRssKiB": 1994984,
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrafficLight-0",
+    "tool": "rmc",
+    "repetition": 1,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 21.755312000999766,
+    "peakRssKiB": 1581308,
+    "modelBytes": 34146,
+    "queryCppBytes": 188776,
+    "states": 23,
+    "transitions": 25,
+    "phaseSeconds": {
+      "frontendSeconds": 0.0025524930006213253,
+      "buildSeconds": 0.16468177200113132,
+      "translationAndReferenceSeconds": 0.9663936800006923,
+      "rmcQuerySeconds": 11.271489992999705,
+      "certificationSeconds": 9.134892759999275
+    },
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrafficLight-0",
+    "tool": "lf-runtime",
+    "repetition": 1,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.0036752119995071553,
+    "peakRssKiB": 1696,
+    "observations": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1000000000,
+        0,
+        0
+      ],
+      [
+        2000000000,
+        0,
+        0
+      ],
+      [
+        3000000000,
+        0,
+        0
+      ]
+    ],
+    "aligned": true
+  },
+  {
+    "case": "TrafficLight-0",
+    "tool": "lf-verifier",
+    "repetition": 2,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 12.902632413999527,
+    "peakRssKiB": 2023112,
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrafficLight-0",
+    "tool": "rmc",
+    "repetition": 2,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 21.687625520000438,
+    "peakRssKiB": 1579372,
+    "modelBytes": 34146,
+    "queryCppBytes": 188776,
+    "states": 23,
+    "transitions": 25,
+    "phaseSeconds": {
+      "frontendSeconds": 0.002532397000322817,
+      "buildSeconds": 0.16474899700006063,
+      "translationAndReferenceSeconds": 0.9664049250004609,
+      "rmcQuerySeconds": 11.513997885998833,
+      "certificationSeconds": 8.82366297199951
+    },
+    "verdict": "satisfied",
+    "aligned": true
+  },
+  {
+    "case": "TrafficLight-0",
+    "tool": "lf-runtime",
+    "repetition": 2,
+    "warmup": false,
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 0.003585366999686812,
+    "peakRssKiB": 1696,
+    "observations": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1000000000,
+        0,
+        0
+      ],
+      [
+        2000000000,
+        0,
+        0
+      ],
+      [
+        3000000000,
+        0,
+        0
+      ]
+    ],
+    "aligned": true
+  }
+]

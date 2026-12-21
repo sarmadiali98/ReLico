@@ -1,0 +1,269 @@
+reactiveclass R0(16) {
+    knownrebecs {
+        R1 a1;
+        R2 a2;
+        R3 a3;
+    }
+    statevars {
+        int active;
+        int fault;
+        int bad;
+        int lastT;
+        int lastM;
+        int lastR;
+        int q0;
+    }
+    R0() {
+        active = -1;
+        fault = 0;
+        bad = 0;
+        lastT = -1;
+        lastM = -1;
+        lastR = -1;
+        q0 = 0;
+        self.boot(0, 0) after(0);
+    }
+    @priority(1) msgsrv boot(int t, int m) {
+        if (active != (t * 4 + m)) {
+            active = (t * 4 + m);
+            q0 = 0;
+        }
+        
+        if (q0 == 0) {
+            q0 = 1;
+            self.react0(t, m) after(0);
+        }
+    }
+    @priority(2) msgsrv react0(int t, int m) {
+        if (active != (t * 4 + m)) {
+            fault = 1;
+        }
+        
+        
+        if (t + 1 <= 1) {
+            a1.in2(1, t + 1, 0) after(4 - m);
+        }
+        
+        
+        if (t + 1 <= 1) {
+            a2.in4(2, t + 1, 0) after(4 - m);
+        }
+        
+        lastT = t;
+        lastM = m;
+        lastR = 0;
+    }
+}
+reactiveclass R1(16) {
+    knownrebecs {
+        R0 a0;
+        R2 a2;
+        R3 a3;
+    }
+    statevars {
+        int active;
+        int fault;
+        int bad;
+        int lastT;
+        int lastM;
+        int lastR;
+        int s0;
+        int p2; int v2;
+        int q1;
+    }
+    R1() {
+        active = -1;
+        fault = 0;
+        bad = 0;
+        lastT = -1;
+        lastM = -1;
+        lastR = -1;
+        s0 = 0;
+        p2 = 0;
+        v2 = 0;
+        q1 = 0;
+    }
+    @priority(1) msgsrv in2(int v, int t, int m) {
+        if (active != (t * 4 + m)) {
+            active = (t * 4 + m);
+            p2 = 0;
+            q1 = 0;
+        }
+        v2 = v;
+        p2 = 1;
+        if (q1 == 0) {
+            q1 = 1;
+            self.react1(t, m) after(0);
+        }
+    }
+    @priority(3) msgsrv react1(int t, int m) {
+        if (active != (t * 4 + m)) {
+            fault = 1;
+        }
+        if (p2 == 0) {
+            fault = 1;
+        }
+        s0 = v2;
+        
+        
+        a3.in6(s0, t, m) after(0);
+        
+        lastT = t;
+        lastM = m;
+        lastR = 1;
+    }
+}
+reactiveclass R2(16) {
+    knownrebecs {
+        R0 a0;
+        R1 a1;
+        R3 a3;
+    }
+    statevars {
+        int active;
+        int fault;
+        int bad;
+        int lastT;
+        int lastM;
+        int lastR;
+        int s1;
+        int p4; int v4;
+        int q2;
+    }
+    R2() {
+        active = -1;
+        fault = 0;
+        bad = 0;
+        lastT = -1;
+        lastM = -1;
+        lastR = -1;
+        s1 = 0;
+        p4 = 0;
+        v4 = 0;
+        q2 = 0;
+    }
+    @priority(1) msgsrv in4(int v, int t, int m) {
+        if (active != (t * 4 + m)) {
+            active = (t * 4 + m);
+            p4 = 0;
+            q2 = 0;
+        }
+        v4 = v;
+        p4 = 1;
+        if (q2 == 0) {
+            q2 = 1;
+            self.react2(t, m) after(0);
+        }
+    }
+    @priority(4) msgsrv react2(int t, int m) {
+        if (active != (t * 4 + m)) {
+            fault = 1;
+        }
+        if (p4 == 0) {
+            fault = 1;
+        }
+        s1 = v4;
+        
+        
+        a3.in7(s1, t, m) after(0);
+        
+        lastT = t;
+        lastM = m;
+        lastR = 2;
+    }
+}
+reactiveclass R3(16) {
+    knownrebecs {
+        R0 a0;
+        R1 a1;
+        R2 a2;
+    }
+    statevars {
+        int active;
+        int fault;
+        int bad;
+        int lastT;
+        int lastM;
+        int lastR;
+        int s2;
+        int p6; int v6;
+        int p7; int v7;
+        int q3;
+    }
+    R3() {
+        active = -1;
+        fault = 0;
+        bad = 0;
+        lastT = -1;
+        lastM = -1;
+        lastR = -1;
+        s2 = 0;
+        p6 = 0;
+        v6 = 0;
+        p7 = 0;
+        v7 = 0;
+        q3 = 0;
+    }
+    @priority(1) msgsrv in6(int v, int t, int m) {
+        if (active != (t * 4 + m)) {
+            active = (t * 4 + m);
+            p6 = 0;
+            p7 = 0;
+            q3 = 0;
+        }
+        v6 = v;
+        p6 = 1;
+        if (q3 == 0) {
+            q3 = 1;
+            self.react3(t, m) after(0);
+        }
+    }
+    @priority(1) msgsrv in7(int v, int t, int m) {
+        if (active != (t * 4 + m)) {
+            active = (t * 4 + m);
+            p6 = 0;
+            p7 = 0;
+            q3 = 0;
+        }
+        v7 = v;
+        p7 = 1;
+        if (q3 == 0) {
+            q3 = 1;
+            self.react3(t, m) after(0);
+        }
+    }
+    @priority(5) msgsrv react3(int t, int m) {
+        if (active != (t * 4 + m)) {
+            fault = 1;
+        }
+        if (p6 == 0) {
+            fault = 1;
+        }
+        if (p7 == 0) {
+            fault = 1;
+        }
+        s2 = (v6 + v7);
+        
+        lastT = t;
+        lastM = m;
+        lastR = 3;
+        if (s2 != 3) {
+            bad = 1;
+        }
+    }
+}
+reactiveclass HorizonKeeper(2) {
+    HorizonKeeper() {
+        self.spin() after(8);
+    }
+    @priority(1) msgsrv spin() {
+        self.spin() after(0);
+    }
+}
+main {
+    @priority(1) R0 a0(a1, a2, a3):();
+    @priority(2) R1 a1(a0, a2, a3):();
+    @priority(3) R2 a2(a0, a1, a3):();
+    @priority(4) R3 a3(a0, a1, a2):();
+    @priority(5) HorizonKeeper keeper():();
+}

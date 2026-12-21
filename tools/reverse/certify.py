@@ -10,36 +10,87 @@ import re
 import xml.etree.ElementTree as ET
 
 
-def raw_target(path, program):
+def raw_target(path, program, config):
     root = ET.parse(path).getroot()
     nodes = root.findall("state")
     if not nodes:
         raise ValueError("empty RMC state space")
+    if nodes[0].attrib["id"] != "1_0":
+        raise ValueError("unexpected RMC initial state identifier")
     ids = {n.attrib["id"]: i for i, n in enumerate(nodes)}
+    if len(ids) != len(nodes):
+        raise ValueError("duplicate RMC state identifier")
     variables = []
+    clocks = []
+    queues = []
+    expected_actors = {f"a{owner}" for owner in program.get("owners", [])} | {"keeper"}
     for node in nodes:
         owners = {}
+        now = set()
+        queue = {}
         for actor in node.findall("rebec"):
+            clock = actor.findtext("now")
+            if clock is None:
+                raise ValueError("missing RMC actor clock")
+            now.add(int(clock))
             fields = {v.attrib["name"].split(".", 1)[-1]: (v.text or "").strip()
                       for v in actor.findall("./statevariables/variable")}
+            if actor.attrib["name"] != "keeper" and "fault" not in fields:
+                raise ValueError("missing RMC fault field")
             if fields.get("fault", "0") != "0":
                 raise ValueError("RMC reached a backend fault")
             owners[actor.attrib["name"]] = fields
+            queue[actor.attrib["name"]] = [
+                ((m.text or "").strip(), m.attrib) for m in actor.findall("./queue/message")]
+        if "owners" in program and set(owners) != expected_actors:
+            raise ValueError("unexpected or missing RMC actors")
+        if len(now) != 1:
+            raise ValueError("inconsistent RMC actor clocks")
+        clocks.append(now.pop())
         variables.append(owners)
+        queues.append(queue)
     edges = []
     for edge in root.findall("transition"):
         src = ids[edge.attrib["source"]]
         dst = ids[edge.attrib["destination"]]
+        time_edge = edge.find("time")
+        delta = clocks[dst] - clocks[src]
+        if edge.attrib.get("shift", "0") != "0":
+            raise ValueError("unsupported RMC time shift")
+        if "executionTime" in edge.attrib and int(edge.attrib["executionTime"]) != clocks[src]:
+            raise ValueError("RMC execution time disagrees with actor clock")
+        if time_edge is not None:
+            if delta <= 0 or delta != int(time_edge.attrib["value"]):
+                raise ValueError("RMC time edge disagrees with actor clocks")
+        elif delta != 0:
+            raise ValueError("RMC message edge changes actor clocks")
         msg = edge.find("messageserver")
         title = msg.attrib.get("title", "") if msg is not None else ""
+        if msg is not None:
+            owner = msg.attrib.get("owner")
+            if owner not in queues[src]:
+                raise ValueError("unknown message owner")
+            eligible = [(text, attrs) for text, attrs in queues[src][owner]
+                        if text.split("(", 1)[0] == title.lower()
+                        and attrs.get("sender") == msg.attrib.get("sender")
+                        and int(attrs.get("arrival", "-1")) == clocks[src]]
+            if not eligible:
+                raise ValueError("dispatched message absent from eligible source queue")
         commit = None
         match = re.fullmatch(r"REACT(\d+)", title)
         if match:
             rid = int(match[1])
             owner = program["reactions"][rid]["owner"]
+            if msg.attrib.get("owner") != f"a{owner}":
+                raise ValueError("reaction dispatch owner mismatch")
             fields = variables[dst][f"a{owner}"]
             if int(fields["lastR"]) != rid:
                 raise ValueError("reaction commit marker mismatch")
+            time, micro = int(fields["lastT"]), int(fields["lastM"])
+            if not (0 <= micro < config["radix"] and 0 <= time <= config["horizon"]):
+                raise ValueError("reaction tag outside configured bounds")
+            if time * config["radix"] + micro != clocks[dst]:
+                raise ValueError("reaction tag disagrees with RMC clock")
             values = []
             for state in program["states"]:
                 if state["owner"] != owner:
@@ -52,12 +103,24 @@ def raw_target(path, program):
                 else:
                     raise ValueError(f"unknown boolean representation {value}")
                 values.append([state["id"], v])
-            commit = {"tag": {"time": int(fields["lastT"]), "micro": int(fields["lastM"])},
+            commit = {"tag": {"time": time, "micro": micro},
                       "reaction": rid, "states": values}
         elif title and not re.fullmatch(r"BOOT|IN\d+|ACT\d+|SPIN", title):
             raise ValueError(f"unknown RMC message server {title!r}")
         elif not title and edge.find("time") is None:
             raise ValueError("unknown RMC transition")
+        if title == "SPIN":
+            boundary = (config["horizon"] + 1) * config["radix"]
+            if (msg.attrib.get("owner") != "keeper" or src != dst or clocks[src] != boundary
+                    or "keeper" not in queues[src]):
+                raise ValueError("invalid keeper boundary or owner")
+            pending = queues[src]
+            if any(messages for actor, messages in pending.items() if actor != "keeper"):
+                raise ValueError("pending actor work at keeper boundary")
+            keeper = pending["keeper"]
+            if (len(keeper) != 1 or keeper[0][0] != "spin()" or
+                    int(keeper[0][1].get("arrival", "-1")) != boundary):
+                raise ValueError("invalid keeper queue")
         edges.append({"src": src, "dst": dst, "spin": title == "SPIN", "commit": commit})
     return edges
 

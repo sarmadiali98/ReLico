@@ -1,0 +1,9 @@
+{
+  "reaction": 1,
+  "state": 1,
+  "expected": {
+    "int": {
+      "n": 0
+    }
+  }
+}

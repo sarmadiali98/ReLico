@@ -1,0 +1,5 @@
+case,rmc,lfVerifier,nativeAligned,nativeRuns
+ProcessSync-1,assertion failed,assertion failed,3,3
+TrafficLight-0,satisfied,satisfied,3,3
+TrainDoor2-3,satisfied,satisfied,3,3
+TrainDoor2-4,assertion failed,assertion failed,3,3

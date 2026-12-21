@@ -1,0 +1,87 @@
+{
+  "ratios": [
+    {
+      "case": "ProcessSync-1",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 3.836718378401025
+    },
+    {
+      "case": "ProcessSync-1",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 4.003748889666428
+    },
+    {
+      "case": "ProcessSync-1",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 4.002520933374904
+    },
+    {
+      "case": "TrafficLight-0",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 1.8019661056404144
+    },
+    {
+      "case": "TrafficLight-0",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 1.6226926500510066
+    },
+    {
+      "case": "TrafficLight-0",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 1.680868277427564
+    },
+    {
+      "case": "TrainDoor2-3",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 3.0092059478160564
+    },
+    {
+      "case": "TrainDoor2-3",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 2.8822663374646518
+    },
+    {
+      "case": "TrainDoor2-3",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 2.9957372383744643
+    },
+    {
+      "case": "TrainDoor2-4",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 2.8912226747532457
+    },
+    {
+      "case": "TrainDoor2-4",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 2.8441808530040302
+    },
+    {
+      "case": "TrainDoor2-4",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 2.7636084713041944
+    }
+  ],
+  "summary": [
+    {
+      "case": "ProcessSync-1",
+      "median": 4.002520933374904,
+      "iqr": 0.0835152556327019
+    },
+    {
+      "case": "TrafficLight-0",
+      "median": 1.680868277427564,
+      "iqr": 0.08963672779470411
+    },
+    {
+      "case": "TrainDoor2-3",
+      "median": 2.9957372383744643,
+      "iqr": 0.06346980517570211
+    },
+    {
+      "case": "TrainDoor2-4",
+      "median": 2.8441808530040302,
+      "iqr": 0.06380710172452542
+    }
+  ],
+  "excluded": []
+}

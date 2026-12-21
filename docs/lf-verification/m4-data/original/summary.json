@@ -1,0 +1,218 @@
+[
+  {
+    "source": "ADASModel.lf",
+    "sha256": "22495f207b6d7c0b6a340e88bd2e73f460f35e767cd40a2cabc78b9bacac5989",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 2.454401171000427,
+    "peakRssKiB": 183408
+  },
+  {
+    "source": "AircraftDoor.lf",
+    "sha256": "a6f71e0be2e664c6a9f9793dde717fb5dee91670f9cc944ee73228e79ce79d3f",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 2.500869045001309,
+    "peakRssKiB": 181856
+  },
+  {
+    "source": "Alarm.lf",
+    "sha256": "6721e9506aa65655a2a68ec66f7e936cc566e20c66829e9a504dc14d4c98d0da",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 6.447588373999679,
+    "peakRssKiB": 210020
+  },
+  {
+    "source": "CoopSchedule.lf",
+    "sha256": "8a0f2d13031035bcff5743924d7e3d9aa359e858b1ff8e98a971bd4241bbc965",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 3.099403350999637,
+    "peakRssKiB": 192012
+  },
+  {
+    "source": "Election.lf",
+    "sha256": "faf9f487b8f3374ec121d5a6ae00c107f7bece869f8daa21f1513d545412abbf",
+    "verdict": "timeout",
+    "status": "timeout",
+    "exitCode": null,
+    "wallSeconds": 45.00155234799968,
+    "peakRssKiB": null
+  },
+  {
+    "source": "Election2.lf",
+    "sha256": "e25a3fa41ceea554a2e2beb0259710a1de071639ed8649fc0d77318929f6fa2b",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 3.3474205040001834,
+    "peakRssKiB": 149664
+  },
+  {
+    "source": "Elevator.lf",
+    "sha256": "1a6fc630d04479e1f3cfabfc91e17737f3cb2f9983d8c2f4e34accad6e3bad34",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 3.0994070420001663,
+    "peakRssKiB": 182568
+  },
+  {
+    "source": "Factorial.lf",
+    "sha256": "911e211e98db7a5f4c640ab2b0e7309837f9cb79def50d9d53134bb148082e16",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 2.899263143999633,
+    "peakRssKiB": 178656
+  },
+  {
+    "source": "Fibonacci.lf",
+    "sha256": "9c33a66cdb795c85d54d3957b5fa2674c9a70307b42cf48bb1317af46a66b157",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 2.9496510480003053,
+    "peakRssKiB": 186160
+  },
+  {
+    "source": "PingPong.lf",
+    "sha256": "bf961d29192b3a801bcecae3b6658e50329179bcf3bd1c747659e25f0f62a742",
+    "verdict": "assertion failed",
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 24.749159429999054,
+    "peakRssKiB": 2126932
+  },
+  {
+    "source": "Pipe.lf",
+    "sha256": "f2cc9d2ee35e579afde397e1c035e0e8dc14f23509c52139c39cb0f7d216e6b5",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 3.045798131999618,
+    "peakRssKiB": 152468
+  },
+  {
+    "source": "ProcessMsg.lf",
+    "sha256": "429a9398db265988e1258b3aed8d17de9e0e0e992fa7e75e87a3fae583db4310",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 3.049802458999693,
+    "peakRssKiB": 156664
+  },
+  {
+    "source": "ProcessSync.lf",
+    "sha256": "3ca46973d0726530d8f0a902fd4df39673bd68acae8245fd2b5c9d32b5846d5d",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 2.849199819000205,
+    "peakRssKiB": 151080
+  },
+  {
+    "source": "Railroad.lf",
+    "sha256": "3d46ffc75de140513b0b63ae5f1fae8ad95eec2fc52d0429575fd98aa101971b",
+    "verdict": "timeout",
+    "status": "timeout",
+    "exitCode": null,
+    "wallSeconds": 45.052435550000155,
+    "peakRssKiB": null
+  },
+  {
+    "source": "Ring.lf",
+    "sha256": "fa50c58c550506ee76d6745440c69ad37cf4b30f6257095b5aa345d9723a51ad",
+    "verdict": "satisfied",
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 34.59650207999948,
+    "peakRssKiB": 2034828
+  },
+  {
+    "source": "RoadsideUnit.lf",
+    "sha256": "0355fc91337f7fcff90226daa9770271babfce949330d05c205c92842fc04855",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 2.7961087730000145,
+    "peakRssKiB": 154048
+  },
+  {
+    "source": "SafeSend.lf",
+    "sha256": "1ff7b4b9b29495cd4e2f32f3e5cd6b4e64e9d022ed4da3bafb82b76b6e727eff",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 2.849560257000121,
+    "peakRssKiB": 188872
+  },
+  {
+    "source": "Subway.lf",
+    "sha256": "8f14603c825efb6f2b29095776d11d44069f81aff689a4d09a6c987bf6b25ddb",
+    "verdict": "timeout",
+    "status": "timeout",
+    "exitCode": null,
+    "wallSeconds": 45.00137169299887,
+    "peakRssKiB": null
+  },
+  {
+    "source": "Thermostat.lf",
+    "sha256": "a29f239da2902f78bd5a4dab4ae59fcb0305baff757fad988fda480e19e56c96",
+    "verdict": "satisfied",
+    "status": "completed",
+    "exitCode": 0,
+    "wallSeconds": 14.797315707999587,
+    "peakRssKiB": 2114128
+  },
+  {
+    "source": "TrafficLight.lf",
+    "sha256": "5746ce54e2510a4ce52c80dff0f19a8015d1539e935e38df2af1b947aa4d40d1",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 1.5174038950008253,
+    "peakRssKiB": 183972
+  },
+  {
+    "source": "TrainDoor.lf",
+    "sha256": "d29aa93b29c6363738a99dd6b0e047d354a568b944503937528477e806b6b378",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 3.3333876760007115,
+    "peakRssKiB": 200740
+  },
+  {
+    "source": "TrainDoor2.lf",
+    "sha256": "6319720faeca093198fba52e595822f003b568e626474e5e537b24152519a851",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 3.695032016999903,
+    "peakRssKiB": 222200
+  },
+  {
+    "source": "TrainDoorFeedback.lf",
+    "sha256": "d662c9b2ecaf7a8ef11846ade619e6b41e5f7788b90a29909c7550f9f72bb571",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 4.07335646699903,
+    "peakRssKiB": 383412
+  },
+  {
+    "source": "UnsafeSend.lf",
+    "sha256": "d6377981c25ffb8197b66fbbc704557bc4073f347f6d11ada64c91fbf59609bb",
+    "verdict": "tool-error",
+    "status": "exit-error",
+    "exitCode": 1,
+    "wallSeconds": 1.5176426489997539,
+    "peakRssKiB": 187376
+  }
+]

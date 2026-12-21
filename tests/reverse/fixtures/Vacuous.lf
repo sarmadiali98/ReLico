@@ -1,0 +1,8 @@
+target C
+reactor Worker {
+    state result:int = 0
+    timer later(2 nsec)
+    reaction(startup) {= self->result = 1; =}
+    reaction(later) {= self->result = 2; =}
+}
+main reactor Vacuous { w = new Worker() }

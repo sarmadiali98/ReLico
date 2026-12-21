@@ -1,0 +1,70 @@
+reactiveclass R0(16) {
+    
+    statevars {
+        int active;
+        int fault;
+        int bad;
+        int lastT;
+        int lastM;
+        int lastR;
+        int s0;
+        int ap0; boolean av0;
+        int q0;
+    }
+    R0() {
+        active = -1;
+        fault = 0;
+        bad = 0;
+        lastT = -1;
+        lastM = -1;
+        lastR = -1;
+        s0 = 0;
+        ap0 = 0;
+        av0 = false;
+        q0 = 0;
+        self.act0(true, 0, 0) after(0);
+    }
+    @priority(1) msgsrv act0(boolean v, int t, int m) {
+        if (active != (t * 4 + m)) {
+            active = (t * 4 + m);
+            ap0 = 0;
+            q0 = 0;
+        }
+        av0 = v;
+        ap0 = 1;
+        if (t + 1 <= 2) {
+            self.act0(true, t + 1, 0) after(4);
+        }
+        if (q0 == 0) {
+            q0 = 1;
+            self.react0(t, m) after(0);
+        }
+    }
+    @priority(2) msgsrv react0(int t, int m) {
+        if (active != (t * 4 + m)) {
+            fault = 1;
+        }
+        
+        
+        s0 = (s0 + 1);
+        
+        lastT = t;
+        lastM = m;
+        lastR = 0;
+        if (s0 != 1) {
+            bad = 1;
+        }
+    }
+}
+reactiveclass HorizonKeeper(2) {
+    HorizonKeeper() {
+        self.spin() after(12);
+    }
+    @priority(1) msgsrv spin() {
+        self.spin() after(0);
+    }
+}
+main {
+    @priority(1) R0 a0():();
+    @priority(2) HorizonKeeper keeper():();
+}

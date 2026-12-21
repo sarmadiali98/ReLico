@@ -1,8 +1,10 @@
 # Verifying Lingua Franca programs with Timed Rebeca
 
+Read the [M4.5 corrective report](m45-report.md) and [student writing guide](student-guide.md) for current guarantees and release blockers.
+
 **Research plan · baseline ReLico 6ac670cb25698734d4ac152b5b3d7cd78175a8c2**
 
-The [M3 report](m3-report.md) records the expanded fragment and the 24-file audit. The [M2 implementation and proof report](m2-report.md) records the executable compiler, bounded experiments, checked lemmas and remaining correspondence obligations. M2 establishes bounded per-artifact weak bisimulation against the RMC graph, conditional on the trusted toolchain boundary described there.
+The [M4 evaluation report](m4-report.md) records the clean-container study and its limits. The [M3 report](m3-report.md) records the expanded fragment and the 24-file audit. The [M2 implementation and proof report](m2-report.md) records the executable compiler, bounded experiments, checked lemmas and remaining correspondence obligations. M2 establishes bounded per-artifact weak bisimulation against the RMC graph, conditional on the trusted toolchain boundary described there.
 
 Given a supported LF program and a property, generate a Timed Rebeca model, run RMC, and return either a scoped safety result or a counterexample expressed in LF tags, reactions and source locations. Unsupported programs, unsupported properties and incomplete searches get separate outcomes. The sections below describe the research plan. The M2 report records the implemented bounded workflow and its limits. The [input inventory](corpus.csv) is available now.
 
@@ -119,13 +121,16 @@ The tutorial must supply the separate sink_sum query, show the original annotati
 
 ## 6. Milestones and paper handoff
 
+The current remaining work is tracked in the [remaining roadmap](remaining-roadmap.md). Historical milestone entries below retain their original scope.
+
 | Gate | Exit evidence |
 |---|---|
 | M0 · feasibility | Pin sources, run existing smoke tests, reproduce F76-style tie and train-door observations, confirm RMC witness extraction and termination semantics |
 | M1 · vertical slice | Unedited LF to emitted model for two train-door inputs, independent trace comparison, one passing and one failing custom invariant with replay |
 | M2 · proof core | Bounded per-artifact translation validation, weak bisimulation, progress and safety transfer are checked against the RMC graph. Toolchain assumptions remain explicit. See the [M2 report](m2-report.md). |
 | M3 · expansion | All 24 inputs reclassified. Bounded timers, explicit source lists and multiple potential output writers added with checks and tests. See the [M3 report](m3-report.md) for coverage and limits |
-| M4 · evaluation | Clean container run, reconciled mismatches, raw data, regenerated plots and explicit exclusions |
+| M4 · evaluation | [Bounded study](m4-report.md) completed with a clean container, raw measurements, plots and explicit exclusions |
+| M4.5 · correction | [Corrective report](m45-report.md) records completed fixes and open proof and evaluation obligations. |
 | M5 · release | Independent replication from a tagged checkout, archived artifact with checksums, paper claims linked to theorem or result rows |
 
 Run fast validation on pull requests with lake build, proof integrity checks, decoder tests and the two examples. Schedule the external-tool corpus separately. Before release rerun from empty caches and test the published commands on a second machine. Document external downloads and license limits.

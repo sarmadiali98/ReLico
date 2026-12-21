@@ -1,0 +1,9 @@
+target C
+reactor Worker {
+    state result:int = 0
+    reaction(startup) {=
+        // disabled assignment \
+        self->result = 7;
+    =}
+}
+main reactor Splice { w = new Worker() }

@@ -1,0 +1,21 @@
+target C
+reactor Worker {
+    state result:int = 0
+    timer tick(0)
+    timer other(0)
+    logical action a:int
+    logical action b:int
+    reaction(startup, tick, other) -> a {=
+        self->result = 1;
+        lf_schedule_int(a, 0, 2);
+        lf_schedule_int(a, 0, 3);
+    =}
+    reaction(a) -> b {=
+        self->result = self->result * 10 + a->value;
+        lf_schedule_int(b, 1, a->value);
+    =}
+    reaction(b) {=
+        self->result = self->result * 10 + b->value;
+    =}
+}
+main reactor Mixed { w = new Worker() }

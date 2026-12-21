@@ -131,6 +131,61 @@ theorem safetyCheck_sound {A : Type} {next : A → List (Option EventLabel × A)
 def CommitsSafe (q : SafetyQuery) (commits : List (Id × Store)) : Prop :=
   ∀ c ∈ commits, c.1 = q.reaction → lookup c.2 q.state = some q.expected
 
+-- Reflection requires coverage of every raw commit, including its queried
+-- value. This premise must be established for reachable commits separately.
+theorem commitsSafe_of_labelSafe (q : SafetyQuery) (raw published : List (Id × Store))
+    (coverage : ∀ c ∈ raw, c.1 = q.reaction →
+      ∃ d ∈ published, d.1 = c.1 ∧ lookup d.2 q.state = lookup c.2 q.state)
+    (safe : ∀ d ∈ published, d.1 = q.reaction →
+      lookup d.2 q.state = some q.expected) : CommitsSafe q raw := by
+  intro c hc hq
+  obtain ⟨d, hd, hi, hv⟩ := coverage c hc hq
+  exact hv.symm.trans (safe d hd (hi.trans hq))
+
+-- A raw commit is represented when its reaction is declared and its ID
+-- uniquely identifies it in the tag's commit list.
+theorem tagObservation_member (p : Program) (tag : Tag) (commits : List (Id × Store))
+    (c : Id × Store) (hc : c ∈ commits)
+    (unique : ∀ d ∈ commits, d.1 = c.1 → d = c)
+    (r : Reaction) (hr : r ∈ p.reactions) (hi : r.id = c.1) :
+    ∃ entries, tagObservation p tag commits = some (.snapshot tag entries) ∧
+      (r.id, localObservation p r c.2) ∈ entries := by
+  have found : (commits.find? (fun d => d.1 == r.id)) = some c := by
+    cases hf : commits.find? (fun d => d.1 == r.id) with
+    | none =>
+      have hn := List.find?_eq_none.mp hf c hc
+      simp [hi] at hn
+    | some d =>
+      have hd := List.mem_of_find?_eq_some hf
+      have hdtrue := List.find?_some hf
+      have hdid : d.1 = r.id := beq_iff_eq.mp hdtrue
+      have he : d.1 = c.1 := hdid.trans hi
+      exact congrArg some (unique d hd he)
+  let entries := p.reactions.filterMap fun a =>
+    (commits.find? (fun d => d.1 == a.id)).map fun d => (a.id, localObservation p a d.2)
+  have hm : (r.id, localObservation p r c.2) ∈ entries := by
+    exact List.mem_filterMap.mpr ⟨r, hr, by simp [found]⟩
+  have hn : entries.isEmpty = false := List.isEmpty_eq_false_iff.mpr (List.ne_nil_of_mem hm)
+  refine ⟨entries, ?_, hm⟩
+  change (if entries.isEmpty then none else some (EventLabel.snapshot tag entries)) = _
+  simp [hn]
+
+theorem commitsSafe_of_tagObservation (p : Program) (q : SafetyQuery) (tag : Tag)
+    (commits : List (Id × Store))
+    (unique : ∀ c ∈ commits, ∀ d ∈ commits, d.1 = c.1 → d = c)
+    (declared : ∀ c ∈ commits, c.1 = q.reaction →
+      ∃ r ∈ p.reactions, r.id = c.1 ∧
+        ∃ s ∈ p.states, s.id = q.state ∧ s.owner = r.owner)
+    (safe : ∀ l, tagObservation p tag commits = some l → LabelSafe q l) :
+    CommitsSafe q commits := by
+  intro c hc hq
+  obtain ⟨r, hr, hi, hs⟩ := declared c hc hq
+  obtain ⟨entries, he, hm⟩ := tagObservation_member p tag commits c hc (unique c hc) r hr hi
+  have hl := safe _ he
+  have hv := hl _ hm (hi.trans hq)
+  have ho := lookup_localFields r.owner q.state c.2 p.states hs
+  exact ho.symm.trans hv
+
 -- Normalizing the source's global stores preserves the queried local value.
 theorem tagObservation_safe (p : Program) (q : SafetyQuery) (tag : Tag)
     (commits : List (Id × Store))

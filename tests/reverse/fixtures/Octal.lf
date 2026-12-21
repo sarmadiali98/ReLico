@@ -1,0 +1,8 @@
+target C
+reactor Worker {
+    state result:int = 0
+    reaction(startup) {=
+        self->result = 010;
+    =}
+}
+main reactor Octal { w = new Worker() }

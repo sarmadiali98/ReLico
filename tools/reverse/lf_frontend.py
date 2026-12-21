@@ -7,8 +7,8 @@ import re
 
 TOKEN = re.compile(r'(?P<space>\s+)|(?P<comment>//[^\n]*|/\*.*?\*/)|'
                    r'(?P<code>\{=.*?=\})|(?P<string>"(?:\\.|[^"\\])*")|'
-                   r'(?P<word>[A-Za-z_][A-Za-z_0-9]*)|(?P<num>\d+)|'
-                   r'(?P<op>->|==|!=|<=|>=|&&|\|\||\+=|-=|[{}()\[\]:;,.@=+*<>!/-])', re.S)
+                   r'(?P<word>[A-Za-z_][A-Za-z_0-9]*)|(?P<num>[0-9]+)|'
+                   r'(?P<op>->|\+\+|--|==|!=|<=|>=|&&|\|\||\+=|-=|[{}()\[\]:;,.@=+*<>!/-])', re.S)
 UNITS = {"ns": 1, "nsec": 1, "nsecs": 1, "us": 1000, "usec": 1000,
          "ms": 10**6, "msec": 10**6, "sec": 10**9, "s": 10**9,
          "minute": 60*10**9, "min": 60*10**9}
@@ -101,6 +101,8 @@ def literal(t, typ):
     sign = -1 if t.accept("-") else 1
     if not t.peek().isdigit():
         t.fail("expected integer")
+    if len(t.peek()) > 1 and t.peek().startswith("0"):
+        t.fail("ambiguous leading-zero integer")
     return val(typ, sign * int(t.pop()))
 
 
@@ -122,9 +124,23 @@ OPS = {"||": (1, "or"), "&&": (2, "and"), "==": (3, "eq"), "!=": (3, "ne"),
 
 class Body:
     def __init__(self, text, label, symbols, tick):
+        # C performs line splicing before recognizing comments. Trigraphs
+        # can also introduce a backslash on compilers that enable them.
+        if "\\" in text or "??" in text:
+            raise ParseError(f"{label}: C escapes, line continuations and trigraphs are unsupported")
         self.t = Tokens(text, label)
         self.syms, self.tick = symbols, tick
         self.locals = {}
+        self.next_local = 0
+
+    def integer(self):
+        token = self.t.peek()
+        if not token.isascii() or not token.isdigit() or (len(token) > 1 and token[0] == "0"):
+            self.t.fail("only unambiguous decimal C integers are supported")
+        n = int(self.t.pop())
+        if n > 2147483647:
+            self.t.fail("C integer literal exceeds supported range")
+        return n
 
     def sym(self, name, kind):
         x = self.syms.get(name)
@@ -139,12 +155,12 @@ class Body:
         elif t.accept("-"):
             if not t.peek().isdigit():
                 t.fail("only negative integer literals are supported")
-            e = tag("lit", v=val("int", -int(t.pop())))
+            e = tag("lit", v=val("int", -self.integer()))
         elif t.accept("("):
             e = self.expr()
             t.expect(")")
         elif t.peek().isdigit():
-            e = tag("lit", v=val("int", int(t.pop())))
+            e = tag("lit", v=val("int", self.integer()))
         elif t.peek() in ("true", "false"):
             e = tag("lit", v=val("bool", t.pop() == "true"))
         else:
@@ -178,13 +194,18 @@ class Body:
 
     def block(self):
         self.t.expect("{")
+        outer = self.locals.copy()
         stmts = []
         while not self.t.accept("}"):
             stmts.append(self.stmt())
+        self.locals = outer
         return seq(stmts)
 
     def branch(self):
-        return self.block() if self.t.peek() == "{" else self.stmt()
+        outer = self.locals.copy()
+        result = self.block() if self.t.peek() == "{" else self.stmt()
+        self.locals = outer
+        return result
 
     def stmt(self):
         t = self.t
@@ -206,7 +227,7 @@ class Body:
             t.expect(",")
             if not t.peek().isdigit():
                 t.fail("schedule offset must be a constant in nanoseconds")
-            ns = int(t.pop())
+            ns = self.integer()
             if ns % self.tick:
                 t.fail("schedule offset is not an exact multiple of tick")
             value = None
@@ -218,10 +239,11 @@ class Body:
             typ = ty(t); name = t.name()
             if name in self.locals or name in self.syms:
                 t.fail("shadowed local")
-            ident = len(self.locals)
-            self.locals[name] = ident
+            ident = self.next_local
+            self.next_local += 1
             self.local_values.append([ident, val(typ, False if typ == "bool" else 0)])
             t.expect("="); e = self.expr(); t.expect(";")
+            self.locals[name] = ident
             return tag("localSet", id=ident, e=e)
         if t.accept("self"):
             t.expect("->"); ident = self.sym(t.name(), "state"); kind = "stateSet"
@@ -411,7 +433,7 @@ def parse(source, label, tick):
                 ident = len(p["inputs"]) + len(p["outputs"])
                 p[kind+"s"].append(dict(id=ident, owner=owner, ty=typ))
                 meta["ports"][str(ident)] = f"{instance}.{name}"
-            syms[name] = ("action" if kind == "timer" else kind), ident, typ
+            syms[name] = kind, ident, typ
         tables[instance] = syms
         for index, (trigs, sources, effects, code, line) in enumerate(rx):
             body, locals_ = Body(code, f"{label}:{line} ({instance})", syms, tick).parse()
@@ -421,9 +443,9 @@ def parse(source, label, tick):
                     triggers.append("startup")
                 else:
                     kind, ident, _ = syms.get(name, (None, None, None))
-                    if kind not in ("input", "action"):
+                    if kind not in ("input", "action", "timer"):
                         raise ParseError(f"invalid trigger {instance}.{name}")
-                    triggers.append(tag(kind, **({"port": ident} if kind == "input" else {"id": ident})))
+                    triggers.append(tag("action" if kind == "timer" else kind, **({"port": ident} if kind == "input" else {"id": ident})))
             writes, schedules = [], []
             for name in effects:
                 kind, ident, _ = syms.get(name, (None, None, None))

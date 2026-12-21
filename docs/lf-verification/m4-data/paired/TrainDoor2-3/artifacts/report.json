@@ -1,0 +1,36 @@
+{
+  "status": "checked",
+  "query": {
+    "reaction": 3,
+    "state": 2,
+    "expected": {
+      "int": {
+        "n": 3
+      }
+    }
+  },
+  "bounds": {
+    "horizon": 1,
+    "radix": 4,
+    "capacity": 16
+  },
+  "sourceSha256": "6319720faeca093198fba52e595822f003b568e626474e5e537b24152519a851",
+  "querySemantics": "state immediately after each named reaction",
+  "originalPropertiesTranslated": false,
+  "translationValidation": "bounded weak bisimulation certified",
+  "verdict": "satisfied",
+  "evidence": {
+    "traceComparison": "matched",
+    "completedPaths": 1,
+    "referenceFirings": 4
+  },
+  "certifiedTargetSafety": true,
+  "rmcJarSha256": "a39112046d99e0895cf47f890242ace21db896e609f7eef86751a0d416d477f5",
+  "timings": {
+    "frontendSeconds": 0.001525236999441404,
+    "buildSeconds": 0.164375715999995,
+    "translationAndReferenceSeconds": 0.9664478949998738,
+    "rmcQuerySeconds": 11.665881783001169,
+    "certificationSeconds": 10.03409071600072
+  }
+}

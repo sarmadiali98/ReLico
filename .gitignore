@@ -65,3 +65,6 @@ benchmarks/*/.expected-regeneration/
 
 # Python bytecode
 __pycache__/
+
+# Local LF-to-TR research review and agent handoff
+/docs/lf-verification/review/

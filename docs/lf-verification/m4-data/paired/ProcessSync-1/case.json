@@ -1,0 +1,11 @@
+{
+  "sourceSha256": "3ca46973d0726530d8f0a902fd4df39673bd68acae8245fd2b5c9d32b5846d5d",
+  "query": [
+    "task:0",
+    "task.tm_synchronization_processing_counter",
+    1
+  ],
+  "tickNs": 1,
+  "horizon": 2,
+  "lfSpec": "G[0, 2 nsec]((ProcessSync_task_reaction_1) ==> (ProcessSync_task_tm_synchronization_processing_counter == 1))"
+}
