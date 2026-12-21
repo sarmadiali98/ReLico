@@ -11,6 +11,7 @@ globs = [
   "Relico.Translation.+",
   "Relico.Correctness.+",
   "Relico.Frontend.+",
+  "Relico.Reverse.+",
   "Relico.Investigation.+",
   "Relico.Benchmark.+",
 ]
@@ -26,3 +27,15 @@ root = "Relico.Benchmark.Main"
 [[lean_exe]]
 name = "relico-translator-test"
 root = "Relico.Tests.TranslatorSoftwareMain"
+
+[[lean_exe]]
+name = "relico-lf-explore"
+root = "tools.reverse.Explore"
+
+[[lean_exe]]
+name = "relico-lf-explore-target"
+root = "tools.reverse.ExploreTarget"
+
+[[lean_exe]]
+name = "relico-lf-check-bisim"
+root = "tools.reverse.CheckBisim"
