@@ -1,0 +1,17 @@
+target C;
+
+reactor Worker {
+    state total:int = 0
+    logical action add(1 sec):int
+    reaction(startup) -> add {=
+        lf_schedule_int(add, 0, 1);
+        lf_schedule_int(add, 0, 2);
+    =}
+    reaction(add) {=
+        self->total = self->total + add->value;
+    =}
+}
+
+main reactor LogicalAction {
+    w = new Worker()
+}

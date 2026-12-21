@@ -1,0 +1,29 @@
+{
+  "traceComparison": "replayed",
+  "firings": [
+    {
+      "time": 0,
+      "micro": 0,
+      "reaction": "ProcessSync_task_reaction_0",
+      "sourceLine": 8
+    },
+    {
+      "time": 1,
+      "micro": 0,
+      "reaction": "ProcessSync_task_reaction_0",
+      "sourceLine": 8
+    }
+  ],
+  "state": "task.tm_synchronization_processing_counter",
+  "actual": {
+    "int": {
+      "n": 2
+    }
+  },
+  "expected": {
+    "int": {
+      "n": 1
+    }
+  },
+  "finalReactionInferredFromQueue": true
+}

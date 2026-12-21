@@ -1,0 +1,2 @@
+# Preserve exact compiler output for certificate replay.
+docs/lf-verification/m2-results/sink-pass/certificate/model.rebeca -whitespace

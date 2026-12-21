@@ -1,0 +1,53 @@
+{
+  "status": "checked",
+  "query": {
+    "reaction": 1,
+    "state": 0,
+    "expected": {
+      "int": {
+        "n": 3
+      }
+    }
+  },
+  "bounds": {
+    "horizon": 1,
+    "radix": 4,
+    "capacity": 16
+  },
+  "sourceSha256": "cce2ad484612255e7af7c2ecd7a2cb33a65e9668facbe0e296cae8c052f3fc24",
+  "querySemantics": "state immediately after each named reaction",
+  "originalPropertiesTranslated": false,
+  "translationValidation": "bounded weak bisimulation certified",
+  "verdict": "assertion failed",
+  "evidence": {
+    "traceComparison": "replayed",
+    "firings": [
+      {
+        "time": 0,
+        "micro": 0,
+        "reaction": "LogicalAction_w_reaction_0",
+        "sourceLine": 6
+      },
+      {
+        "time": 1,
+        "micro": 0,
+        "reaction": "LogicalAction_w_reaction_1",
+        "sourceLine": 10
+      }
+    ],
+    "state": "w.total",
+    "actual": {
+      "int": {
+        "n": 1
+      }
+    },
+    "expected": {
+      "int": {
+        "n": 3
+      }
+    },
+    "finalReactionInferredFromQueue": true
+  },
+  "certifiedTargetSafety": false,
+  "rmcJarSha256": "a39112046d99e0895cf47f890242ace21db896e609f7eef86751a0d416d477f5"
+}

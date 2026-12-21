@@ -1,0 +1,23 @@
+target C;
+
+reactor Clock {
+    timer tick(0, 2 nsec);
+    timer once(1 nsec);
+    state count:int(0);
+    state onceSeen:int(0);
+    state ok:bool = true;
+
+    reaction(tick) {=
+        self->count += 1;
+        if (self->count > 3)
+            self->ok = false;
+    =}
+
+    reaction(once) {=
+        self->onceSeen += 1;
+    =}
+}
+
+main reactor Timers {
+    clock = new Clock();
+}

@@ -1,0 +1,219 @@
+{
+  "revision": "088cb5142f9f40ae41cc98c8c76788cb3878eaeb",
+  "tickNs": 1,
+  "horizonTicks": 10,
+  "radix": 8,
+  "scope": "frontend, priority plan and stable source run only; no RMC certificate",
+  "rows": [
+    {
+      "source": "benchmarks/src/ADASModel.lf",
+      "sha256": "22495f207b6d7c0b6a340e88bd2e73f460f35e767cd40a2cabc78b9bacac5989",
+      "stage": "parse-rejected",
+      "detail": "benchmarks/src/ADASModel.lf:3: expected 'reactor'; got 'preamble'"
+    },
+    {
+      "source": "benchmarks/src/AircraftDoor.lf",
+      "sha256": "a6f71e0be2e664c6a9f9793dde717fb5dee91670f9cc944ee73228e79ce79d3f",
+      "timers": 0,
+      "reactions": 3,
+      "tags": 1,
+      "stop": "Relico.Reverse.Stop.finished",
+      "stage": "source-ran",
+      "firings": 3
+    },
+    {
+      "source": "benchmarks/src/Alarm.lf",
+      "sha256": "6721e9506aa65655a2a68ec66f7e936cc566e20c66829e9a504dc14d4c98d0da",
+      "timers": 0,
+      "reactions": 2,
+      "stage": "plan-rejected",
+      "detail": "invalid or ill-typed reaction body"
+    },
+    {
+      "source": "benchmarks/src/CoopSchedule.lf",
+      "sha256": "8a0f2d13031035bcff5743924d7e3d9aa359e858b1ff8e98a971bd4241bbc965",
+      "timers": 1,
+      "reactions": 6,
+      "tags": 1,
+      "stop": "Relico.Reverse.Stop.horizon",
+      "stage": "source-ran",
+      "firings": 6
+    },
+    {
+      "source": "benchmarks/src/Election.lf",
+      "sha256": "faf9f487b8f3374ec121d5a6ae00c107f7bece869f8daa21f1513d545412abbf",
+      "timers": 0,
+      "reactions": 9,
+      "stage": "plan-rejected",
+      "detail": "instantaneous reactor dependency cycle for priority backend"
+    },
+    {
+      "source": "benchmarks/src/Election2.lf",
+      "sha256": "e25a3fa41ceea554a2e2beb0259710a1de071639ed8649fc0d77318929f6fa2b",
+      "timers": 0,
+      "reactions": 6,
+      "tags": 1,
+      "stop": "Relico.Reverse.Stop.horizon",
+      "stage": "source-ran",
+      "firings": 3
+    },
+    {
+      "source": "benchmarks/src/Elevator.lf",
+      "sha256": "1a6fc630d04479e1f3cfabfc91e17737f3cb2f9983d8c2f4e34accad6e3bad34",
+      "timers": 3,
+      "reactions": 13,
+      "stage": "plan-rejected",
+      "detail": "instantaneous reactor dependency cycle for priority backend"
+    },
+    {
+      "source": "benchmarks/src/Factorial.lf",
+      "sha256": "911e211e98db7a5f4c640ab2b0e7309837f9cb79def50d9d53134bb148082e16",
+      "stage": "parse-rejected",
+      "detail": "benchmarks/src/Factorial.lf:2: expected 'fast'; got 'timeout'"
+    },
+    {
+      "source": "benchmarks/src/Fibonacci.lf",
+      "sha256": "9c33a66cdb795c85d54d3957b5fa2674c9a70307b42cf48bb1317af46a66b157",
+      "stage": "parse-rejected",
+      "detail": "benchmarks/src/Fibonacci.lf:2: expected 'fast'; got 'timeout'"
+    },
+    {
+      "source": "benchmarks/src/PingPong.lf",
+      "sha256": "bf961d29192b3a801bcecae3b6658e50329179bcf3bd1c747659e25f0f62a742",
+      "timers": 0,
+      "reactions": 4,
+      "stage": "plan-rejected",
+      "detail": "instantaneous reactor dependency cycle for priority backend"
+    },
+    {
+      "source": "benchmarks/src/Pipe.lf",
+      "sha256": "f2cc9d2ee35e579afde397e1c035e0e8dc14f23509c52139c39cb0f7d216e6b5",
+      "timers": 1,
+      "reactions": 13,
+      "tags": 6,
+      "stop": "Relico.Reverse.Stop.horizon",
+      "stage": "source-ran",
+      "firings": 12
+    },
+    {
+      "source": "benchmarks/src/ProcessMsg.lf",
+      "sha256": "429a9398db265988e1258b3aed8d17de9e0e0e992fa7e75e87a3fae583db4310",
+      "timers": 1,
+      "reactions": 4,
+      "tags": 22,
+      "stop": "Relico.Reverse.Stop.horizon",
+      "stage": "source-ran",
+      "firings": 34
+    },
+    {
+      "source": "benchmarks/src/ProcessSync.lf",
+      "sha256": "3ca46973d0726530d8f0a902fd4df39673bd68acae8245fd2b5c9d32b5846d5d",
+      "timers": 1,
+      "reactions": 1,
+      "tags": 11,
+      "stop": "Relico.Reverse.Stop.horizon",
+      "stage": "source-ran",
+      "firings": 11
+    },
+    {
+      "source": "benchmarks/src/Railroad.lf",
+      "sha256": "3d46ffc75de140513b0b63ae5f1fae8ad95eec2fc52d0429575fd98aa101971b",
+      "timers": 2,
+      "reactions": 16,
+      "stage": "plan-rejected",
+      "detail": "instantaneous reactor dependency cycle for priority backend"
+    },
+    {
+      "source": "benchmarks/src/Ring.lf",
+      "sha256": "fa50c58c550506ee76d6745440c69ad37cf4b30f6257095b5aa345d9723a51ad",
+      "timers": 0,
+      "reactions": 8,
+      "tags": 8,
+      "stop": "Relico.Reverse.Stop.finished",
+      "stage": "source-ran",
+      "firings": 8
+    },
+    {
+      "source": "benchmarks/src/RoadsideUnit.lf",
+      "sha256": "0355fc91337f7fcff90226daa9770271babfce949330d05c205c92842fc04855",
+      "stage": "parse-rejected",
+      "detail": "benchmarks/src/RoadsideUnit.lf:15: only int and bool are supported; got '('"
+    },
+    {
+      "source": "benchmarks/src/SafeSend.lf",
+      "sha256": "1ff7b4b9b29495cd4e2f32f3e5cd6b4e64e9d022ed4da3bafb82b76b6e727eff",
+      "timers": 0,
+      "reactions": 4,
+      "tags": 2,
+      "stop": "Relico.Reverse.Stop.finished",
+      "stage": "source-ran",
+      "firings": 3
+    },
+    {
+      "source": "benchmarks/src/Subway.lf",
+      "sha256": "8f14603c825efb6f2b29095776d11d44069f81aff689a4d09a6c987bf6b25ddb",
+      "timers": 0,
+      "reactions": 10,
+      "stage": "plan-rejected",
+      "detail": "instantaneous reactor dependency cycle for priority backend"
+    },
+    {
+      "source": "benchmarks/src/Thermostat.lf",
+      "sha256": "a29f239da2902f78bd5a4dab4ae59fcb0305baff757fad988fda480e19e56c96",
+      "timers": 1,
+      "reactions": 6,
+      "stage": "plan-rejected",
+      "detail": "instantaneous reactor dependency cycle for priority backend"
+    },
+    {
+      "source": "benchmarks/src/TrafficLight.lf",
+      "sha256": "5746ce54e2510a4ce52c80dff0f19a8015d1539e935e38df2af1b947aa4d40d1",
+      "timers": 2,
+      "reactions": 4,
+      "tags": 1,
+      "stop": "Relico.Reverse.Stop.horizon",
+      "stage": "source-ran",
+      "firings": 2
+    },
+    {
+      "source": "benchmarks/src/TrainDoor.lf",
+      "sha256": "d29aa93b29c6363738a99dd6b0e047d354a568b944503937528477e806b6b378",
+      "timers": 0,
+      "reactions": 3,
+      "tags": 1,
+      "stop": "Relico.Reverse.Stop.horizon",
+      "stage": "source-ran",
+      "firings": 1
+    },
+    {
+      "source": "benchmarks/src/TrainDoor2.lf",
+      "sha256": "6319720faeca093198fba52e595822f003b568e626474e5e537b24152519a851",
+      "timers": 0,
+      "reactions": 4,
+      "tags": 1,
+      "stop": "Relico.Reverse.Stop.horizon",
+      "stage": "source-ran",
+      "firings": 1
+    },
+    {
+      "source": "benchmarks/src/TrainDoorFeedback.lf",
+      "sha256": "d662c9b2ecaf7a8ef11846ade619e6b41e5f7788b90a29909c7550f9f72bb571",
+      "timers": 0,
+      "reactions": 6,
+      "tags": 1,
+      "stop": "Relico.Reverse.Stop.horizon",
+      "stage": "source-ran",
+      "firings": 1
+    },
+    {
+      "source": "benchmarks/src/UnsafeSend.lf",
+      "sha256": "d6377981c25ffb8197b66fbbc704557bc4073f347f6d11ada64c91fbf59609bb",
+      "timers": 0,
+      "reactions": 4,
+      "tags": 3,
+      "stop": "Relico.Reverse.Stop.finished",
+      "stage": "source-ran",
+      "firings": 3
+    }
+  ]
+}

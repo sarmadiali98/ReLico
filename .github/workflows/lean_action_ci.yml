@@ -12,6 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: leanprover/lean-action@v1
+      - name: Check reverse compiler proofs and tests
+        run: |
+          lake build Relico.Reverse.ValidatedCompiler Relico.Reverse.DispatchProof Relico.Reverse.OrderProof Relico.Reverse.MonitorProof Relico.Reverse.TimerProof Relico.Reverse.SharedOutputProof relico-lf-explore relico-lf-explore-target relico-lf-check-bisim
+          lake env lean tests/reverse/SchedulerTests.lean
+          lake env lean tests/reverse/SelectorWitness.lean
+          lake env lean tests/reverse/CertificateTests.lean
+          lake env lean tests/reverse/TimerTests.lean
+          python3 -m unittest discover -s tests/reverse -p 'test_*.py' -v
       - name: Run portable translator test tiers
         run: python3 tools/relico_test.py --keep-going --junit
       - name: Upload test report

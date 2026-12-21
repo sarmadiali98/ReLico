@@ -1,0 +1,305 @@
+{
+  "owners": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "states": [
+    {
+      "id": 0,
+      "owner": 1,
+      "initial": {
+        "int": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "id": 1,
+      "owner": 2,
+      "initial": {
+        "int": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "owner": 3,
+      "initial": {
+        "int": {
+          "n": 0
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": 2,
+      "owner": 1,
+      "ty": "int"
+    },
+    {
+      "id": 4,
+      "owner": 2,
+      "ty": "int"
+    },
+    {
+      "id": 6,
+      "owner": 3,
+      "ty": "int"
+    },
+    {
+      "id": 7,
+      "owner": 3,
+      "ty": "int"
+    }
+  ],
+  "outputs": [
+    {
+      "id": 0,
+      "owner": 0,
+      "ty": "int"
+    },
+    {
+      "id": 1,
+      "owner": 0,
+      "ty": "int"
+    },
+    {
+      "id": 3,
+      "owner": 1,
+      "ty": "int"
+    },
+    {
+      "id": 5,
+      "owner": 2,
+      "ty": "int"
+    }
+  ],
+  "actions": [],
+  "reactions": [
+    {
+      "id": 0,
+      "owner": 0,
+      "triggers": [
+        "startup"
+      ],
+      "reads": [],
+      "writes": [
+        0,
+        1
+      ],
+      "locals": [],
+      "body": {
+        "seq": {
+          "a": {
+            "emit": {
+              "id": 0,
+              "e": {
+                "lit": {
+                  "v": {
+                    "int": {
+                      "n": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "b": {
+            "seq": {
+              "a": {
+                "emit": {
+                  "id": 1,
+                  "e": {
+                    "lit": {
+                      "v": {
+                        "int": {
+                          "n": 2
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "b": "skip"
+            }
+          }
+        }
+      },
+      "actionReads": [],
+      "schedules": []
+    },
+    {
+      "id": 1,
+      "owner": 1,
+      "triggers": [
+        {
+          "input": {
+            "port": 2
+          }
+        }
+      ],
+      "reads": [
+        2
+      ],
+      "writes": [
+        3
+      ],
+      "locals": [],
+      "body": {
+        "seq": {
+          "a": {
+            "stateSet": {
+              "id": 0,
+              "e": {
+                "input": {
+                  "id": 2
+                }
+              }
+            }
+          },
+          "b": {
+            "seq": {
+              "a": {
+                "emit": {
+                  "id": 3,
+                  "e": {
+                    "state": {
+                      "id": 0
+                    }
+                  }
+                }
+              },
+              "b": "skip"
+            }
+          }
+        }
+      },
+      "actionReads": [],
+      "schedules": []
+    },
+    {
+      "id": 2,
+      "owner": 2,
+      "triggers": [
+        {
+          "input": {
+            "port": 4
+          }
+        }
+      ],
+      "reads": [
+        4
+      ],
+      "writes": [
+        5
+      ],
+      "locals": [],
+      "body": {
+        "seq": {
+          "a": {
+            "stateSet": {
+              "id": 1,
+              "e": {
+                "input": {
+                  "id": 4
+                }
+              }
+            }
+          },
+          "b": {
+            "seq": {
+              "a": {
+                "emit": {
+                  "id": 5,
+                  "e": {
+                    "state": {
+                      "id": 1
+                    }
+                  }
+                }
+              },
+              "b": "skip"
+            }
+          }
+        }
+      },
+      "actionReads": [],
+      "schedules": []
+    },
+    {
+      "id": 3,
+      "owner": 3,
+      "triggers": [
+        {
+          "input": {
+            "port": 6
+          }
+        },
+        {
+          "input": {
+            "port": 7
+          }
+        }
+      ],
+      "reads": [
+        6,
+        7
+      ],
+      "writes": [],
+      "locals": [],
+      "body": {
+        "seq": {
+          "a": {
+            "stateSet": {
+              "id": 2,
+              "e": {
+                "bin": {
+                  "op": "add",
+                  "a": {
+                    "input": {
+                      "id": 6
+                    }
+                  },
+                  "b": {
+                    "input": {
+                      "id": 7
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "b": "skip"
+        }
+      },
+      "actionReads": [],
+      "schedules": []
+    }
+  ],
+  "connections": [
+    {
+      "output": 0,
+      "input": 2,
+      "delay": 1
+    },
+    {
+      "output": 1,
+      "input": 4,
+      "delay": 1
+    },
+    {
+      "output": 3,
+      "input": 6,
+      "delay": null
+    },
+    {
+      "output": 5,
+      "input": 7,
+      "delay": null
+    }
+  ]
+}

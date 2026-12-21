@@ -1,0 +1,27 @@
+target C;
+
+reactor Producer {
+    output out:int
+    reaction(startup) -> out {=
+        lf_set(out, 1);
+    =}
+}
+
+reactor Consumer {
+    input a:int
+    input b:int
+    state result:int = 0
+    reaction(a, b) {=
+        if (b->is_present) {
+            self->result = b->value;
+        } else {
+            self->result = a->value;
+        }
+    =}
+}
+
+main reactor Presence {
+    p = new Producer()
+    c = new Consumer()
+    p.out -> c.a
+}

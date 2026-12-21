@@ -1,0 +1,62 @@
+{
+  "timers": {
+    "verdict": "satisfied",
+    "evidence": "matched",
+    "translationValidation": "bounded weak bisimulation certified",
+    "sourceSha256": "9f6de0b45d33b226f9acb86e8e1fd3a1729bc87a6d35f75fa05ee1f404457241",
+    "tickNs": 1,
+    "bounds": {
+      "horizon": 4,
+      "radix": 4,
+      "capacity": 16
+    }
+  },
+  "shared-pass": {
+    "verdict": "satisfied",
+    "evidence": "matched",
+    "translationValidation": "bounded weak bisimulation certified",
+    "sourceSha256": "061bba26432ab9e2cc448ff655c770c0f544ff4a95cba220fc0d884f5e30ce40",
+    "tickNs": 1,
+    "bounds": {
+      "horizon": 1,
+      "radix": 4,
+      "capacity": 16
+    }
+  },
+  "shared-fail": {
+    "verdict": "assertion failed",
+    "evidence": "replayed",
+    "translationValidation": "bounded weak bisimulation certified",
+    "sourceSha256": "061bba26432ab9e2cc448ff655c770c0f544ff4a95cba220fc0d884f5e30ce40",
+    "tickNs": 1,
+    "bounds": {
+      "horizon": 1,
+      "radix": 4,
+      "capacity": 16
+    }
+  },
+  "process-sync": {
+    "verdict": "assertion failed",
+    "evidence": "replayed",
+    "translationValidation": "bounded weak bisimulation certified",
+    "sourceSha256": "3ca46973d0726530d8f0a902fd4df39673bd68acae8245fd2b5c9d32b5846d5d",
+    "tickNs": 1,
+    "bounds": {
+      "horizon": 2,
+      "radix": 4,
+      "capacity": 16
+    }
+  },
+  "traffic-light": {
+    "verdict": "satisfied",
+    "evidence": "matched",
+    "translationValidation": "bounded weak bisimulation certified",
+    "sourceSha256": "5746ce54e2510a4ce52c80dff0f19a8015d1539e935e38df2af1b947aa4d40d1",
+    "tickNs": 1000000000,
+    "bounds": {
+      "horizon": 3,
+      "radix": 4,
+      "capacity": 16
+    }
+  }
+}

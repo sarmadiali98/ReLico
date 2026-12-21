@@ -5,6 +5,11 @@ This index provides the documentation entry points for the ReLico artifact.
 ## Current Documentation
 
 - [Project overview](../README.md)
+- [LF-to-Timed-Rebeca verification research plan](lf-verification/README.md)
+- [Infrastructure audit](lf-verification/infrastructure-audit.md)
+- [M0 feasibility report](lf-verification/m0-report.md)
+- [M2 implementation and proof report](lf-verification/m2-report.md)
+- [LF language and scheduling specification](lf-verification/language-and-scheduling.md)
 - [Artifact quick start](../ARTIFACT.md)
 - [User workflow guide](../examples/workflow/README.md)
 - [Accepted General-family fragment](supported-fragment-general.md)

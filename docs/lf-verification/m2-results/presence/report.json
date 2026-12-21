@@ -1,0 +1,29 @@
+{
+  "status": "checked",
+  "query": {
+    "reaction": 1,
+    "state": 0,
+    "expected": {
+      "int": {
+        "n": 1
+      }
+    }
+  },
+  "bounds": {
+    "horizon": 1,
+    "radix": 4,
+    "capacity": 16
+  },
+  "sourceSha256": "92b4ab177d38839af62565a638bb49d420ffbcc9663f6116a55f611e8ae1d719",
+  "querySemantics": "state immediately after each named reaction",
+  "originalPropertiesTranslated": false,
+  "translationValidation": "bounded weak bisimulation certified",
+  "verdict": "satisfied",
+  "evidence": {
+    "traceComparison": "matched",
+    "completedPaths": 1,
+    "referenceFirings": 2
+  },
+  "certifiedTargetSafety": true,
+  "rmcJarSha256": "a39112046d99e0895cf47f890242ace21db896e609f7eef86751a0d416d477f5"
+}

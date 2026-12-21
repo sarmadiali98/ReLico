@@ -1,0 +1,29 @@
+{
+  "traceComparison": "replayed",
+  "firings": [
+    {
+      "time": 0,
+      "micro": 0,
+      "reaction": "LogicalAction_w_reaction_0",
+      "sourceLine": 6
+    },
+    {
+      "time": 1,
+      "micro": 0,
+      "reaction": "LogicalAction_w_reaction_1",
+      "sourceLine": 10
+    }
+  ],
+  "state": "w.total",
+  "actual": {
+    "int": {
+      "n": 1
+    }
+  },
+  "expected": {
+    "int": {
+      "n": 3
+    }
+  },
+  "finalReactionInferredFromQueue": true
+}

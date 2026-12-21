@@ -1,0 +1,38 @@
+{
+  "door": {
+    "verdict": "satisfied",
+    "evidence": "matched",
+    "translationValidation": "bounded weak bisimulation certified",
+    "certifiedTargetSafety": true
+  },
+  "sink-pass": {
+    "verdict": "satisfied",
+    "evidence": "matched",
+    "translationValidation": "bounded weak bisimulation certified",
+    "certifiedTargetSafety": true
+  },
+  "sink-fail": {
+    "verdict": "assertion failed",
+    "evidence": "replayed",
+    "translationValidation": "bounded weak bisimulation certified",
+    "certifiedTargetSafety": false
+  },
+  "action-pass": {
+    "verdict": "satisfied",
+    "evidence": "matched",
+    "translationValidation": "bounded weak bisimulation certified",
+    "certifiedTargetSafety": true
+  },
+  "action-fail": {
+    "verdict": "assertion failed",
+    "evidence": "replayed",
+    "translationValidation": "bounded weak bisimulation certified",
+    "certifiedTargetSafety": false
+  },
+  "presence": {
+    "verdict": "satisfied",
+    "evidence": "matched",
+    "translationValidation": "bounded weak bisimulation certified",
+    "certifiedTargetSafety": true
+  }
+}

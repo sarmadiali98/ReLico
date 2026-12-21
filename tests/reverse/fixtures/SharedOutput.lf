@@ -1,0 +1,26 @@
+target C
+reactor Producer {
+    output out:int
+    timer later(1 nsec)
+    state count:int(0)
+    reaction(startup) -> out {=
+        self->count = 1;
+        lf_set(out, self->count);
+    =}
+    reaction(later) -> out {=
+        self->count += 1;
+        lf_set(out, self->count);
+    =}
+}
+reactor Consumer {
+    input in:int
+    state received:int(0)
+    reaction(in) {=
+        self->received = in->value;
+    =}
+}
+main reactor SharedOutput {
+    p = new Producer()
+    c = new Consumer()
+    p.out -> c.in
+}

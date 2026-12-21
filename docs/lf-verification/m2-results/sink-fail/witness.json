@@ -1,0 +1,41 @@
+{
+  "traceComparison": "replayed",
+  "firings": [
+    {
+      "time": 0,
+      "micro": 0,
+      "reaction": "TrainDoor2_c_reaction_0",
+      "sourceLine": 6
+    },
+    {
+      "time": 1,
+      "micro": 0,
+      "reaction": "TrainDoor2_t_reaction_0",
+      "sourceLine": 16
+    },
+    {
+      "time": 1,
+      "micro": 0,
+      "reaction": "TrainDoor2_d_reaction_0",
+      "sourceLine": 26
+    },
+    {
+      "time": 1,
+      "micro": 0,
+      "reaction": "TrainDoor2_s_reaction_0",
+      "sourceLine": 36
+    }
+  ],
+  "state": "s.sum",
+  "actual": {
+    "int": {
+      "n": 3
+    }
+  },
+  "expected": {
+    "int": {
+      "n": 4
+    }
+  },
+  "finalReactionInferredFromQueue": true
+}
