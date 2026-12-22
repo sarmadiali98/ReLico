@@ -1,0 +1,191 @@
+{
+  "benchmarkRevision": "088cb5142f9f40ae41cc98c8c76788cb3878eaeb",
+  "tickNs": 1,
+  "scope": "frontend screen only; parsing does not certify a model or query",
+  "rows": [
+    {
+      "source": "benchmarks/src/ADASModel.lf",
+      "sha256": "22495f207b6d7c0b6a340e88bd2e73f460f35e767cd40a2cabc78b9bacac5989",
+      "frontend": "rejected",
+      "reason": "benchmarks/src/ADASModel.lf:3: expected 'reactor'; got 'preamble'"
+    },
+    {
+      "source": "benchmarks/src/AircraftDoor.lf",
+      "sha256": "a6f71e0be2e664c6a9f9793dde717fb5dee91670f9cc944ee73228e79ce79d3f",
+      "frontend": "parsed",
+      "owners": 3,
+      "reactions": 3,
+      "actions": 0
+    },
+    {
+      "source": "benchmarks/src/Alarm.lf",
+      "sha256": "6721e9506aa65655a2a68ec66f7e936cc566e20c66829e9a504dc14d4c98d0da",
+      "frontend": "parsed",
+      "owners": 1,
+      "reactions": 2,
+      "actions": 1
+    },
+    {
+      "source": "benchmarks/src/CoopSchedule.lf",
+      "sha256": "8a0f2d13031035bcff5743924d7e3d9aa359e858b1ff8e98a971bd4241bbc965",
+      "frontend": "parsed",
+      "owners": 6,
+      "reactions": 6,
+      "actions": 1
+    },
+    {
+      "source": "benchmarks/src/Election.lf",
+      "sha256": "faf9f487b8f3374ec121d5a6ae00c107f7bece869f8daa21f1513d545412abbf",
+      "frontend": "parsed",
+      "owners": 3,
+      "reactions": 9,
+      "actions": 3
+    },
+    {
+      "source": "benchmarks/src/Election2.lf",
+      "sha256": "e25a3fa41ceea554a2e2beb0259710a1de071639ed8649fc0d77318929f6fa2b",
+      "frontend": "parsed",
+      "owners": 3,
+      "reactions": 6,
+      "actions": 0
+    },
+    {
+      "source": "benchmarks/src/Elevator.lf",
+      "sha256": "1a6fc630d04479e1f3cfabfc91e17737f3cb2f9983d8c2f4e34accad6e3bad34",
+      "frontend": "parsed",
+      "owners": 2,
+      "reactions": 13,
+      "actions": 6
+    },
+    {
+      "source": "benchmarks/src/Factorial.lf",
+      "sha256": "911e211e98db7a5f4c640ab2b0e7309837f9cb79def50d9d53134bb148082e16",
+      "frontend": "rejected",
+      "reason": "benchmarks/src/Factorial.lf:2: expected 'fast'; got 'timeout'"
+    },
+    {
+      "source": "benchmarks/src/Fibonacci.lf",
+      "sha256": "9c33a66cdb795c85d54d3957b5fa2674c9a70307b42cf48bb1317af46a66b157",
+      "frontend": "rejected",
+      "reason": "benchmarks/src/Fibonacci.lf:2: expected 'fast'; got 'timeout'"
+    },
+    {
+      "source": "benchmarks/src/PingPong.lf",
+      "sha256": "bf961d29192b3a801bcecae3b6658e50329179bcf3bd1c747659e25f0f62a742",
+      "frontend": "parsed",
+      "owners": 2,
+      "reactions": 4,
+      "actions": 1
+    },
+    {
+      "source": "benchmarks/src/Pipe.lf",
+      "sha256": "f2cc9d2ee35e579afde397e1c035e0e8dc14f23509c52139c39cb0f7d216e6b5",
+      "frontend": "parsed",
+      "owners": 7,
+      "reactions": 13,
+      "actions": 7
+    },
+    {
+      "source": "benchmarks/src/ProcessMsg.lf",
+      "sha256": "429a9398db265988e1258b3aed8d17de9e0e0e992fa7e75e87a3fae583db4310",
+      "frontend": "parsed",
+      "owners": 1,
+      "reactions": 4,
+      "actions": 2
+    },
+    {
+      "source": "benchmarks/src/ProcessSync.lf",
+      "sha256": "3ca46973d0726530d8f0a902fd4df39673bd68acae8245fd2b5c9d32b5846d5d",
+      "frontend": "parsed",
+      "owners": 1,
+      "reactions": 1,
+      "actions": 1
+    },
+    {
+      "source": "benchmarks/src/Railroad.lf",
+      "sha256": "3d46ffc75de140513b0b63ae5f1fae8ad95eec2fc52d0429575fd98aa101971b",
+      "frontend": "parsed",
+      "owners": 3,
+      "reactions": 16,
+      "actions": 12
+    },
+    {
+      "source": "benchmarks/src/Ring.lf",
+      "sha256": "fa50c58c550506ee76d6745440c69ad37cf4b30f6257095b5aa345d9723a51ad",
+      "frontend": "parsed",
+      "owners": 6,
+      "reactions": 8,
+      "actions": 1
+    },
+    {
+      "source": "benchmarks/src/RoadsideUnit.lf",
+      "sha256": "0355fc91337f7fcff90226daa9770271babfce949330d05c205c92842fc04855",
+      "frontend": "rejected",
+      "reason": "benchmarks/src/RoadsideUnit.lf:15: only int and bool are supported; got '('"
+    },
+    {
+      "source": "benchmarks/src/SafeSend.lf",
+      "sha256": "1ff7b4b9b29495cd4e2f32f3e5cd6b4e64e9d022ed4da3bafb82b76b6e727eff",
+      "frontend": "parsed",
+      "owners": 2,
+      "reactions": 4,
+      "actions": 1
+    },
+    {
+      "source": "benchmarks/src/Subway.lf",
+      "sha256": "8f14603c825efb6f2b29095776d11d44069f81aff689a4d09a6c987bf6b25ddb",
+      "frontend": "parsed",
+      "owners": 2,
+      "reactions": 10,
+      "actions": 3
+    },
+    {
+      "source": "benchmarks/src/Thermostat.lf",
+      "sha256": "a29f239da2902f78bd5a4dab4ae59fcb0305baff757fad988fda480e19e56c96",
+      "frontend": "parsed",
+      "owners": 2,
+      "reactions": 6,
+      "actions": 2
+    },
+    {
+      "source": "benchmarks/src/TrafficLight.lf",
+      "sha256": "5746ce54e2510a4ce52c80dff0f19a8015d1539e935e38df2af1b947aa4d40d1",
+      "frontend": "parsed",
+      "owners": 2,
+      "reactions": 4,
+      "actions": 3
+    },
+    {
+      "source": "benchmarks/src/TrainDoor.lf",
+      "sha256": "d29aa93b29c6363738a99dd6b0e047d354a568b944503937528477e806b6b378",
+      "frontend": "parsed",
+      "owners": 3,
+      "reactions": 3,
+      "actions": 0
+    },
+    {
+      "source": "benchmarks/src/TrainDoor2.lf",
+      "sha256": "6319720faeca093198fba52e595822f003b568e626474e5e537b24152519a851",
+      "frontend": "parsed",
+      "owners": 4,
+      "reactions": 4,
+      "actions": 0
+    },
+    {
+      "source": "benchmarks/src/TrainDoorFeedback.lf",
+      "sha256": "d662c9b2ecaf7a8ef11846ade619e6b41e5f7788b90a29909c7550f9f72bb571",
+      "frontend": "parsed",
+      "owners": 5,
+      "reactions": 6,
+      "actions": 1
+    },
+    {
+      "source": "benchmarks/src/UnsafeSend.lf",
+      "sha256": "d6377981c25ffb8197b66fbbc704557bc4073f347f6d11ada64c91fbf59609bb",
+      "frontend": "parsed",
+      "owners": 2,
+      "reactions": 4,
+      "actions": 1
+    }
+  ]
+}

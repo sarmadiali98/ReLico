@@ -1,0 +1,207 @@
+{
+  "ratios": [
+    {
+      "case": "AircraftDoor-0",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 4.072944704983941
+    },
+    {
+      "case": "AircraftDoor-0",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 3.8151487074050463
+    },
+    {
+      "case": "AircraftDoor-0",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 4.105241417051341
+    },
+    {
+      "case": "Election2-0",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 2.9049303464719975
+    },
+    {
+      "case": "Election2-0",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 2.935612375919845
+    },
+    {
+      "case": "Election2-0",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 2.7450871434877593
+    },
+    {
+      "case": "ProcessMsg-0",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 1.7937375358936771
+    },
+    {
+      "case": "ProcessMsg-0",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 1.773973534266951
+    },
+    {
+      "case": "ProcessMsg-0",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 1.6853060966482105
+    },
+    {
+      "case": "ProcessSync-1",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 4.526672875658491
+    },
+    {
+      "case": "ProcessSync-1",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 3.838804115057392
+    },
+    {
+      "case": "ProcessSync-1",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 4.710211372094358
+    },
+    {
+      "case": "Ring-0",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 6.669923914316484
+    },
+    {
+      "case": "Ring-0",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 5.607063262380189
+    },
+    {
+      "case": "Ring-0",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 6.638657734302859
+    },
+    {
+      "case": "SafeSend-0",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 3.350210176717467
+    },
+    {
+      "case": "SafeSend-0",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 3.209445179823613
+    },
+    {
+      "case": "SafeSend-0",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 3.2334052291903363
+    },
+    {
+      "case": "TrafficLight-0",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 2.1428633709334566
+    },
+    {
+      "case": "TrafficLight-0",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 1.5037131671110398
+    },
+    {
+      "case": "TrafficLight-0",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 1.9395334600474299
+    },
+    {
+      "case": "TrainDoor-0",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 4.0369670532412165
+    },
+    {
+      "case": "TrainDoor-0",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 3.513742773275279
+    },
+    {
+      "case": "TrainDoor-0",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 2.3741723816669382
+    },
+    {
+      "case": "TrainDoor2-3",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 2.828761467262831
+    },
+    {
+      "case": "TrainDoor2-3",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 3.38119974677166
+    },
+    {
+      "case": "TrainDoor2-3",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 3.2057012679975636
+    },
+    {
+      "case": "UnsafeSend-0",
+      "repetition": 0,
+      "rmcOverLfVerifierWall": 2.6160679243838003
+    },
+    {
+      "case": "UnsafeSend-0",
+      "repetition": 1,
+      "rmcOverLfVerifierWall": 3.1024555695021503
+    },
+    {
+      "case": "UnsafeSend-0",
+      "repetition": 2,
+      "rmcOverLfVerifierWall": 3.7604018563294477
+    }
+  ],
+  "summary": [
+    {
+      "case": "AircraftDoor-0",
+      "median": 4.072944704983941,
+      "iqr": 0.1450463548231471
+    },
+    {
+      "case": "Election2-0",
+      "median": 2.9049303464719975,
+      "iqr": 0.09526261621604304
+    },
+    {
+      "case": "ProcessMsg-0",
+      "median": 1.773973534266951,
+      "iqr": 0.054215719622733305
+    },
+    {
+      "case": "ProcessSync-1",
+      "median": 4.526672875658491,
+      "iqr": 0.43570362851848277
+    },
+    {
+      "case": "Ring-0",
+      "median": 6.638657734302859,
+      "iqr": 0.531430325968147
+    },
+    {
+      "case": "SafeSend-0",
+      "median": 3.2334052291903363,
+      "iqr": 0.07038249844692679
+    },
+    {
+      "case": "TrafficLight-0",
+      "median": 1.9395334600474299,
+      "iqr": 0.31957510191120875
+    },
+    {
+      "case": "TrainDoor-0",
+      "median": 3.513742773275279,
+      "iqr": 0.8313973357871394
+    },
+    {
+      "case": "TrainDoor2-3",
+      "median": 3.2057012679975636,
+      "iqr": 0.2762191397544145
+    },
+    {
+      "case": "UnsafeSend-0",
+      "median": 3.1024555695021503,
+      "iqr": 0.5721669659728237
+    }
+  ],
+  "excluded": []
+}

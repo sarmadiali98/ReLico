@@ -71,3 +71,6 @@ esp32-old/
 # Docker artifacts themselves
 Dockerfile
 .dockerignore
+
+# Private review material and local experiments
+docs/lf-verification/review/

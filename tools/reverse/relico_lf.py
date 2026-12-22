@@ -17,7 +17,8 @@ from lf_frontend import ParseError, parse
 from certify import raw_target, write_certificate
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_RMC = Path.home() / ".cache/relico/rmc/2.14/rmc-2.14.jar"
+DEFAULT_RMC = Path(os.environ.get("RELICO_M4_RMC",
+                                  str(Path.home() / ".cache/relico/rmc/2.14/rmc-2.14.jar")))
 BIN = ROOT / ".lake/build/bin"
 
 
@@ -106,7 +107,8 @@ def certify_translation(out, java, program, timeout, env):
     if verdict != "satisfied":
         raise RuntimeError(f"complete RMC graph has verdict {verdict!r}")
     config = json.loads((out / "config.json").read_text())
-    write_json(out/"raw-target.json", raw_target(full/"statespace.xml", program, config))
+    write_json(out/"raw-target.json", raw_target(full/"statespace.xml", program, config,
+                                                (out/"model.rebeca").read_text()))
     run_logged([BIN / "relico-lf-explore",
                 out/"program.json", out/"config.json", out/"source-graph.json"],
                ROOT, out/"source-explore.log", timeout, env)
@@ -206,49 +208,96 @@ def decode_graph(path, reference, program, meta, query, verdict):
 
 
 def violating_path(raw, program, query, meta):
-    """Find a reachable raw commit with a failing value, retaining every edge.
+    """Find a reachable failing commit and the edge that publishes its tag.
 
-    This witnesses the extracted graph, whose fidelity to RMC remains trusted.
-    The separate Lean correspondence check concerns the normalized systems.
+    This follows the buffering rules of TargetExplorer.targetNextCore. RMC
+    provenance remains a separate trust boundary.
     """
     outgoing = defaultdict(list)
     for index, edge in enumerate(raw):
         outgoing[edge["src"]].append((index, edge))
-    todo = deque([0])
-    previous = {0: None}
+    # State includes the buffered edge indices because a raw node alone does
+    # not determine which observations have yet to be published.
+    initial = (0, None, ())
+    todo = deque([initial])
+    previous = {initial: None}
     while todo:
-        src = todo.popleft()
-        for index, edge in outgoing[src]:
+        current = todo.popleft()
+        node, tag, buffered = current
+        for index, edge in outgoing[node]:
+            commit = edge.get("commit")
+            new_tag = ((commit["tag"]["time"], commit["tag"]["micro"])
+                       if commit else None)
+            publish = edge.get("spin", False) or (new_tag is not None and
+                                                tag is not None and new_tag != tag)
+            if publish:
+                for ci in buffered:
+                    c = raw[ci]["commit"]
+                    if c["reaction"] != query["reaction"]:
+                        continue
+                    values = dict(c["states"])
+                    if query["state"] not in values:
+                        raise RuntimeError("queried state missing from raw commit")
+                    actual = values[query["state"]]
+                    if actual == query["expected"]:
+                        continue
+                    indices = [index]
+                    at = current
+                    while previous[at] is not None:
+                        parent, ix = previous[at]
+                        indices.append(ix)
+                        at = parent
+                    indices.reverse()
+                    firings = []
+                    for ix in indices:
+                        fired = raw[ix].get("commit")
+                        if fired:
+                            reaction = meta["reactions"][str(fired["reaction"])]
+                            firings.append({**fired["tag"], "reaction": reaction["name"],
+                                            "sourceLine": reaction["line"]})
+                    return {"traceComparison": "complete raw graph path to publication",
+                            "edges": indices, "publicationEdge": index,
+                            "publishedTag": {"time": tag[0], "micro": tag[1]},
+                            "firings": firings, "state": meta["states"][str(query["state"])],
+                            "actual": actual, "expected": query["expected"]}
+            if edge.get("spin", False):
+                continue
+            next_tag, next_buffer = tag, buffered
+            if commit:
+                if tag is not None and new_tag != tag and new_tag <= tag:
+                    continue  # TargetExplorer would enter fault.
+                if new_tag != tag:
+                    next_tag, next_buffer = new_tag, ()
+                if any(raw[i]["commit"]["reaction"] == commit["reaction"] for i in next_buffer):
+                    continue  # Duplicate commit at one tag is a fault.
+                next_buffer = (*next_buffer, index)
+            dest = (edge["dst"], next_tag, next_buffer)
+            if dest not in previous:
+                previous[dest] = (current, index)
+                todo.append(dest)
+    raise RuntimeError("no reachable published violating commit")
+
+
+def query_graph_summary(raw, query):
+    """Count reachable raw firing edges, including alternative schedules."""
+    outgoing = defaultdict(list)
+    for edge in raw:
+        outgoing[edge["src"]].append(edge)
+    seen, todo, count = {0}, deque([0]), 0
+    while todo:
+        node = todo.popleft()
+        for edge in outgoing[node]:
             commit = edge.get("commit")
             if commit and commit["reaction"] == query["reaction"]:
-                values = dict(commit["states"])
-                if query["state"] not in values:
-                    raise RuntimeError("queried state missing from raw commit")
-                actual = values[query["state"]]
-                if actual != query["expected"]:
-                    path = [(index, edge)]
-                    at = src
-                    while previous[at] is not None:
-                        parent, ix, e = previous[at]
-                        path.append((ix, e))
-                        at = parent
-                    path.reverse()
-                    firings = []
-                    for _, e in path:
-                        c = e.get("commit")
-                        if c:
-                            r = meta["reactions"][str(c["reaction"])]
-                            firings.append({**c["tag"], "reaction": r["name"],
-                                            "sourceLine": r["line"]})
-                    return {"traceComparison": "complete raw graph path",
-                            "edges": [i for i, _ in path], "firings": firings,
-                            "state": meta["states"][str(query["state"])],
-                            "actual": actual, "expected": query["expected"]}
+                count += 1
             dst = edge["dst"]
-            if dst not in previous:
-                previous[dst] = (src, index, edge)
+            if dst not in seen:
+                seen.add(dst)
                 todo.append(dst)
-    raise RuntimeError("no reachable violating raw commit")
+    return {"graphQueryReachable": count > 0, "graphQueryVacuous": count == 0,
+            "graphQueryFiringEdges": count,
+            "graphQueryScope": "reachable raw graph edges within configured bounds"}
+
 
 
 def main():
@@ -346,6 +395,7 @@ def main():
             timings["certificationSeconds"] = time.perf_counter() - phase
             if safe != (verdict == "satisfied"):
                 raise RuntimeError("RMC verdict disagrees with the certified tag observations")
+            report.update(query_graph_summary(json.loads((out / "raw-target.json").read_text()), query))
             report["translationValidation"] = "bounded weak bisimulation certified"
             report["certifiedTargetSafety"] = safe
             report["rmcJarSha256"] = hashlib.sha256(jar.read_bytes()).hexdigest()

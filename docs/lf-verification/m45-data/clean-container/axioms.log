@@ -1,0 +1,4 @@
+'Relico.Reverse.publicationSearch_sound' depends on axioms: [propext, Quot.sound]
+'Relico.Reverse.reachableCommit_safe' depends on axioms: [propext, Quot.sound]
+'Relico.Reverse.researchVerdictCheck_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relico.Reverse.researchVerdictCheck_negative' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # M4.5 corrective work
 
-**Status — partial. M5 release and unsupervised paper handoff remain blocked.** The changes below improve the executable boundary and evidence. They do not establish unconditional correctness of LF-to-TR compilation. Read the [student guide](student-guide.md) for the proposed paper and the [M4 report](m4-report.md) for historical measurements.
+**Status — partial. M5 release and unsupervised paper handoff remain blocked.** The changes below improve the executable boundary and evidence. They do not establish unconditional correctness of LF-to-TR compilation. Read the [student guide](research-guide.md) for the proposed paper and the [M4 report](m4-report.md) for historical measurements.
 
 ## Frontend regression
 
@@ -46,7 +46,7 @@ Install the pinned dependencies described in [M0](m0-report.md) and [M2](m2-repo
 | Workload comparability | Historical study retained unchanged | Prove matching horizons and non-vacuity, archive exact instrumented variants and generated predicates, compare manual models before ratios |
 | Coverage and scalability | Historical 24-file screen and three selected programs retained | Run all eligible inputs, report denominators, censored runs, original property support and state growth |
 | Reproducibility | Bundle replay and study analysis commands documented | Pin all container inputs, run a fresh frozen study and independently replicate on a second machine |
-| Student handoff | [Student guide](student-guide.md) covers terminology, example, theorem mapping and paper structure | Update results after new experiments and validate the tutorial with an independent student |
+| Student handoff | [Research guide](research-guide.md) covers terminology, example, theorem mapping and paper structure | Update results after new experiments and validate the tutorial with an independent student |
 
 ## Experimental evidence
 
@@ -61,7 +61,7 @@ The archived records contain 12 measured groups and four warm-up groups. The new
 
 `compileValidated_sound` establishes correspondence to the supplied normalized raw graph and successful progress checks. `checked_safety_reflection` transfers a successful target safety check to published source labels. `tagObservation_member` and `commitsSafe_of_tagObservation` establish raw safety from label safety given unique commit IDs and declared reaction/state ownership. These hypotheses remain to be proved for reachable executions. The checker compares generated text and recomputes transitions in Lean. The RMC interpreter, extraction, frontend, executable execution and mathematical-to-machine arithmetic remain trusted boundaries.
 
-A defensible paper describes bounded per-artifact translation validation under these assumptions. Describe scheduling and the fragment precisely. The mapping and priority approach have prior work in [Sirjani et al.](https://www.mdpi.com/2227-7390/8/7/1068). The [student guide](student-guide.md) lists further literature and a comparison plan. Establish novelty with a systematic related-work comparison before making priority claims.
+A defensible paper describes bounded per-artifact translation validation under these assumptions. Describe scheduling and the fragment precisely. The mapping and priority approach have prior work in [Sirjani et al.](https://www.mdpi.com/2227-7390/8/7/1068). The [student guide](research-guide.md) lists further literature and a comparison plan. Establish novelty with a systematic related-work comparison before making priority claims.
 
 ## Release gates
 
@@ -80,7 +80,7 @@ The student can start a scoped draft using the guide. Claims about arbitrary LF 
 
 The full Lake build completed with 399 jobs. All four Lean test files and 27 Python tests passed. A fresh TrainDoor2 run at tick 1 s, horizon 1 and radix 4 produced accepted certificates for both queries. Bundle replay returned true for sum 3 and false for sum 4. Both used the installed RMC 2.14 and Java 17 toolchain. The runs were local and their temporary output directories are outside the repository. These checks do not constitute independent release replication.
 
-## Follow-up proof and scheduling checkpoint
+## Earlier proof and scheduling checkpoint
 
 `Transfer.tagObservation_member` proves that a unique raw commit for a declared reaction appears in the published snapshot. `commitsSafe_of_tagObservation` uses that result and `lookup_localFields` to reflect label safety to raw commits. The theorem requires uniqueness and declaration/ownership hypotheses. An induction establishing these for all reachable source states is still open.
 
@@ -108,3 +108,13 @@ Local validation included 30 Python tests, successful fresh TrainDoor2 queries f
 The new `completedBuffer_publication` theorem establishes the label of a successful outgoing step from a completed buffer. It assumes a successful destination. Preservation and eventual completion remain open. The native differential harness now compares all reaction IDs, tags and state values for the LogicalAction and Mixed fixtures. The optional `--verify` also checks and replays TR certificates. These fixtures have one reactor and one integer state, and the harness currently compares a single native execution with one reference execution.
 
 Run `python3 tests/reverse/differential_scheduling.py --verify` with the M4 tools installed. Both fixtures matched and their certificates replayed locally. The remaining tasks are tracked in the [roadmap](remaining-roadmap.md).
+
+## Consolidated corrective batch
+
+The checker now enforces `researchVerdictCheck`. Its positive theorem covers reachable queried buffered commits using a bounded same-tag publication audit over all outgoing paths. Its negative theorem establishes a reachable published snapshot with a present unequal value. This is a checked per-instance obligation. The general preservation and publication theorem without the bounded audit remains open.
+
+Replay regenerates the reference and compiler output, checks graph-wide firing metadata and reconstructs a witness through the publication edge. The extractor checks queue contents, dispatch priorities, message argument shape and tag consistency, queue conservation and earliest time advancement. Newly enqueued payload values and RMC execution still depend on trusted tool behavior.
+
+The native differential suite includes a multi-reactor fan-out and guarded join. The study runner retains complete per-run bundles and classifies outcomes independently of predictions. See the [claim ledger](claim-evidence.md), [M5 protocol](m5-protocol.md) and [remaining roadmap](remaining-roadmap.md).
+
+The historical measurements remain unchanged. The new frontend screen is not a final eligibility assessment. The clean export, full final evaluation, independent replication and student exercise remain release gates.

@@ -2,7 +2,7 @@
 
 ReLico is an executable Lean 4 translation framework from a supported fragment of Deterministic Timed Rebeca (DTR) to a generated subset of Lingua Franca (LF) targeting C++.
 
-[Research plan for verifying LF programs with Timed Rebeca](docs/lf-verification/README.md) (proposed reverse direction).
+[LF verification artifact and Docker replay](docs/lf-verification/artifact.md) · [Research documentation](docs/lf-verification/README.md).
 
 ## Overview
 

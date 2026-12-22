@@ -117,4 +117,10 @@ if __name__ == "__main__":
     ap.add_argument("--study", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
+    if ("evidenceSchema" in json.loads((args.study / "environment.json").read_text()) or
+            any("bundle" in row for row in json.loads((args.study / "paired/raw.json").read_text()))):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "m5"))
+        from validate import validate
+        validate(args.study.resolve())
     analyze(args.study, args.out)

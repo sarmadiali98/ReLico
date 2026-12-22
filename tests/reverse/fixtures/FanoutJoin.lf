@@ -1,0 +1,54 @@
+target C
+
+reactor Producer {
+    output out:int
+    state count:int = 0
+    reaction(startup) -> out {=
+        self->count = 1;
+        lf_set(out, self->count);
+    =}
+}
+
+reactor Left {
+    input in:int
+    output out:int
+    state count:int = 0
+    reaction(in) -> out {=
+        self->count = in->value + 1;
+        lf_set(out, self->count);
+    =}
+}
+
+reactor Right {
+    input in:int
+    output out:int
+    state count:int = 0
+    reaction(in) -> out {=
+        self->count = in->value + 2;
+        lf_set(out, self->count);
+    =}
+}
+
+reactor Join {
+    input a:int
+    input b:int
+    state result:int = 0
+    reaction(a, b) {=
+        if (a->is_present && b->is_present) {
+            self->result = a->value + b->value;
+        } else {
+            self->result = 0;
+        }
+    =}
+}
+
+main reactor FanoutJoin {
+    p = new Producer()
+    l = new Left()
+    r = new Right()
+    j = new Join()
+    p.out -> l.in
+    p.out -> r.in
+    l.out -> j.a
+    r.out -> j.b
+}

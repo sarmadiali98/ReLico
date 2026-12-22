@@ -1,0 +1,64 @@
+name: Artifact replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'evaluation/**'
+      - 'tools/reverse/**'
+      - 'Relico/**'
+      - 'docs/lf-verification/**'
+      - 'scripts/install-dependencies.sh'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/workflows/artifact-replay.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build reviewer image
+        run: |
+          docker build --platform linux/amd64 \
+            --build-arg RELICO_REVISION="${{ github.sha }}" \
+            --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            --label "org.opencontainers.image.revision=${{ github.sha }}" \
+            -f evaluation/m5/Dockerfile -t relico-artifact:ci .
+      - name: Replay archived evidence offline
+        run: |
+          mkdir -p replay-results
+          docker image inspect relico-artifact:ci --format '{{.Id}}' > replay-results/image-id.txt
+          docker run --rm --network none --cpus=2 --memory=8g \
+            -v "$PWD/replay-results:/results" relico-artifact:ci replay
+      - name: Verify positive and negative examples offline
+        run: |
+          mkdir -p demo-results
+          docker run --rm --network none --cpus=2 --memory=8g \
+            -v "$PWD/demo-results:/results" relico-artifact:ci demo
+      - name: Publish validated image to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-artifact"
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag relico-artifact:ci "$image:$GITHUB_SHA"
+          docker push "$image:$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artifact-replay
+          path: |
+            replay-results/
+            demo-results/

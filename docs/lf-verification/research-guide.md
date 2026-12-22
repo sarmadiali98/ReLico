@@ -1,6 +1,6 @@
 # Writing the LF → Timed Rebeca paper
 
-Start with the [M4.5 audit and release gates](m45-report.md). Work from the repository root. Write the results and limitations first and write the abstract last. Treat the M0–M4 reports as records of development. When they conflict with the code or a reproduced result, cite the narrower result and log the discrepancy.
+Start with the [consolidated audit](m45-consolidated-report.md). Work from the repository root. Write the results and limitations first and write the abstract last. Treat the M0–M4 reports as records of development. When they conflict with the code or a reproduced result, cite the narrower result and log the discrepancy.
 
 ## The question
 
@@ -10,35 +10,31 @@ A **reactor** owns state and runs reactions when triggers are present. A **tag**
 
 ## First lab
 
-Use Linux x86-64, Bash, Python 3, Git and Lean/Lake matching [lean-toolchain](../../lean-toolchain). Install the toolchain with elan if available. The first lab needs the local M4 files. If they are absent, use the single M2 replay in [the M2 report](m2-report.md) and record the missing release files. A full build avoids missing forward imports in SelectorWitness.
+Start with the [Docker artifact instructions](artifact.md). Build the image,
+run `replay` and `demo`, and inspect the mounted results. The demo checks a
+satisfied and a violated query. Compare their reports and the negative witness.
+The archived study includes 40 groups. Its replay validates evidence and
+regenerates the figures without rerunning timed experiments.
+
+For a new model, mount its directory and a fresh output directory into the
+image. Build the checker before invoking the translator.
 
 ~~~bash
-lake build
-for f in tests/reverse/*.lean; do lake env lean "$f" || exit 1; done
-python3 -m unittest discover -s tests/reverse -p 'test_*.py'
-python3 evaluation/m4/analyze.py --study docs/lf-verification/m4-data --out /tmp/relico-study-analysis
+mkdir -p new-results
+docker run --rm --network none -v "$PWD:/work:ro" -v "$PWD/new-results:/results" \
+  relico-artifact bash -c '
+    python3 tools/reverse/relico_lf.py /opt/bench/benchmarks/src/TrainDoor2.lf \
+      --tick-ns 1000000000 --horizon 1 --radix 4 --on s:0 --state s.sum \
+      --equals 4 --verify --rmc-jar "$RELICO_M4_RMC" --out /results/example
+    python3 tools/reverse/replay_bundle.py /results/example
+  '
 ~~~
 
-The archived query-safe results for TrainDoor2-3, TrainDoor2-4, ProcessSync-1 and TrafficLight-0 are true, false, false, true. A false result with an accepted certificate means the normalized systems matched and the checked predicate failed. A rejected certificate supplies no verification result. Reference firing counts describe one execution. A zero queried count indicates a vacuous reference result. Study [the two sink reports](m4-data/paired/) and compare query.json, model.rebeca, reference.json and report.json. Repeat the [octal regression](m45-report.md#frontend-regression) before making any file-level claim.
-
-For a new verification install Java 17 including javac, g++ and the RMC 2.14 jar. See [dependency installer](../../scripts/install-dependencies.sh) and [M0](m0-report.md). Check the digest against [M2](m2-report.md). LF, Uclid and Z3 are additional dependencies for comparisons. The paired study also uses CMake and GNU time.
-
-~~~bash
-base=$(mktemp -d)
-git clone https://github.com/lf-lang/lf-verifier-benchmarks "$base/bench"
-git -C "$base/bench" checkout 088cb5142f9f40ae41cc98c8c76788cb3878eaeb
-jar="$HOME/.cache/relico/rmc/2.14/rmc-2.14.jar"
-sha256sum "$jar"
-for v in 3 4; do
-  python3 tools/reverse/relico_lf.py "$base/bench/benchmarks/src/TrainDoor2.lf" \
-    --tick-ns 1000000000 --horizon 1 --radix 4 --on s:0 --state s.sum \
-    --equals "$v" --verify --rmc-jar "$jar" --out "$base/sink-$v" || exit 1
-done
-python3 tests/reverse/audit_m3.py --bench-root "$base/bench" --out "$base/audit.json"
-python3 evaluation/m4/analyze.py --study docs/lf-verification/m4-data --out "$base/figures"
-~~~
-
-Keep the output directories. The script's successful exit includes expected violations. Read the verdict, evidence and certificate fields. Inspect the failed query's witness with the graph and source-semantics caveats in M4.5. For an unsupported case find PingPong in the audit and draw the two direct owner edges. The positive action delay does not break that owner cycle. If tooling fails, inspect translation.log, rmc/generation.log, source-explore.log and bisim-check.log in that order. For a missing libz3java set the library path as in M0. For full study reproduction use [the M4 protocol](../../evaluation/m4/README.md). Keep results outside the checkout. Never turn a timeout, tool error or truncated search into a logical verdict.
+A rejected certificate supplies no verification result. Reference firing
+counts describe one execution. A zero queried count indicates a vacuous
+reference result. Inspect the query, model, reference and report together.
+For a tool failure inspect the logs in the output directory. Never turn a
+timeout, tool error or truncated search into a logical verdict.
 
 ## Draw the running example
 
@@ -61,7 +57,7 @@ Use [the generated model](m4-data/paired/TrainDoor2-3/artifacts/model.rebeca) an
 
 Read [ValidatedCompiler](../../Relico/Reverse/ValidatedCompiler.lean) first. Let S denote sourceNext, T denote targetNext over the supplied graph and R denote Paired. If the validated compiler returns successfully, the initial pair is in R. From any related pair, every single S edge must be matched on T and vice versa, reaching another related pair. A silent edge may be matched by zero or more silent edges. A visible edge requires exactly one identical visible label surrounded by silent edges. The label contains a tag and declaration-ordered reaction IDs with owner-local post-reaction stores. Empty firing tags, queue operations and clock edges are hidden. Thus the result concerns observations under this projection.
 
-| Claim a student can make | Inspect under Relico/Reverse | Conditions to state |
+| Claim to explain | Inspect under Relico/Reverse | Conditions to state |
 |---|---|---|
 | Successful reaction edges implement the declared ready-step rule | SourceExplorer.sourceNext_reaction_sound and sourceNext_reaction_complete, Specification.SourceStep | Shared runReaction primitive, successful edges, no independent proof of C semantics |
 | Tag encoding preserves strict order and is injective on bounded microsteps | PriorityPlan.tag_encoding_strict and tag_encoding_injective, encoded_positive_delay | Supply microstep bounds and distinguish mathematical integers from generated arithmetic |
@@ -69,7 +65,7 @@ Read [ValidatedCompiler](../../Relico/Reverse/ValidatedCompiler.lean) first. Let
 | A checked pair relation matches weak steps both ways | FiniteBisim.check_sound, FiniteExplorer.validateBoth_sound | Closure and initial pairing are added at the explorer layer. An empty relation alone proves nothing about startup |
 | Successful validated compilation yields correspondence | ValidatedCompiler.compileValidated_sound | Raw graph, candidate relation, fuel and ranks supplied. Text-to-graph fidelity trusted |
 | Silent paths have bounded length | validated_source_progress and validated_target_progress | Checked ranks and represented start. Normalized systems only |
-| Safety transfers between published traces | Transfer.trace_transfer, validated_safety, validated_safety_reflection and checked_safety_reflection | The last theorem assumes translationCheck and a true executable safety check. Transfer.commitsSafe_of_tagObservation additionally requires unique IDs and declared ownership. ReachableAudit.reachableBufferCheck_sound establishes checked buffer invariants for represented reachable states. Publication of each intermediate commit remains an open proof obligation. A failed check needs separate witness evidence |
+| Safety transfers between published traces | Transfer.trace_transfer, validated_safety, validated_safety_reflection and checked_safety_reflection | The last theorem assumes translationCheck and a true executable safety check. Transfer.commitsSafe_of_tagObservation additionally requires unique IDs and declared ownership. ReachableAudit.reachableBufferCheck_sound establishes checked buffer invariants for represented reachable states. The newer research verdict check establishes bounded publication and negative-result transfer. See the claim ledger for exact conditions |
 | A sticky flag records an abstract violation | MonitorProof.monitor_exact | Abstract commit list. See review for the missing executable link |
 | These four queries gave the recorded outcomes | [Matrix](m4-data/analysis/verdict-matrix.csv), [raw records](m4-data/paired/raw.json), [logs](m4-data/logs.tar.gz) | Three distinct programs, selected predicates, one instrumented reaction per case, bounded runs |
 
@@ -111,7 +107,7 @@ The plausible contribution is the combination of an executable LF/C-fragment pri
 - [Timed Actors and Their Formal Verification](https://arxiv.org/abs/2309.07302) provides target background. Compare the exact RMC version and transition semantics. Study classical translation validation, divergence-sensitive weak bisimulation and certifying model checking separately.
 - Check [LF actions](https://www.lf-lang.org/docs/writing-reactors/actions/) and [timers](https://www.lf-lang.org/docs/writing-reactors/time-and-timers/) against the pinned runtime. Record discrepancies between current documentation and historical binaries.
 
-**Independent writing test.** Without asking the supervisor, regenerate a figure, justify one table cell from raw records, explain why the sink fires once, identify the precise type of checked_safety_reflection, and demonstrate why a parser error could pass the graph checker before the fix. If any step requires unpublished knowledge, record it as an artifact defect before circulating the draft.
+**Independent writing test.** Regenerate a figure, justify one table cell from raw records, explain why the sink fires once, identify the precise type of checked_safety_reflection, and demonstrate why a parser error could pass the graph checker before the fix. If any step requires unpublished knowledge, record it as an artifact defect before circulating the draft.
 
 ## Replay the archived certificates
 
@@ -126,3 +122,25 @@ done
 ~~~
 
 For a newly generated bundle use `python3 tools/reverse/replay_bundle.py PATH`. This checks the listed files and graph correspondence. RMC execution and LF interpretation remain trusted. The historical certificates have narrower provenance evidence.
+
+## Reading the consolidated checker
+
+Read [the claim ledger](claim-evidence.md) alongside `Relico/Reverse/ReachableAudit.lean`. Start with `researchVerdictCheck`. It combines translation and progress checks, a buffer audit, a bounded publication search and a verdict check. The bounded audit checks every outgoing path for same-tag publication of each queried buffered commit. A publication witness then suffices for safety reflection. The positive theorem uses it to connect the published safety result to every reachable queried commit. The negative theorem searches for a snapshot with a present unequal value, then transfers the visible trace to the source.
+
+Run `lake env lean tests/reverse/ResearchAuditTests.lean` and read the axiom output. In a scratch file import `Relico.Reverse.ReachableAudit` and use `#print researchVerdictCheck_positive` and `#print researchVerdictCheck_negative` after opening `Relico.Reverse`. Explain the assumptions in your own words.
+
+## Scheduling lab
+
+Run `python3 tests/reverse/differential_scheduling.py --verify` with LF and RMC installed. In FanoutJoin, the producer sends one value to two independent reactors. The join waits for both inputs at the same tag. Compare by reaction ID and tag because independent reactions can appear in either order. Then inspect Mixed for zero-delay collisions and positive delay from a nonzero microstep. Each run is one native execution. Use the checked certificate to discuss the bounded normalized systems.
+
+Run a negative verification and inspect `witness.json`. Its edge list includes the publication edge. Compare it with `report.json` and run `python3 tests/reverse/mutate_bundle.py PATH_TO_NEGATIVE_BUNDLE`. The mutation test changes checksums along with the evidence. Explain why hashes alone cannot establish correctness.
+
+For evaluation writing, read [the M5 protocol](m5-protocol.md). Distinguish the 24-file frontend screen, the four-query pilot and a final study. Describe exclusions, non-vacuity, sampling and limits before comparing times. Record any missing information in the handoff checklist.
+
+## M5 evaluation exercise
+
+Use [the working study](m5-working-study.md) to extract and validate the
+archive. Trace one row of the verdict matrix to its query, LF log, TR report
+and Lean certificate. Explain why the 14 excluded inputs do not enter the
+timing comparison. Regenerate the wall-time plot and discuss the limits of
+comparing the two pipelines. Use the offline replay and demo to check each step before drafting.

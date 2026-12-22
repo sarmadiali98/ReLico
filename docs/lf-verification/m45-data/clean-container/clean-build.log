@@ -1,0 +1,606 @@
+✔ [2/400] Built Relico.Common.Time (921ms)
+✔ [3/400] Built Relico.Common.Occurrence (909ms)
+✔ [4/400] Built Relico.Common.Value (1.1s)
+✔ [5/400] Built Relico.Common.WeakTransition (1.8s)
+✔ [6/400] Built Relico.Common.Store (1.8s)
+✔ [7/400] Built Relico.Common.Name (1.8s)
+✔ [8/400] Built Relico.Frontend.Schema (2.1s)
+✔ [9/400] Built Relico.Frontend.GeneralDiagnostic (1.9s)
+✔ [10/400] Built Relico.Benchmark.Main (1.7s)
+✔ [11/400] Built Relico.Frontend.MultiStorePayloadSchema (3.8s)
+✔ [12/400] Built Relico.LF.Syntax (2.3s)
+✔ [13/400] Built Relico.DTR.Syntax (2.7s)
+✔ [14/400] Built Relico.Frontend.GeneralSchema (4.3s)
+✔ [15/400] Built Relico.Common.ParameterStore (1.1s)
+✔ [16/400] Built Relico.Common.StateStore (1.1s)
+✔ [17/400] Built Relico.Common.ActorTopology (2.6s)
+✔ [18/400] Built Relico.Common.WeakExecution (2.1s)
+✔ [19/400] Built Relico.Frontend.StoreSchema (1.0s)
+✔ [20/400] Built Relico.LF.CppPrinter (1.2s)
+✔ [21/400] Built Relico.Frontend.GlobalMultiStorePayloadSchema (1.8s)
+✔ [22/400] Built Relico.LF.PayloadSyntax (1000ms)
+✔ [23/400] Built Relico.LF.WellFormed (1.0s)
+✔ [24/400] Built Relico.Common.DisciplinedRank (6.5s)
+✔ [25/400] Built Relico.LF.StoreSyntax (1.5s)
+✔ [26/400] Built Relico.LF.State (1.9s)
+✔ [27/400] Built Relico.DTR.PayloadSyntax (1.2s)
+✔ [28/400] Built Relico.Frontend.Decoder (1.8s)
+✔ [29/400] Built Relico.DTR.WellFormed (1.1s)
+⚠ [30/400] Built Relico.DTR.MessageServerPriority (1.4s)
+warning: Relico/DTR/MessageServerPriority.lean:320:8: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [31/400] Built Relico.Common.StateStoreCoverage (1.2s)
+✔ [32/400] Built Relico.DTR.State (1.8s)
+✔ [33/400] Built Relico.DTR.StoreSyntax (1.8s)
+✔ [34/400] Built Relico.Translation.NameGeneration (1.2s)
+✔ [35/400] Built Relico.Common.QueueOrderIso (1.1s)
+✔ [36/400] Built Relico.Correctness.WeakBisimulationTrace (1.6s)
+✔ [37/400] Built Relico.LF.PayloadCppPrinter (1.5s)
+✔ [38/400] Built Relico.Frontend.MultiStoreSchema (2.0s)
+✔ [39/400] Built Relico.LF.StoreCppPrinter (831ms)
+✔ [40/400] Built Relico.LF.Initialization (901ms)
+✔ [41/400] Built Relico.LF.MultiStoreSyntax (1.6s)
+✔ [42/400] Built Relico.LF.Scheduling (1.2s)
+✔ [43/400] Built Relico.LF.Evaluation (870ms)
+✔ [44/400] Built Relico.Reverse.Syntax (14s)
+✔ [45/400] Built Relico.DTR.PayloadWellFormed (922ms)
+⚠ [46/400] Built Relico.LF.StoreState (1.4s)
+warning: Relico/LF/StoreState.lean:129:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [47/400] Built Relico.DTR.StoreState (1.2s)
+warning: Relico/DTR/StoreState.lean:133:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [48/400] Built Relico.DTR.Scheduling (1.1s)
+✔ [49/400] Built Relico.DTR.Evaluation (1.2s)
+✔ [50/400] Built Relico.Translation.Basic (1.1s)
+✔ [51/400] Built Relico.DTR.MultiStoreSyntax (1.4s)
+✔ [52/400] Built Relico.Frontend.StoreDecoder (1.4s)
+✔ [53/400] Built Relico.DTR.GeneralSyntax (7.3s)
+✔ [54/400] Built Relico.LF.MultiStoreCppPrinter (1.7s)
+✔ [55/400] Built Relico.LF.DispatchSemantics (800ms)
+✔ [56/400] Built Relico.LF.MultiStoreReactionScheduling (1.1s)
+✔ [57/400] Built Relico.LF.StoreEvaluation (901ms)
+✔ [58/400] Built Relico.LF.MultiStorePayloadSyntax (2.9s)
+✔ [59/400] Built Relico.LF.PayloadExpression (1.3s)
+✔ [60/400] Built Relico.LF.PayloadSemantics (1.4s)
+✔ [61/400] Built Relico.LF.Semantics (1.1s)
+✔ [62/400] Built Relico.LF.StoreDispatchSemantics (989ms)
+✔ [63/400] Built Relico.LF.GeneralSyntax (8.5s)
+✔ [64/400] Built Relico.LF.StoreInitialization (1.0s)
+✔ [65/400] Built Relico.DTR.MultiStorePriorityScheduling (1.2s)
+✔ [66/400] Built Relico.DTR.StoreDispatchSemantics (1.1s)
+✔ [67/400] Built Relico.Reverse.FiniteBisim (4.5s)
+✔ [68/400] Built Relico.DTR.DispatchSemantics (1.0s)
+✔ [69/400] Built Relico.DTR.StoreEvaluation (1.1s)
+✔ [70/400] Built Relico.Reverse.Validate (5.1s)
+✔ [71/400] Built Relico.DTR.Semantics (1.1s)
+✔ [72/400] Built Relico.DTR.PayloadExpression (1.2s)
+✔ [73/400] Built Relico.Correctness.Expression (965ms)
+✔ [74/400] Built Relico.DTR.PayloadSemantics (1.5s)
+✔ [75/400] Built Relico.Translation.StoreBasic (1.0s)
+✔ [76/400] Built Relico.Translation.PayloadBasic (873ms)
+✔ [77/400] Built Relico.Translation.CppBackend (832ms)
+✔ [78/400] Built Relico.Correctness.Structural (1.0s)
+✔ [79/400] Built Relico.Benchmark.ArtifactExporter (1.2s)
+✔ [80/400] Built Relico.Correctness.Inversion (1.0s)
+✔ [81/400] Built Relico.Frontend.MultiStoreDecoder (1.8s)
+✔ [82/400] Built Relico.DTR.GeneralPriority (2.3s)
+✔ [83/400] Built Relico.DTR.MultiStorePayloadSyntax (2.8s)
+✔ [84/400] Built Relico.LF.MultiStoreDispatchSemantics (902ms)
+✔ [85/400] Built Relico.DTR.GeneralWellFormed (2.6s)
+✔ [86/400] Built Relico.LF.StoreWellFormed (1.1s)
+✔ [87/400] Built Relico.DTR.GeneralEvaluation (3.1s)
+✔ [88/400] Built Relico.LF.MultiStorePayloadCppPrinter (1.4s)
+✔ [89/400] Built Relico.LF.MultiStorePayloadSemantics (1.6s)
+✔ [90/400] Built Relico.LF.PayloadMachine (1.0s)
+✔ [91/400] Built Relico.LF.StoreSemantics (1.0s)
+✔ [92/400] Built Relico.LF.BoundPayloadSyntax (1.5s)
+✔ [93/400] Built Relico.LF.TraceSemantics (803ms)
+✔ [94/400] Built Relico.LF.MachineSemantics (1.1s)
+✔ [95/400] Built Relico.LF.MultiStoreInitialization (904ms)
+✔ [96/400] Built Relico.Frontend.GeneralElaborator (6.2s)
+✔ [97/400] Built Relico.LF.GeneralWellFormed (2.0s)
+✔ [98/400] Built Relico.LF.GeneralRuntime (2.7s)
+✔ [99/400] Built Relico.DTR.MultiStoreDispatchSemantics (1.2s)
+✔ [100/400] Built Relico.LF.GeneralEvaluation (3.1s)
+✔ [101/400] Built Relico.DTR.StoreWellFormed (1.3s)
+✔ [102/400] Built Relico.Correctness.ExpressionStore (900ms)
+✔ [103/400] Built Relico.Correctness.Correspondence (1.0s)
+✔ [104/400] Built Relico.DTR.TraceSemantics (903ms)
+✔ [105/400] Built Relico.DTR.StoreSemantics (919ms)
+✔ [106/400] Built Relico.DTR.MachineSemantics (1.2s)
+✔ [107/400] Built Relico.DTR.RuntimeWellFormed (1.0s)
+✔ [108/400] Built Relico.Translation.PayloadBinding (1.2s)
+✔ [109/400] Built Relico.LF.GeneralCppPrinter (6.5s)
+✔ [110/400] Built Relico.DTR.PayloadMachine (1.0s)
+✔ [111/400] Built Relico.Translation.MultiStoreBasic (1.2s)
+✔ [112/400] Built Relico.Reverse.FiniteExplorer (5.1s)
+✔ [113/400] Built Relico.DTR.BoundPayloadSyntax (1.7s)
+✔ [114/400] Built Relico.Translation.StoreCppBackend (1.1s)
+✔ [115/400] Built Relico.Reverse.Evaluation (4.5s)
+✔ [116/400] Built Relico.Frontend.BridgeCheck (1.1s)
+✔ [117/400] Built Relico.DTR.MultiStorePayloadPriority (1.2s)
+✔ [118/400] Built Relico.LF.MultiStoreWellFormed (1.1s)
+✔ [119/400] Built Relico.LF.StoreModelWellFormed (1.0s)
+✔ [120/400] Built Relico.Frontend.MultiStorePayloadDecoder (2.0s)
+✔ [121/400] Built Relico.DTR.MultiStorePayloadSemantics (1.6s)
+⚠ [122/400] Built Relico.LF.MultiStorePayloadDispatch (1.2s)
+warning: Relico/LF/MultiStorePayloadDispatch.lean:161:12: This simp argument is unused:
+  hLeft
+
+Hint: Omit it from the simp argument list.
+  simp [̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵L̵F̵.̵M̵u̵l̵t̵i̵S̵t̵o̵r̵e̵P̵a̵y̵l̵o̵a̵d̵R̵e̵a̵c̵t̵i̵o̵n̵A̵c̵t̵i̵o̵n̵P̵r̵e̵c̵e̵d̵e̵s̵O̵r̵E̵q̵u̵a̵l̵,̵[̲L̲F̲.̲M̲u̲l̲t̲i̲S̲t̲o̲r̲e̲P̲a̲y̲l̲o̲a̲d̲R̲e̲a̲c̲t̲i̲o̲n̲A̲c̲t̲i̲o̲n̲P̲r̲e̲c̲e̲d̲e̲s̲O̲r̲E̲q̲u̲a̲l̲,̲
+            multiStorePayloadReactionActionPrecedesOrEqualBool, hTrigger, h̵L̵e̵f̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵R̵i̵g̵h̵t̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵]̵h̲R̲i̲g̲h̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [123/400] Built Relico.LF.GlobalMultiStorePayload (1.5s)
+✔ [124/400] Built Relico.LF.StoreMachineSemantics (1.4s)
+✔ [125/400] Built Relico.LF.StoreTrace (999ms)
+✔ [126/400] Built Relico.LF.MachineTraceSemantics (828ms)
+✔ [127/400] Built Relico.LF.BoundPayloadState (1.6s)
+✔ [128/400] Built Relico.DTR.StoreModelWellFormed (841ms)
+✔ [129/400] Built Relico.Frontend.GeneralDecoder (1.2s)
+✔ [130/400] Built Relico.DTR.MultiStoreWellFormed (1.5s)
+✔ [131/400] Built Relico.Correctness.StoreStructural (1.1s)
+✔ [132/400] Built Relico.Correctness.PayloadCorrespondence (1.1s)
+✔ [133/400] Built Relico.Correctness.Forward (1.3s)
+✔ [134/400] Built Relico.Correctness.StoreForward (1.2s)
+✔ [135/400] Built Relico.DTR.StoreMachineSemantics (1.5s)
+✔ [136/400] Built Relico.DTR.MachineTraceSemantics (996ms)
+✔ [137/400] Built Relico.DTR.StoreTrace (1.3s)
+✔ [138/400] Built Relico.Correctness.Dispatch (1.4s)
+✔ [139/400] Built Relico.Correctness.RuntimeInvariant (1.2s)
+✔ [140/400] Built Relico.Translation.MultiStoreCppBackend (705ms)
+✔ [141/400] Built Relico.DTR.Initialization (915ms)
+✔ [142/400] Built Relico.Correctness.PriorityOrder (1.3s)
+✔ [143/400] Built Relico.Translation.BoundPayloadBasic (814ms)
+✔ [144/400] Built Relico.DTR.BoundPayloadTimingWellFormed (1.0s)
+✔ [145/400] Built Relico.Benchmark.StoreArtifactExporter (1.1s)
+✔ [146/400] Built Relico.Frontend.StoreBridgeCheck (1.0s)
+⚠ [147/400] Built Relico.Translation.GeneralRouting (8.1s)
+warning: Relico/Translation/GeneralRouting.lean:4561:26: This simp argument is unused:
+  hClass
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵h̵C̵l̵a̵s̵s̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Relico/Translation/GeneralRouting.lean:4567:26: This simp argument is unused:
+  hTail
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵h̵T̵a̵i̵l̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [148/400] Built Relico.Translation.MultiStorePayloadBasic (1.2s)
+✔ [149/400] Built Relico.LF.MultiStoreSemantics (1.1s)
+✔ [150/400] Built Relico.LF.MultiStoreModelWellFormed (1.2s)
+⚠ [151/400] Built Relico.DTR.MultiStorePayloadDispatch (1.4s)
+warning: Relico/DTR/MultiStorePayloadDispatch.lean:165:8: This simp argument is unused:
+  hLeft
+
+Hint: Omit it from the simp argument list.
+  simp [̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵D̵T̵R̵.̵M̵u̵l̵t̵i̵S̵t̵o̵r̵e̵P̵a̵y̵l̵o̵a̵d̵S̵e̵r̵v̵e̵r̵N̵a̵m̵e̵P̵r̵e̵c̵e̵d̵e̵s̵O̵r̵E̵q̵u̵a̵l̵,̵[̲D̲T̲R̲.̲M̲u̲l̲t̲i̲S̲t̲o̲r̲e̲P̲a̲y̲l̲o̲a̲d̲S̲e̲r̲v̲e̲r̲N̲a̲m̲e̲P̲r̲e̲c̲e̲d̲e̲s̲O̲r̲E̲q̲u̲a̲l̲,̲
+        multiStorePayloadServerNamePrecedesOrEqualBool, h̵L̵e̵f̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵R̵i̵g̵h̵t̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵]̵h̲R̲i̲g̲h̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [152/400] Built Relico.DTR.GlobalMultiStorePayload (1.7s)
+✔ [153/400] Built Relico.LF.DetailedMultiStorePayloadRuntime (1.3s)
+✔ [154/400] Built Relico.LF.GlobalMultiStorePayloadDispatch (932ms)
+✔ [155/400] Built Relico.LF.GlobalMultiStorePayloadExternalSend (1.4s)
+✔ [156/400] Built Relico.LF.StoreMachineTraceSemantics (907ms)
+✔ [157/400] Built Relico.LF.BoundPayloadSemantics (930ms)
+✔ [158/400] Built Relico.LF.BoundPayloadDispatch (1.1s)
+✔ [159/400] Built Relico.DTR.MultiStoreModelWellFormed (1.0s)
+✔ [160/400] Built Relico.Frontend.GeneralBridgeCheck (1.3s)
+✔ [161/400] Built Relico.DTR.MultiStoreSemantics (1.4s)
+✔ [162/400] Built Relico.Correctness.StoreModelStructural (1.2s)
+✔ [163/400] Built Relico.Correctness.PayloadStep (1.1s)
+✔ [164/400] Built Relico.Correctness.PayloadDispatchQueue (983ms)
+✔ [165/400] Built Relico.DTR.StoreMachineTraceSemantics (1.1s)
+✔ [166/400] Built Relico.Correctness.StoreBackward (1.2s)
+✔ [167/400] Built Relico.DTR.StoreRuntimeWellFormed (900ms)
+✔ [168/400] Built Relico.DTR.BoundPayloadState (1.4s)
+✔ [169/400] Built Relico.Correctness.Backward (1.3s)
+✔ [170/400] Built Relico.Correctness.DispatchInvariant (1.0s)
+✔ [171/400] Built Relico.Correctness.DispatchForward (1.2s)
+✔ [172/400] Built Relico.Reverse.Scheduler (6.3s)
+✔ [173/400] Built Relico.Benchmark.MultiStoreArtifactExporter (1.1s)
+✔ [174/400] Built Relico.Frontend.MultiStoreBridgeCheck (1.2s)
+✔ [175/400] Built Relico.Translation.MultiStorePayloadCppBackend (1.1s)
+✔ [176/400] Built Relico.Frontend.MultiStorePayloadBridgeCheck (1.0s)
+✔ [177/400] Built Relico.LF.MultiStoreMachineSemantics (1.1s)
+✔ [178/400] Built Relico.Correctness.MultiStorePayloadStatementCorrespondence (1.8s)
+✔ [179/400] Built Relico.LF.PriorityTimingInvariant (1.1s)
+✔ [180/400] Built Relico.DTR.DetailedMultiStorePayloadRuntime (1.1s)
+⚠ [181/400] Built Relico.Correctness.MultiStorePayloadPriorityOrder (1.5s)
+warning: Relico/Correctness/MultiStorePayloadPriorityOrder.lean:59:10: This simp argument is unused:
+  hActionLeft
+
+Hint: Omit it from the simp argument list.
+  simp [̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵D̵T̵R̵.̵m̵u̵l̵t̵i̵S̵t̵o̵r̵e̵P̵a̵y̵l̵o̵a̵d̵S̵e̵r̵v̵e̵r̵N̵a̵m̵e̵P̵r̵e̵c̵e̵d̵e̵s̵O̵r̵E̵q̵u̵a̵l̵_̵c̵o̵n̵s̵,̵[̲D̲T̲R̲.̲m̲u̲l̲t̲i̲S̲t̲o̲r̲e̲P̲a̲y̲l̲o̲a̲d̲S̲e̲r̲v̲e̲r̲N̲a̲m̲e̲P̲r̲e̲c̲e̲d̲e̲s̲O̲r̲E̲q̲u̲a̲l̲_̲c̲o̲n̲s̲,̲
+            LF.multiStorePayloadReactionActionPrecedesOrEqual_cons,
+            Translation.compileMultiStorePayloadReaction, h̵L̵e̵f̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵A̵c̵t̵i̵o̵n̵L̵e̵f̵t̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵]̵h̲L̲e̲f̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Relico/Correctness/MultiStorePayloadPriorityOrder.lean:122:12: This simp argument is unused:
+  hLeft
+
+Hint: Omit it from the simp argument list.
+  simp [̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵D̵T̵R̵.̵m̵u̵l̵t̵i̵S̵t̵o̵r̵e̵P̵a̵y̵l̵o̵a̵d̵S̵e̵r̵v̵e̵r̵N̵a̵m̵e̵P̵r̵e̵c̵e̵d̵e̵s̵O̵r̵E̵q̵u̵a̵l̵_̵c̵o̵n̵s̵,̵[̲D̲T̲R̲.̲m̲u̲l̲t̲i̲S̲t̲o̲r̲e̲P̲a̲y̲l̲o̲a̲d̲S̲e̲r̲v̲e̲r̲N̲a̲m̲e̲P̲r̲e̲c̲e̲d̲e̲s̲O̲r̲E̲q̲u̲a̲l̲_̲c̲o̲n̲s̲,̲
+              LF.multiStorePayloadReactionActionPrecedesOrEqual_cons,
+              Translation.compileMultiStorePayloadReaction, h̵L̵e̵f̵t̵,̵hRight, hActionLeft, hActionRight,
+              hRightNotLeft, h̵A̵c̵t̵i̵o̵n̵R̵i̵g̵h̵t̵N̵o̵t̵L̵e̵f̵t̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵]̵h̲A̲c̲t̲i̲o̲n̲R̲i̲g̲h̲t̲N̲o̲t̲L̲e̲f̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Relico/Correctness/MultiStorePayloadPriorityOrder.lean:124:12: This simp argument is unused:
+  hActionLeft
+
+Hint: Omit it from the simp argument list.
+  simp [̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵D̵T̵R̵.̵m̵u̵l̵t̵i̵S̵t̵o̵r̵e̵P̵a̵y̵l̵o̵a̵d̵S̵e̵r̵v̵e̵r̵N̵a̵m̵e̵P̵r̵e̵c̵e̵d̵e̵s̵O̵r̵E̵q̵u̵a̵l̵_̵c̵o̵n̵s̵,̵[̲D̲T̲R̲.̲m̲u̲l̲t̲i̲S̲t̲o̲r̲e̲P̲a̲y̲l̲o̲a̲d̲S̲e̲r̲v̲e̲r̲N̲a̲m̲e̲P̲r̲e̲c̲e̲d̲e̲s̲O̲r̲E̲q̲u̲a̲l̲_̲c̲o̲n̲s̲,̲
+              LF.multiStorePayloadReactionActionPrecedesOrEqual_cons,
+              Translation.compileMultiStorePayloadReaction, hLeft, hRight, h̵A̵c̵t̵i̵o̵n̵L̵e̵f̵t̵,̵hActionRight,
+              hRightNotLeft, h̵A̵c̵t̵i̵o̵n̵R̵i̵g̵h̵t̵N̵o̵t̵L̵e̵f̵t̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵]̵h̲A̲c̲t̲i̲o̲n̲R̲i̲g̲h̲t̲N̲o̲t̲L̲e̲f̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Relico/Correctness/MultiStorePayloadPriorityOrder.lean:125:12: This simp argument is unused:
+  hActionRight
+
+Hint: Omit it from the simp argument list.
+  simp [̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵D̵T̵R̵.̵m̵u̵l̵t̵i̵S̵t̵o̵r̵e̵P̵a̵y̵l̵o̵a̵d̵S̵e̵r̵v̵e̵r̵N̵a̵m̵e̵P̵r̵e̵c̵e̵d̵e̵s̵O̵r̵E̵q̵u̵a̵l̵_̵c̵o̵n̵s̵,̵[̲D̲T̲R̲.̲m̲u̲l̲t̲i̲S̲t̲o̲r̲e̲P̲a̲y̲l̲o̲a̲d̲S̲e̲r̲v̲e̲r̲N̲a̲m̲e̲P̲r̲e̲c̲e̲d̲e̲s̲O̲r̲E̲q̲u̲a̲l̲_̲c̲o̲n̲s̲,̲
+              LF.multiStorePayloadReactionActionPrecedesOrEqual_cons,
+              Translation.compileMultiStorePayloadReaction, hLeft, hRight, hActionLeft, h̵A̵c̵t̵i̵o̵n̵R̵i̵g̵h̵t̵,̵hRightNotLeft,
+              h̵A̵c̵t̵i̵o̵n̵R̵i̵g̵h̵t̵N̵o̵t̵L̵e̵f̵t̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵]̵h̲A̲c̲t̲i̲o̲n̲R̲i̲g̲h̲t̲N̲o̲t̲L̲e̲f̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [182/400] Built Relico.LF.DetailedMultiStorePayloadSemantics (1.4s)
+✔ [183/400] Built Relico.Translation.GlobalMultiStorePayloadBasic (1.3s)
+✔ [184/400] Built Relico.DTR.GlobalMultiStorePayloadDispatch (1.2s)
+✔ [185/400] Built Relico.LF.GlobalMultiStorePayloadExternalSendStatement (1.3s)
+✔ [186/400] Built Relico.LF.GlobalMultiStorePayloadActorOrder (2.0s)
+✔ [187/400] Built Relico.DTR.PriorityTimingWellFormed (1.8s)
+✔ [188/400] Built Relico.DTR.GlobalMultiStorePayloadExternalSend (3.6s)
+⚠ [189/400] Built Relico.Correctness.MultiStoreStructural (2.2s)
+warning: Relico/Correctness/MultiStoreStructural.lean:301:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Relico/Correctness/MultiStoreStructural.lean:193:5: Variable name `hMessageServerNames` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [190/400] Built Relico.LF.DetailedBoundPayloadSemantics (2.9s)
+✔ [191/400] Built Relico.Correctness.MultiStoreForward (1.4s)
+✔ [192/400] Built Relico.DTR.MultiStoreMachineSemantics (1.5s)
+✔ [193/400] Built Relico.Correctness.PayloadTrace (1.5s)
+✔ [194/400] Built Relico.Correctness.BoundPayloadState (1.1s)
+✔ [195/400] Built Relico.Correctness.StoreTrace (1.7s)
+✔ [196/400] Built Relico.DTR.StoreInitialization (1.6s)
+✔ [197/400] Built Relico.Correctness.MachineInvariant (1.4s)
+✔ [198/400] Built Relico.DTR.BoundPayloadDispatch (2.2s)
+✔ [199/400] Built Relico.Correctness.Trace (1.0s)
+✔ [200/400] Built Relico.DTR.BoundPayloadSemantics (2.2s)
+✔ [201/400] Built Relico.Correctness.Machine (1.2s)
+✔ [202/400] Built Relico.Correctness.DirectLFBagQueueCorrespondence (1.5s)
+✔ [203/400] Built Relico.Reverse.SharedOutputProof (3.7s)
+✔ [204/400] Built Relico.Correctness.StoreDispatch (1.6s)
+✔ [205/400] Built Relico.Frontend.MultiStorePayloadCppBackend (1.1s)
+✔ [206/400] Built Relico.Benchmark.MultiStorePayloadArtifactExporter (1.7s)
+✔ [207/400] Built Relico.Reverse.Bounds (3.9s)
+✔ [208/400] Built Relico.LF.BoundPayloadRuntimeInvariant (1.0s)
+✔ [209/400] Built Relico.LF.MultiStoreMachineTraceSemantics (1.6s)
+✔ [210/400] Built Relico.DTR.DetailedMultiStorePayloadSemantics (1.7s)
+✔ [211/400] Built Relico.Reverse.TimerProof (6.2s)
+✔ [212/400] Built Relico.LF.DetailedMultiStorePayloadWeakSemantics (1.5s)
+✔ [213/400] Built Relico.LF.DetailedMultiStoreSemantics (3.2s)
+✔ [214/400] Built Relico.DTR.GlobalMultiStorePayloadActorPriority (1.8s)
+✔ [215/400] Built Relico.Correctness.PriorityTiming (1.3s)
+✔ [216/400] Built Relico.Translation.GlobalMultiStorePayloadExternalSend (1.3s)
+✔ [217/400] Built Relico.LF.GlobalMultiStorePayloadExternalSendFrame (1.6s)
+✔ [218/400] Built Relico.LF.DetailedBoundPayloadWeakSemantics (1.9s)
+✔ [219/400] Built Relico.DTR.GlobalMultiStorePayloadExternalSendStatement (2.4s)
+✔ [220/400] Built Relico.DTR.MultiStoreRuntimeWellFormed (1.4s)
+✔ [221/400] Built Relico.Correctness.MultiStoreBackward (2.0s)
+✔ [222/400] Built Relico.DTR.MultiStoreMachineTraceSemantics (929ms)
+✔ [223/400] Built Relico.DTR.PriorityTimingInvariant (1.0s)
+✔ [224/400] Built Relico.DTR.DetailedMultiStoreSemantics (2.8s)
+✔ [225/400] Built Relico.Correctness.Initialization (868ms)
+✔ [226/400] Built Relico.Correctness.StoreInitialization (1.1s)
+✔ [227/400] Built Relico.Correctness.BoundPayloadDispatch (1.4s)
+✔ [228/400] Built Relico.Correctness.BoundPayloadStep (1.3s)
+✔ [229/400] Built Relico.Correctness.MachineTrace (927ms)
+⚠ [230/400] Built Relico.Correctness.MultiStorePayloadBaseSelectionCompatibility (1.5s)
+warning: Relico/Correctness/MultiStorePayloadBaseSelectionCompatibility.lean:905:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [231/400] Built Relico.Correctness.StoreMachine (1.2s)
+✔ [232/400] Built Relico.DTR.DetailedBoundPayloadSemantics (2.3s)
+⚠ [233/400] Built Relico.Correctness.DirectLFSelectionCompatibility (1.7s)
+warning: Relico/Correctness/DirectLFSelectionCompatibility.lean:905:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [234/400] Built Relico.Translation.GeneralBasic (21s)
+✔ [235/400] Built Relico.DTR.DetailedMultiStorePayloadWeakSemantics (1.1s)
+✔ [236/400] Built Relico.Correctness.PriorityEligibility (1.1s)
+✔ [237/400] Built Relico.LF.DetailedWeakSemantics (1.6s)
+✔ [238/400] Built Relico.Translation.GlobalMultiStorePayloadActorOrder (1.3s)
+✔ [239/400] Built Relico.Frontend.GlobalMultiStorePayloadDecoder (1.7s)
+✔ [240/400] Built Relico.Reverse.Specification (3.7s)
+✔ [241/400] Built Relico.LF.GlobalMultiStorePayloadOneStep (1.0s)
+✔ [242/400] Built Relico.Translation.GlobalMultiStorePayloadExternalSendStatement (921ms)
+✔ [243/400] Built Relico.Correctness.GlobalMultiStorePayloadDeclaredFragment (1.4s)
+✔ [244/400] Built Relico.DTR.MultiStoreInitialization (1.2s)
+✔ [245/400] Built Relico.DTR.GlobalMultiStorePayloadExternalSendFrame (2.5s)
+✔ [246/400] Built Relico.DTR.DetailedWeakSemantics (1.7s)
+✔ [247/400] Built Relico.Correctness.MachineTraceForward (1.3s)
+✔ [248/400] Built Relico.DTR.GeneralState (4.3s)
+✔ [249/400] Built Relico.Correctness.DetailedMultiStoreRefinement (2.1s)
+✔ [250/400] Built Relico.Correctness.MultiStorePayloadBaseSelectionRemoval (1.4s)
+✔ [251/400] Built Relico.Correctness.MultiStorePayloadSelectionCompatibility (1.1s)
+✔ [252/400] Built Relico.Correctness.StoreMachineTrace (1.3s)
+✔ [253/400] Built Relico.Correctness.DetailedBoundPayloadStateCorrespondence (1.8s)
+✔ [254/400] Built Relico.DTR.DetailedBoundPayloadWeakSemantics (1.6s)
+✔ [255/400] Built Relico.Correctness.GeneralPriorityOrder (1.3s)
+✔ [256/400] Built Relico.Correctness.DirectLFPayloadSelectionCompatibility (1.5s)
+✔ [257/400] Built Relico.Correctness.DirectLFSelectionRemoval (1.4s)
+✔ [258/400] Built Relico.Correctness.GeneralEvaluation (2.6s)
+✔ [259/400] Built Relico.LF.DetailedWeakExecution (1.5s)
+✔ [260/400] Built Relico.Correctness.MultiStoreDispatch (1.6s)
+✔ [261/400] Built Relico.Correctness.GlobalMultiStorePayloadActorSelectionCorrespondence (1.4s)
+✔ [262/400] Built Relico.LF.GlobalMultiStorePayloadFiniteExecution (900ms)
+✔ [263/400] Built Relico.Correctness.MultiStoreInitialization (924ms)
+✔ [264/400] Built Relico.Correctness.GlobalMultiStorePayloadActorPriorityBoundary (1000ms)
+✔ [265/400] Built Relico.Translation.GlobalMultiStorePayloadExternalSendFrame (1000ms)
+✔ [266/400] Built Relico.DTR.DetailedWeakExecution (1.6s)
+✔ [267/400] Built Relico.Correctness.MachineInitialization (923ms)
+✔ [268/400] Built Relico.DTR.GlobalMultiStorePayloadOneStep (1.0s)
+✔ [269/400] Built Relico.DTR.DisciplinedModel (1.8s)
+✔ [270/400] Built Relico.Reverse.DispatchProof (4.3s)
+✔ [271/400] Built Relico.DTR.GeneralActorSelection (1.8s)
+✔ [272/400] Built Relico.Correctness.DetailedWeakFoundation (2.1s)
+✔ [273/400] Built Relico.Reverse.PriorityPlan (4.6s)
+✔ [274/400] Built Relico.DTR.GeneralRuntime (2.6s)
+✔ [275/400] Built Relico.Correctness.MultiStorePayloadBaseDispatchSelection (1.4s)
+✔ [276/400] Built Relico.Correctness.StoreExecutableTranslation (1.2s)
+✔ [277/400] Built Relico.Correctness.MultiStorePayloadSelectionRemoval (1.3s)
+✔ [278/400] Built Relico.Correctness.DirectLFPayloadSelectionRemoval (1.2s)
+✔ [279/400] Built Relico.Correctness.DetailedBoundPayloadWeakFoundation (1.6s)
+✔ [280/400] Built Relico.Correctness.DirectLFSelectionAppend (1.1s)
+✔ [281/400] Built Relico.Correctness.MultiStoreMachine (1.1s)
+✔ [282/400] Built Relico.Correctness.DirectLFDispatchSelection (1.1s)
+✔ [283/400] Built Relico.Investigation.ActorPriority.IsolatedScheduler (1.4s)
+✔ [284/400] Built Relico.Correctness.ExecutableTranslation (1.0s)
+✔ [285/400] Built Relico.DTR.GlobalMultiStorePayloadFiniteExecution (1.0s)
+✔ [286/400] Built Relico.DTR.DisciplinedModelToy (895ms)
+✔ [287/400] Built Relico.Correctness.MultiStorePayloadDispatchSelection (1.3s)
+✔ [288/400] Built Relico.Correctness.DetailedStateCorrespondence (1.8s)
+✔ [289/400] Built Relico.DTR.GeneralSemantics (2.1s)
+✔ [290/400] Built Relico.Correctness.DirectLFStatementForward (1.4s)
+✔ [291/400] Built Relico.Correctness.DetailedBoundPayloadForwardWeakSimulation (1.9s)
+✔ [292/400] Built Relico.Correctness.PriorityMachineTiming (1.4s)
+✔ [293/400] Built Relico.Correctness.DirectLFPayloadDispatchSelection (1.2s)
+✔ [294/400] Built Relico.Reverse.OrderProof (4.0s)
+⚠ [295/400] Built Relico.Reverse.SourceExplorer (5.2s)
+warning: Relico/Reverse/SourceExplorer.lean:19:11: instance `Relico.Reverse.beforeListDecidable` must be marked with `@[reducible]` or `@[implicit_reducible]`
+✔ [296/400] Built Relico.Investigation.ActorPriority.ErasureImpossibility (1000ms)
+✔ [297/400] Built Relico.LF.PendingNotPast (1.4s)
+✔ [298/400] Built Relico.Common.QueueOrderCorrespondence (1.3s)
+✔ [299/400] Built Relico.DTR.GeneralInitialization (1.0s)
+✔ [300/400] Built Relico.Correctness.DirectLFStatementBackward (1.2s)
+✔ [301/400] Built Relico.Correctness.DetailedBoundPayloadBackwardWeakSimulation (1.7s)
+✔ [302/400] Built Relico.Correctness.ConcreteDetailedStateCorrespondence (1.0s)
+✔ [303/400] Built Relico.Correctness.MultiStoreMachineTrace (1.3s)
+✔ [304/400] Built Relico.Reverse.Rebeca (7.2s)
+✔ [305/400] Built Relico.Correctness.MultiStorePayloadRuntimeStateCorrespondence (1.1s)
+✔ [306/400] Built Relico.DTR.GeneralNoOverdue (1.7s)
+✔ [307/400] Built Relico.Correctness.DirectLFRuntimeStateCorrespondence (1.4s)
+✔ [308/400] Built Relico.Correctness.DetailedBoundPayloadPhaseWeakBisimulation (1.6s)
+✔ [309/400] Built Relico.Correctness.DetailedForwardWeakSimulation (2.2s)
+✔ [310/400] Built Relico.Correctness.MultiStoreExecutableTranslation (1.1s)
+✔ [311/400] Built Relico.LF.GeneralSemantics (3.4s)
+✔ [312/400] Built Relico.Correctness.GlobalMultiStorePayloadStateCorrespondence (1.1s)
+✔ [313/400] Built Relico.Correctness.MultiStorePayloadRuntimeDispatchSupport (1.1s)
+✔ [314/400] Built Relico.Reverse.TargetExplorer (4.7s)
+✔ [315/400] Built Relico.Correctness.DirectLFForwardDispatchRuntime (1.2s)
+✔ [316/400] Built Relico.Correctness.DirectLFPayloadRuntimeStateCorrespondence (914ms)
+✔ [317/400] Built Relico.LF.GeneralInitialization (1.1s)
+✔ [318/400] Built Relico.Correctness.DetailedBackwardWeakSimulation (1.8s)
+✔ [319/400] Built Relico.Reverse.MonitorProof (3.5s)
+✔ [320/400] Built Relico.Reverse.Transfer (5.0s)
+✔ [321/400] Built Relico.Correctness.MultiStorePayloadForwardDispatchRuntime (1.5s)
+✔ [322/400] Built Relico.LF.GeneralAlphaEquivalence (2.6s)
+✔ [323/400] Built Relico.Correctness.GlobalMultiStorePayloadExternalSendCorrespondence (2.7s)
+✔ [324/400] Built Relico.Correctness.DirectLFBackwardDispatchRuntime (1.9s)
+✔ [325/400] Built Relico.Correctness.DirectLFPayloadForwardDispatchRuntime (1.7s)
+✔ [326/400] Built Relico.Correctness.GeneralStoreKeyUniqueness (3.1s)
+✔ [327/400] Built Relico.Correctness.MultiStorePayloadBackwardDispatchRuntime (1.7s)
+✔ [328/400] Built Relico.Correctness.DetailedPhaseWeakBisimulation (2.6s)
+✔ [329/400] Built Relico.Correctness.GlobalMultiStorePayloadExternalSendStatementCorrespondence (1.1s)
+✔ [330/400] Built Relico.Correctness.DirectLFPayloadBackwardDispatchRuntime (1.5s)
+✔ [331/400] Built Relico.Reverse.ValidatedCompiler (4.9s)
+✔ [332/400] Built Relico.Correctness.DetailedBoundPayloadFiniteWeakExecution (9.9s)
+✔ [333/400] Built Relico.LF.GeneralNoPastPending (3.1s)
+✔ [334/400] Built Relico.Correctness.DirectLFDetailedRuntimeStateCorrespondence (2.9s)
+✔ [335/400] Built Relico.Correctness.GlobalMultiStorePayloadDispatchCorrespondence (1.8s)
+✔ [336/400] Built Relico.Correctness.GlobalMultiStorePayloadExternalSendFrameCorrespondence (1.8s)
+✔ [337/400] Built Relico.Correctness.MultiStorePayloadDetailedRuntimeLabelCorrespondence (2.1s)
+✔ [338/400] Built Relico.Correctness.DetailedObservableWeakExecution (2.5s)
+✔ [339/400] Built Relico.Correctness.GlobalMultiStorePayloadActorDispatchCorrespondence (1.4s)
+✔ [340/400] Built Relico.Correctness.DirectLFPayloadDetailedRuntimeStateCorrespondence (1.9s)
+✔ [341/400] Built Relico.Correctness.DetailedBoundPayloadObservableWeakExecution (2.6s)
+✔ [342/400] Built Relico.Correctness.GlobalMultiStorePayloadOneStepCorrespondence (1.5s)
+✔ [343/400] Built Relico.Correctness.DirectLFDetailedForwardWeakSimulation (3.1s)
+✔ [344/400] Built Relico.Correctness.GlobalMultiStorePayloadExternalSendFrameStepCorrespondence (1.4s)
+✔ [345/400] Built Relico.Correctness.MultiStorePayloadDetailedDispatchWeakMatches (2.6s)
+✔ [346/400] Built Relico.Correctness.DetailedBoundPayloadInitialization (1.6s)
+✔ [347/400] Built Relico.Reverse.ReachableAudit (6.7s)
+✔ [348/400] Built Relico.Correctness.GlobalMultiStorePayloadActorFiniteExecution (2.2s)
+✔ [349/400] Built Relico.Correctness.GlobalMultiStorePayloadFiniteExecutionCorrespondence (1.7s)
+✔ [350/400] Built Relico.Correctness.DirectLFPayloadDetailedLabelCorrespondence (1.7s)
+✔ [351/400] Built Relico.Correctness.MultiStorePayloadDetailedStatementForwardWeakMatch (1.6s)
+✔ [352/400] Built Relico.Correctness.DirectLFDetailedBackwardWeakSimulation (2.2s)
+✔ [353/400] Built Relico.Correctness.GlobalMultiStorePayloadActorObservableProjection (1.8s)
+✔ [354/400] Built Relico.Correctness.MultiStorePayloadDetailedStatementBackwardWeakMatch (1.8s)
+✔ [355/400] Built Relico.Correctness.DetailedBoundPayloadInvocationEntry (2.2s)
+✔ [356/400] Built Relico.Correctness.DirectLFDetailedPhaseWeakBisimulation (1.7s)
+✔ [357/400] Built Relico.Correctness.GeneralConnectionSourceUniqueness (20s)
+⚠ [358/400] Built Relico.Correctness.MultiStorePayloadDetailedRuntimePhaseWeakBisimulation (899ms)
+warning: Relico/Correctness/MultiStorePayloadDetailedRuntimePhaseWeakBisimulation.lean:263:7: Variable name `sourceDispatch` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/MultiStorePayloadDetailedRuntimePhaseWeakBisimulation.lean:713:7: Variable name `targetDispatch` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [359/400] Built Relico.Correctness.DetailedBoundPayloadRuntimeInvariant (1.3s)
+✔ [360/400] Built Relico.Correctness.MultiStorePayloadDetailedFiniteWeakExecutionFoundation (1.6s)
+✔ [361/400] Built Relico.Correctness.DetailedBoundPayloadRuntimeInvariantPreservation (2.1s)
+✔ [362/400] Built Relico.Correctness.DetailedFiniteWeakExecution (10s)
+✔ [363/400] Built Relico.Correctness.MultiStorePayloadDetailedFiniteWeakExecution (2.3s)
+✔ [364/400] Built Relico.Correctness.GeneralCorrespondence (5.4s)
+✔ [365/400] Built Relico.Correctness.DetailedBoundPayloadInvariantMatches (2.5s)
+⚠ [366/400] Built Relico.Correctness.DetailedPriorityRuntimeInvariant (1.6s)
+warning: Relico/Correctness/DetailedPriorityRuntimeInvariant.lean:324:17: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [367/400] Built Relico.Correctness.MultiStorePayloadDetailedObservableWeakExecution (1.4s)
+✔ [368/400] Built Relico.Benchmark.GeneralArtifactExporter (2.0s)
+✔ [369/400] Built Relico.Correctness.GeneralTimeEquivalence (2.1s)
+✔ [370/400] Built Relico.Correctness.DetailedBoundPayloadInvariantCarryingFiniteWeakExecution (2.6s)
+✔ [371/400] Built Relico.Correctness.MultiStorePayloadDetailedInitialization (1.3s)
+✔ [372/400] Built Relico.Correctness.DirectLFDetailedFiniteWeakExecution (9.7s)
+✔ [373/400] Built Relico.Correctness.DetailedRuntimeInvariants (2.8s)
+✔ [374/400] Built Relico.Correctness.DetailedBoundPayloadEndToEndCorrectness (2.8s)
+✔ [375/400] Built Relico.Correctness.MultiStorePayloadDetailedStartupEntry (1.8s)
+✔ [376/400] Built Relico.Correctness.GeneralStatementForward (5.9s)
+⚠ [377/400] Built Relico.Correctness.MultiStorePayloadDetailedInvocationEntry (2.7s)
+warning: Relico/Correctness/MultiStorePayloadDetailedInvocationEntry.lean:877:8: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Relico/Correctness/MultiStorePayloadDetailedInvocationEntry.lean:885:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [378/400] Built Relico.Correctness.DirectLFDetailedObservableWeakExecution (2.3s)
+✔ [379/400] Built Relico.DTR.GlobalMultiStorePayloadInitialization (1.3s)
+✔ [380/400] Built Relico.Correctness.DetailedInvariantMatches (2.2s)
+✔ [381/400] Built Relico.Correctness.MultiStorePayloadDetailedStartupCompletion (1.9s)
+✔ [382/400] Built Relico.Correctness.MultiStorePayloadDetailedInvocationFiniteObservable (1.1s)
+✔ [383/400] Built Relico.LF.GlobalMultiStorePayloadInitialization (1.2s)
+✔ [384/400] Built Relico.Correctness.DetailedInvariantCarryingBackwardMatch (2.2s)
+⚠ [385/400] Built Relico.Correctness.GeneralWeakBisimulation (3.5s)
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1570:5: Variable name `hUniqueS` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1582:5: Variable name `hServer` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1601:5: Variable name `hEnvNodup` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1615:5: Variable name `hNames` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1620:5: Variable name `hCompiled` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1652:7: Variable name `hMatch` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1657:7: Variable name `hEventMember` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1659:7: Variable name `hEventTime` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1661:7: Variable name `hAlpha` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1665:7: Variable name `hEarliest` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1669:7: Variable name `hTagAligned` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1671:7: Variable name `hQueue` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1673:7: Variable name `hReactorBefore` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1678:7: Variable name `hIdleRT` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1680:7: Variable name `hUniqueT` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1685:7: Variable name `hBeforeReactors` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [386/400] Built Relico.Correctness.GlobalMultiStorePayloadInitializationCorrespondence (1.4s)
+✔ [387/400] Built Relico.Correctness.DetailedInvariantCarryingForwardMatch (1.3s)
+✔ [388/400] Built Relico.Correctness.GeneralInstantBlock (1.6s)
+✔ [389/400] Built Relico.Correctness.DetailedInvariantCarryingFiniteWeakExecution (1.1s)
+✔ [390/400] Built Relico.Correctness.GeneralSameReactorOrder (1.0s)
+✔ [391/400] Built Relico.Correctness.DetailedInitialFiniteWeakExecution (788ms)
+✔ [392/400] Built Relico.Correctness.DetailedExecutableTranslation (628ms)
+✔ [393/400] Built Relico.LF.GeneralKindOrigin (17s)
+✔ [394/400] Built Relico.Correctness.GeneralConsumeAnswer (636ms)
+✔ [395/400] Built Relico.Correctness.GeneralInstantBlockForward (559ms)
+✔ [396/400] Built Relico.Correctness.GeneralInstantBlockBackward (602ms)
+✔ [397/400] Built Relico.Correctness.GeneralObservable (471ms)
+✔ [398/400] Built Relico.Correctness.GeneralTraceTransfer (524ms)
+✔ [399/400] Built Relico.Correctness.GeneralLabelWeakBisimulation (446ms)
+Build completed successfully (400 jobs).

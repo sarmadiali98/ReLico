@@ -33,6 +33,20 @@ CASES = [
 ]
 
 
+def cases_from_plan(plan):
+    cases = []
+    for row in plan["rows"]:
+        if row["decision"] != "candidate":
+            continue
+        if not row.get("nativePreflight", {}).get("eligible"):
+            raise ValueError("plan contains an unvalidated candidate")
+        cases.append((Path(row["source"]).stem, row["tickNs"], row["horizon"],
+                      row["on"], row["state"], row["expected"], None))
+    if not cases or len({c[0] for c in cases}) != len(cases):
+        raise ValueError("empty plan or duplicate input")
+    return cases
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -128,7 +142,7 @@ def variants(source, dest, tick, horizon, on, state, expected):
     owner, index = on.split(":")
     symbol = f"{main}_{owner}_reaction_{int(index) + 1}"
     variable = f"{main}_{state.replace('.', '_')}"
-    unit = "sec" if tick == 10**9 else "nsec"
+    unit = {10**9: "sec", 10**6: "msec", 1000: "usec", 1: "nsec"}[tick]
     spec = f"G[0, {horizon} {unit}](({symbol}) ==> ({variable} == {expected}))"
     annotation = f'@property(name="relico_eval", tactic="bmc", spec="{spec}", expect=true)\n'
     pos = raw.index("main reactor")
@@ -235,11 +249,11 @@ def summarize(out, records):
     (out / "wall.svg").write_text("\n".join(svg + ["</svg>"]))
 
 
-def paired(bench, jar, out, repetitions, warmups, timeout):
+def paired(bench, jar, out, repetitions, warmups, timeout, cases=None):
     out.mkdir()
     rng = random.Random(SEED)
     records = []
-    for num, (name, tick, horizon, on, state, expected, verdict) in enumerate(CASES):
+    for num, (name, tick, horizon, on, state, expected, verdict) in enumerate(cases if cases is not None else CASES):
         case = f"{name}-{expected}"
         base = out / case
         base.mkdir()
@@ -250,8 +264,7 @@ def paired(bench, jar, out, repetitions, warmups, timeout):
         compile_result = measured(["lfc", sf], sf.parents[1], base / "sim-compile.log", timeout)
         write(base / "sim-compile.json", compile_result)
         binary = sf.parents[1] / "bin" / name
-        if compile_result["status"] != "completed" or not binary.is_file():
-            raise RuntimeError(f"LF simulation compilation failed for {case}")
+        simulation_ready = compile_result["status"] == "completed" and binary.is_file()
         expected_observations = None
         for rep in range(-warmups, repetitions):
             expected_observations = None
@@ -271,13 +284,14 @@ def paired(bench, jar, out, repetitions, warmups, timeout):
                     if m["status"] == "completed":
                         report = json.loads((target / "report.json").read_text())
                         ref = json.loads((target / "reference.json").read_text())
-                        expected_observations = reference_observations(ref, rid, sid, tick)
+                        try:
+                            expected_observations = reference_observations(ref, rid, sid, tick)
+                        except (ValueError, KeyError) as error:
+                            m["samplingMismatch"] = str(error)
                         m.update(size_and_graph(target))
                         m["phaseSeconds"] = report.get("timings")
                         m["verdict"] = report["verdict"]
-                        m["aligned"] = (report["verdict"] == verdict and
-                                        report["translationValidation"] == "bounded weak bisimulation certified"
-                                        and bool(expected_observations))
+                        m["aligned"] = False
                         if rep == repetitions - 1:
                             artifacts = base / "artifacts"
                             artifacts.mkdir()
@@ -285,7 +299,12 @@ def paired(bench, jar, out, repetitions, warmups, timeout):
                                       "model.rebeca", "model.property", "report.json",
                                       "bisim-certificate.json", "raw-target.json", "reference.json"):
                                 shutil.copy2(target / f, artifacts / f)
-                    shutil.rmtree(target, ignore_errors=True)
+                    # Retain complete schema 2 bundles and partial outputs on
+                    # failure for each repetition, including warm-ups.
+                    if target.is_dir():
+                        m["bundle"] = str(target.relative_to(out))
+                        manifest = target / "manifest.json"
+                        m["manifestSha256"] = digest(manifest) if manifest.exists() else None
                 elif tool == "lf-verifier":
                     work = runroot / "lf"
                     (work / "src").mkdir(parents=True)
@@ -293,14 +312,30 @@ def paired(bench, jar, out, repetitions, warmups, timeout):
                     shutil.copy2(vf, local)
                     m = measured(["lfc", "--verify", "--no-compile", local], work, log, timeout)
                     m["verdict"] = lf_verdict(log, m)
-                    m["aligned"] = m["verdict"] == verdict
+                    m["aligned"] = False
                     # lfc returns 1 when expect=true and the assertion is
                     # false. A parsed, expected counterexample is a result.
-                    if m["aligned"] and m["status"] == "exit-error" and m["exitCode"] == 1:
+                    if (m["verdict"] == "assertion failed" and
+                            m["status"] == "exit-error" and m["exitCode"] == 1):
                         m["status"] = "completed"
+                    # Preserve generated verifier input, including BMC thresholds,
+                    # before removing the bulky compiler output.
+                    generated = list(work.rglob("*.ucl"))
+                    evidence = runroot / "ucl"
+                    evidence.mkdir()
+                    for file in generated:
+                        dest = evidence / file.relative_to(work)
+                        dest.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(file, dest)
+                    m["uclFiles"] = {str(f.relative_to(evidence)): digest(f)
+                                     for f in evidence.rglob("*.ucl")}
                     shutil.rmtree(work, ignore_errors=True)
                 else:
-                    m = measured([binary], sf.parents[1], log, timeout)
+                    m = (measured([binary], sf.parents[1], log, timeout) if simulation_ready else
+                         {"status": "compile-error", "exitCode": None,
+                          "wallSeconds": None, "peakRssKiB": None})
+                    if not simulation_ready:
+                        log.write_text("Simulation compilation failed; see sim-compile.log\n")
                     obs = [(int(a), int(b), int(c)) for a, b, c in
                            re.findall(r"RELICO_OBS (\d+) (\d+) (-?\d+)", log.read_text())]
                     obs = [o for o in obs if o[0] <= horizon * tick]
@@ -309,13 +344,44 @@ def paired(bench, jar, out, repetitions, warmups, timeout):
                     m["aligned"] = False
                 records.append({"case": case, "tool": tool, "repetition": rep,
                                 "warmup": rep < 0, **m})
-            runtime = next(r for r in reversed(records) if r["case"] == case and
-                           r["repetition"] == rep and r["tool"] == "lf-runtime")
+            group = {r["tool"]: r for r in records
+                     if r["case"] == case and r["repetition"] == rep}
+            runtime, rmc, verifier = (group[t] for t in ("lf-runtime", "rmc", "lf-verifier"))
             runtime["aligned"] = (runtime["status"] == "completed" and
                                   runtime["observations"] == expected_observations and
                                   bool(expected_observations))
+            logical = {"satisfied", "assertion failed"}
+            agree = (rmc["status"] == verifier["status"] == "completed" and
+                     rmc.get("verdict") in logical and rmc.get("verdict") == verifier.get("verdict"))
+            rmc["aligned"] = verifier["aligned"] = bool(agree and runtime["aligned"])
+            for result in (rmc, verifier):
+                result["prediction"] = verdict
+                result["matchesPrediction"] = (result.get("verdict") == verdict
+                                                if result.get("verdict") in logical else None)
             write(out / "raw.json", records)
     summarize(out, records)
+
+
+def tool_identity(command):
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=15)
+        return {"exitCode": result.returncode,
+                "output": (result.stdout + result.stderr).strip()[:4000]}
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return {"error": str(error)}
+
+
+def checkout_identity():
+    if os.environ.get("RELICO_REVISION") == "unrecorded":
+        return {"revision": "unrecorded", "dirty": True,
+                "identitySource": "container build without a supplied revision"}
+    if os.environ.get("RELICO_REVISION"):
+        return {"revision": os.environ["RELICO_REVISION"], "dirty": False,
+                "identitySource": "tracked archive supplied by container runner"}
+    return {"revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                                 text=True).strip(),
+            "dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT)),
+            "identitySource": "working checkout"}
 
 
 def main():
@@ -327,6 +393,7 @@ def main():
     ap.add_argument("--warmups", type=int, default=1)
     ap.add_argument("--timeout", type=int, default=120)
     ap.add_argument("--screen-timeout", type=int, default=45)
+    ap.add_argument("--plan", type=Path, help="validated M5 input plan")
     ap.add_argument("--skip-screen", action="store_true")
     args = ap.parse_args()
     bench = args.bench_root.resolve()
@@ -341,11 +408,22 @@ def main():
     if min(args.repetitions, args.warmups, args.timeout, args.screen_timeout) < 1:
         ap.error("all limits must be positive")
     out = args.out.resolve()
+    plan = json.loads(args.plan.read_text()) if args.plan else None
+    cases = cases_from_plan(plan) if plan else None
     out.mkdir(parents=True, exist_ok=False)
+    if plan:
+        write(out / "input-plan.json", plan)
     write(out / "environment.json", {"platform": platform.platform(), "machine": platform.machine(),
           "cpuAffinity": sorted(os.sched_getaffinity(0)), "seed": SEED, "revision": rev,
           "rmcSha256": RMC_SHA, "repetitions": args.repetitions, "warmups": args.warmups,
           "timeoutSeconds": args.timeout, "screenTimeoutSeconds": args.screen_timeout,
+          "evidenceSchema": 3, "inputPlanSha256": digest(out / "input-plan.json") if plan else None,
+          "repository": checkout_identity(),
+          "tools": {name: tool_identity(cmd) for name, cmd in {
+              "lean": ["lean", "--version"], "lfc": ["lfc", "--version"],
+              "java": ["java", "-version"], "cxx": ["c++", "--version"],
+              "uclid": ["uclid", "--version"]}.items()},
+          "libraryPath": os.environ.get("LD_LIBRARY_PATH"),
           "cpuMax": Path("/sys/fs/cgroup/cpu.max").read_text().strip()
                     if Path("/sys/fs/cgroup/cpu.max").exists() else None})
     subprocess.run(["lake", "build", "relico-lf-explore", "relico-lf-explore-target",
@@ -353,7 +431,7 @@ def main():
     if not args.skip_screen:
         screen(bench, out / "original", args.screen_timeout)
     paired(bench, Path(args.rmc_jar).resolve(), out / "paired",
-           args.repetitions, args.warmups, args.timeout)
+           args.repetitions, args.warmups, args.timeout, cases)
 
 
 if __name__ == "__main__":

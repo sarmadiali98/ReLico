@@ -3,14 +3,33 @@
 The candidate is checked independently by Lean. RMC XML and the source
  explorer output are retained alongside the certificate.
 """
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
 
-def raw_target(path, program, config):
+def priority_tables(model):
+    """Read priorities from the restricted generated model syntax."""
+    actors = {f"a{i}": int(priority) for priority, i in re.findall(
+        r"@priority\((\d+)\) R\d+ a(\d+)\(", model)}
+    keeper = re.findall(r"@priority\((\d+)\) HorizonKeeper keeper\(", model)
+    if len(keeper) != 1:
+        raise ValueError("missing keeper priority")
+    actors["keeper"] = int(keeper[0])
+    servers = {}
+    for name, body in re.findall(r"reactiveclass (R\d+|HorizonKeeper)\([^\n]*\) \{(.*?)(?=\nreactiveclass |\nmain |\Z)",
+                                 model, re.DOTALL):
+        owner = "keeper" if name == "HorizonKeeper" else "a" + name[1:]
+        servers[owner] = {method.lower(): int(priority) for priority, method in
+                          re.findall(r"@priority\((\d+)\) msgsrv (\w+)\(", body)}
+    if set(actors) != set(servers):
+        raise ValueError("incomplete generated priority tables")
+    return actors, servers
+
+
+def raw_target(path, program, config, model=None):
     root = ET.parse(path).getroot()
     nodes = root.findall("state")
     if not nodes:
@@ -24,6 +43,7 @@ def raw_target(path, program, config):
     clocks = []
     queues = []
     expected_actors = {f"a{owner}" for owner in program.get("owners", [])} | {"keeper"}
+    priorities = priority_tables(model) if model is not None else None
     for node in nodes:
         owners = {}
         now = set()
@@ -49,6 +69,31 @@ def raw_target(path, program, config):
         clocks.append(now.pop())
         variables.append(owners)
         queues.append(queue)
+    if priorities:
+        actors, servers = priorities
+        if clocks[0] != 0:
+            raise ValueError("RMC clock does not start at zero")
+        for clock, queue in zip(clocks, queues):
+            for owner, messages in queue.items():
+                for text, attrs in messages:
+                    match = re.fullmatch(r"(\w+)\(([^()]*)\)", text)
+                    if not match or match[1] not in servers[owner]:
+                        raise ValueError("unknown queued message")
+                    if attrs.get("sender") not in actors or attrs.get("deadline") != "infinity":
+                        raise ValueError("invalid queued message sender or deadline")
+                    arrival = int(attrs["arrival"])
+                    if arrival < clock:
+                        raise ValueError("queued message arrived before actor clock")
+                    args = [v.strip() for v in match[2].split(",")] if match[2] else []
+                    method = match[1]
+                    arity = 0 if method == "spin" else 3 if re.fullmatch(r"(?:in|act)\d+", method) else 2
+                    if len(args) != arity or any(not re.fullmatch(r"-?\d+|true|false", v) for v in args):
+                        raise ValueError("invalid queued message arguments")
+                    if arity:
+                        t, micro = map(int, args[-2:])
+                        if not (t >= 0 and 0 <= micro < config["radix"] and
+                                t * config["radix"] + micro == arrival):
+                            raise ValueError("queued tag disagrees with arrival")
     edges = []
     for edge in root.findall("transition"):
         src = ids[edge.attrib["source"]]
@@ -62,10 +107,36 @@ def raw_target(path, program, config):
         if time_edge is not None:
             if delta <= 0 or delta != int(time_edge.attrib["value"]):
                 raise ValueError("RMC time edge disagrees with actor clocks")
+            if priorities:
+                arrivals = [int(attrs["arrival"]) for messages in queues[src].values()
+                            for _, attrs in messages]
+                if not arrivals or min(arrivals) != clocks[dst] or min(arrivals) <= clocks[src]:
+                    raise ValueError("RMC time advance is not the earliest pending arrival")
         elif delta != 0:
             raise ValueError("RMC message edge changes actor clocks")
         msg = edge.find("messageserver")
         title = msg.attrib.get("title", "") if msg is not None else ""
+        if priorities:
+            def mailbox(queue):
+                return Counter((actor, text, tuple(sorted(attrs.items())))
+                               for actor, messages in queue.items() for text, attrs in messages)
+            before, after = mailbox(queues[src]), mailbox(queues[dst])
+            if time_edge is not None:
+                if msg is not None or before != after:
+                    raise ValueError("time advance changes message queues")
+            elif msg is not None:
+                owner = msg.attrib.get("owner")
+                candidates = [key for key in before if key[0] == owner and
+                              key[1].split("(", 1)[0] == title.lower() and
+                              dict(key[2]).get("sender") == msg.attrib.get("sender") and
+                              int(dict(key[2])["arrival"]) == clocks[src]]
+                if not any(not ((before - Counter([key])) - after) and
+                           all(dict(k[2]).get("sender") == owner
+                               for k in after - (before - Counter([key])))
+                           for key in candidates):
+                    raise ValueError("dispatch loses queued messages or forges sender")
+            else:
+                raise ValueError("transition has neither time nor message")
         if msg is not None:
             owner = msg.attrib.get("owner")
             if owner not in queues[src]:
@@ -76,6 +147,16 @@ def raw_target(path, program, config):
                         and int(attrs.get("arrival", "-1")) == clocks[src]]
             if not eligible:
                 raise ValueError("dispatched message absent from eligible source queue")
+            if priorities:
+                actors, servers = priorities
+                ready = {a: [(text.split("(", 1)[0], attrs) for text, attrs in messages
+                             if int(attrs["arrival"]) <= clocks[src]]
+                         for a, messages in queues[src].items()}
+                if any(actors[a] < actors[owner] for a, messages in ready.items() if messages):
+                    raise ValueError("dispatch violates rebec priority")
+                chosen = servers[owner][title.lower()]
+                if any(servers[owner][method] < chosen for method, _ in ready[owner]):
+                    raise ValueError("dispatch violates message-server priority")
         commit = None
         match = re.fullmatch(r"REACT(\d+)", title)
         if match:

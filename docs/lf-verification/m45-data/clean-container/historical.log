@@ -1,0 +1,249 @@
+⚠ [23/400] Replayed Relico.DTR.MultiStorePayloadDispatch
+warning: Relico/DTR/MultiStorePayloadDispatch.lean:165:8: This simp argument is unused:
+  hLeft
+
+Hint: Omit it from the simp argument list.
+  simp [̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵D̵T̵R̵.̵M̵u̵l̵t̵i̵S̵t̵o̵r̵e̵P̵a̵y̵l̵o̵a̵d̵S̵e̵r̵v̵e̵r̵N̵a̵m̵e̵P̵r̵e̵c̵e̵d̵e̵s̵O̵r̵E̵q̵u̵a̵l̵,̵[̲D̲T̲R̲.̲M̲u̲l̲t̲i̲S̲t̲o̲r̲e̲P̲a̲y̲l̲o̲a̲d̲S̲e̲r̲v̲e̲r̲N̲a̲m̲e̲P̲r̲e̲c̲e̲d̲e̲s̲O̲r̲E̲q̲u̲a̲l̲,̲
+        multiStorePayloadServerNamePrecedesOrEqualBool, h̵L̵e̵f̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵R̵i̵g̵h̵t̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵]̵h̲R̲i̲g̲h̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [53/400] Replayed Relico.DTR.MessageServerPriority
+warning: Relico/DTR/MessageServerPriority.lean:320:8: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [55/400] Replayed Relico.DTR.StoreState
+warning: Relico/DTR/StoreState.lean:133:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [99/400] Replayed Relico.LF.MultiStorePayloadDispatch
+warning: Relico/LF/MultiStorePayloadDispatch.lean:161:12: This simp argument is unused:
+  hLeft
+
+Hint: Omit it from the simp argument list.
+  simp [̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵L̵F̵.̵M̵u̵l̵t̵i̵S̵t̵o̵r̵e̵P̵a̵y̵l̵o̵a̵d̵R̵e̵a̵c̵t̵i̵o̵n̵A̵c̵t̵i̵o̵n̵P̵r̵e̵c̵e̵d̵e̵s̵O̵r̵E̵q̵u̵a̵l̵,̵[̲L̲F̲.̲M̲u̲l̲t̲i̲S̲t̲o̲r̲e̲P̲a̲y̲l̲o̲a̲d̲R̲e̲a̲c̲t̲i̲o̲n̲A̲c̲t̲i̲o̲n̲P̲r̲e̲c̲e̲d̲e̲s̲O̲r̲E̲q̲u̲a̲l̲,̲
+            multiStorePayloadReactionActionPrecedesOrEqualBool, hTrigger, h̵L̵e̵f̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵R̵i̵g̵h̵t̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵]̵h̲R̲i̲g̲h̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [113/400] Replayed Relico.Correctness.DirectLFSelectionCompatibility
+warning: Relico/Correctness/DirectLFSelectionCompatibility.lean:905:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [116/400] Replayed Relico.LF.StoreState
+warning: Relico/LF/StoreState.lean:129:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [126/400] Replayed Relico.Correctness.MultiStorePayloadPriorityOrder
+warning: Relico/Correctness/MultiStorePayloadPriorityOrder.lean:59:10: This simp argument is unused:
+  hActionLeft
+
+Hint: Omit it from the simp argument list.
+  simp [̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵D̵T̵R̵.̵m̵u̵l̵t̵i̵S̵t̵o̵r̵e̵P̵a̵y̵l̵o̵a̵d̵S̵e̵r̵v̵e̵r̵N̵a̵m̵e̵P̵r̵e̵c̵e̵d̵e̵s̵O̵r̵E̵q̵u̵a̵l̵_̵c̵o̵n̵s̵,̵[̲D̲T̲R̲.̲m̲u̲l̲t̲i̲S̲t̲o̲r̲e̲P̲a̲y̲l̲o̲a̲d̲S̲e̲r̲v̲e̲r̲N̲a̲m̲e̲P̲r̲e̲c̲e̲d̲e̲s̲O̲r̲E̲q̲u̲a̲l̲_̲c̲o̲n̲s̲,̲
+            LF.multiStorePayloadReactionActionPrecedesOrEqual_cons,
+            Translation.compileMultiStorePayloadReaction, h̵L̵e̵f̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵h̵A̵c̵t̵i̵o̵n̵L̵e̵f̵t̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵]̵h̲L̲e̲f̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Relico/Correctness/MultiStorePayloadPriorityOrder.lean:122:12: This simp argument is unused:
+  hLeft
+
+Hint: Omit it from the simp argument list.
+  simp [̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵D̵T̵R̵.̵m̵u̵l̵t̵i̵S̵t̵o̵r̵e̵P̵a̵y̵l̵o̵a̵d̵S̵e̵r̵v̵e̵r̵N̵a̵m̵e̵P̵r̵e̵c̵e̵d̵e̵s̵O̵r̵E̵q̵u̵a̵l̵_̵c̵o̵n̵s̵,̵[̲D̲T̲R̲.̲m̲u̲l̲t̲i̲S̲t̲o̲r̲e̲P̲a̲y̲l̲o̲a̲d̲S̲e̲r̲v̲e̲r̲N̲a̲m̲e̲P̲r̲e̲c̲e̲d̲e̲s̲O̲r̲E̲q̲u̲a̲l̲_̲c̲o̲n̲s̲,̲
+              LF.multiStorePayloadReactionActionPrecedesOrEqual_cons,
+              Translation.compileMultiStorePayloadReaction, h̵L̵e̵f̵t̵,̵hRight, hActionLeft, hActionRight,
+              hRightNotLeft, h̵A̵c̵t̵i̵o̵n̵R̵i̵g̵h̵t̵N̵o̵t̵L̵e̵f̵t̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵]̵h̲A̲c̲t̲i̲o̲n̲R̲i̲g̲h̲t̲N̲o̲t̲L̲e̲f̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Relico/Correctness/MultiStorePayloadPriorityOrder.lean:124:12: This simp argument is unused:
+  hActionLeft
+
+Hint: Omit it from the simp argument list.
+  simp [̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵D̵T̵R̵.̵m̵u̵l̵t̵i̵S̵t̵o̵r̵e̵P̵a̵y̵l̵o̵a̵d̵S̵e̵r̵v̵e̵r̵N̵a̵m̵e̵P̵r̵e̵c̵e̵d̵e̵s̵O̵r̵E̵q̵u̵a̵l̵_̵c̵o̵n̵s̵,̵[̲D̲T̲R̲.̲m̲u̲l̲t̲i̲S̲t̲o̲r̲e̲P̲a̲y̲l̲o̲a̲d̲S̲e̲r̲v̲e̲r̲N̲a̲m̲e̲P̲r̲e̲c̲e̲d̲e̲s̲O̲r̲E̲q̲u̲a̲l̲_̲c̲o̲n̲s̲,̲
+              LF.multiStorePayloadReactionActionPrecedesOrEqual_cons,
+              Translation.compileMultiStorePayloadReaction, hLeft, hRight, h̵A̵c̵t̵i̵o̵n̵L̵e̵f̵t̵,̵hActionRight,
+              hRightNotLeft, h̵A̵c̵t̵i̵o̵n̵R̵i̵g̵h̵t̵N̵o̵t̵L̵e̵f̵t̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵]̵h̲A̲c̲t̲i̲o̲n̲R̲i̲g̲h̲t̲N̲o̲t̲L̲e̲f̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Relico/Correctness/MultiStorePayloadPriorityOrder.lean:125:12: This simp argument is unused:
+  hActionRight
+
+Hint: Omit it from the simp argument list.
+  simp [̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵D̵T̵R̵.̵m̵u̵l̵t̵i̵S̵t̵o̵r̵e̵P̵a̵y̵l̵o̵a̵d̵S̵e̵r̵v̵e̵r̵N̵a̵m̵e̵P̵r̵e̵c̵e̵d̵e̵s̵O̵r̵E̵q̵u̵a̵l̵_̵c̵o̵n̵s̵,̵[̲D̲T̲R̲.̲m̲u̲l̲t̲i̲S̲t̲o̲r̲e̲P̲a̲y̲l̲o̲a̲d̲S̲e̲r̲v̲e̲r̲N̲a̲m̲e̲P̲r̲e̲c̲e̲d̲e̲s̲O̲r̲E̲q̲u̲a̲l̲_̲c̲o̲n̲s̲,̲
+              LF.multiStorePayloadReactionActionPrecedesOrEqual_cons,
+              Translation.compileMultiStorePayloadReaction, hLeft, hRight, hActionLeft, h̵A̵c̵t̵i̵o̵n̵R̵i̵g̵h̵t̵,̵hRightNotLeft,
+              h̵A̵c̵t̵i̵o̵n̵R̵i̵g̵h̵t̵N̵o̵t̵L̵e̵f̵t̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵]̵h̲A̲c̲t̲i̲o̲n̲R̲i̲g̲h̲t̲N̲o̲t̲L̲e̲f̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [127/400] Replayed Relico.Correctness.MultiStorePayloadBaseSelectionCompatibility
+warning: Relico/Correctness/MultiStorePayloadBaseSelectionCompatibility.lean:905:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [142/400] Replayed Relico.Correctness.MultiStorePayloadDetailedRuntimePhaseWeakBisimulation
+warning: Relico/Correctness/MultiStorePayloadDetailedRuntimePhaseWeakBisimulation.lean:263:7: Variable name `sourceDispatch` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/MultiStorePayloadDetailedRuntimePhaseWeakBisimulation.lean:713:7: Variable name `targetDispatch` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [173/400] Replayed Relico.Translation.GeneralRouting
+warning: Relico/Translation/GeneralRouting.lean:4561:26: This simp argument is unused:
+  hClass
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵h̵C̵l̵a̵s̵s̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Relico/Translation/GeneralRouting.lean:4567:26: This simp argument is unused:
+  hTail
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵h̵T̵a̵i̵l̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [297/400] Replayed Relico.Correctness.DetailedPriorityRuntimeInvariant
+warning: Relico/Correctness/DetailedPriorityRuntimeInvariant.lean:324:17: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [312/400] Replayed Relico.Correctness.GeneralWeakBisimulation
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1570:5: Variable name `hUniqueS` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1582:5: Variable name `hServer` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1601:5: Variable name `hEnvNodup` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1615:5: Variable name `hNames` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1620:5: Variable name `hCompiled` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1652:7: Variable name `hMatch` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1657:7: Variable name `hEventMember` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1659:7: Variable name `hEventTime` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1661:7: Variable name `hAlpha` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1665:7: Variable name `hEarliest` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1669:7: Variable name `hTagAligned` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1671:7: Variable name `hQueue` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1673:7: Variable name `hReactorBefore` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1678:7: Variable name `hIdleRT` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1680:7: Variable name `hUniqueT` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Relico/Correctness/GeneralWeakBisimulation.lean:1685:7: Variable name `hBeforeReactors` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [319/400] Replayed Relico.Correctness.MultiStorePayloadDetailedInvocationEntry
+warning: Relico/Correctness/MultiStorePayloadDetailedInvocationEntry.lean:877:8: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Relico/Correctness/MultiStorePayloadDetailedInvocationEntry.lean:885:10: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [348/400] Replayed Relico.Correctness.MultiStoreStructural
+warning: Relico/Correctness/MultiStoreStructural.lean:301:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Relico/Correctness/MultiStoreStructural.lean:193:5: Variable name `hMessageServerNames` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [381/400] Replayed Relico.Reverse.SourceExplorer
+warning: Relico/Reverse/SourceExplorer.lean:19:11: instance `Relico.Reverse.beforeListDecidable` must be marked with `@[reducible]` or `@[implicit_reducible]`
+Build completed successfully (400 jobs).
+✔ [13/36] Built Relico.Reverse.Bounds:c.o (158ms)
+✔ [14/36] Built Relico.Reverse.Specification:c.o (265ms)
+✔ [15/36] Built Relico.Reverse.FiniteExplorer:c.o (690ms)
+✔ [16/36] Built Relico.Reverse.FiniteBisim:c.o (1.2s)
+✔ [17/36] Built Relico.Reverse.Evaluation:c.o (1.7s)
+⚠ [18/36] Replayed Relico.Reverse.SourceExplorer
+warning: Relico/Reverse/SourceExplorer.lean:19:11: instance `Relico.Reverse.beforeListDecidable` must be marked with `@[reducible]` or `@[implicit_reducible]`
+✔ [19/36] Built Relico.Reverse.PriorityPlan:c.o (812ms)
+✔ [22/36] Built Relico.Reverse.DispatchProof:c.o (333ms)
+✔ [23/36] Built Relico.Reverse.Validate:c.o (2.3s)
+✔ [25/36] Built Relico.Reverse.Transfer:c.o (566ms)
+✔ [27/36] Built Relico.Reverse.SourceExplorer:c.o (1.5s)
+✔ [28/36] Built Relico.Reverse.TargetExplorer:c.o (1.0s)
+✔ [29/36] Built Relico.Reverse.ValidatedCompiler:c.o (1.7s)
+✔ [30/36] Built Relico.Reverse.Scheduler:c.o (4.8s)
+✔ [31/36] Built Relico.Reverse.ReachableAudit:c.o (1.6s)
+✔ [32/36] Built Relico.Reverse.Rebeca:c.o (4.1s)
+✔ [33/36] Built tools.reverse.CheckBisim (1.7s)
+✔ [34/36] Built tools.reverse.CheckBisim:c.o (574ms)
+✔ [35/36] Built Relico.Reverse.Syntax:c.o (7.2s)
+✔ [36/36] Built «relico-lf-check-bisim»:exe (720ms)
+Build completed successfully (36 jobs).
+TrainDoor2-3 true
+TrainDoor2-4 false
+ProcessSync-1 false
+TrafficLight-0 true

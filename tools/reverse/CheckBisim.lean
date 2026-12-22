@@ -32,8 +32,8 @@ def main (args : List String) : IO UInt32 := do
     let cert ← readJson Certificate certPath
     let (model, property) ← IO.ofExcept (compileValidated p cfg query raw cert.relation cert.fuel
       cert.sourceRanks cert.targetRanks)
-    if !reachableBufferCheck p cfg query then
-      throw (IO.userError "reachable source buffer audit failed")
+    if !researchVerdictCheck p cfg query raw cert.relation cert.fuel cert.sourceRanks cert.targetRanks then
+      throw (IO.userError "research acceptance checks failed")
     let emitted ← IO.FS.readFile modelPath
     let emittedProperty ← IO.FS.readFile propertyPath
     let _ ← if emitted == model && emittedProperty == property then pure () else
