@@ -1,0 +1,11 @@
+Source revision: d68bc9dcdff7f4bab793bc84e30823adf40e693c
+GitHub Actions independent replication
+Linux amd64, 2 CPU quota, 8 GiB memory, network disabled
+7423877bfcb47778ab0049bd2bdb0f79c6fa5806f21daae933b77f82ea9bb108  -
+sha256:ecffd92c7dbde2a20f5368b1567e399025d6d9e7e2e4c0158e9e055135e1698f
+Architecture:                            x86_64
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="865">
+<rect width="100%" height="100%" fill="white"/>
+<text x="12" y="22" font-size="16">Aligned runs: median wall time</text>
+<text x="12" y="54" font-size="12">AircraftDoor-0 / lf-runtime</text>
+<rect x="325" y="40" width="0.0" height="17" fill="#356b9a"/>
+<text x="335.0" y="54" font-size="12">0.003 s</text>
+<text x="12" y="81" font-size="12">AircraftDoor-0 / lf-verifier</text>
+<rect x="325" y="67" width="34.0" height="17" fill="#356b9a"/>
+<text x="369.0" y="81" font-size="12">5.289 s</text>
+<text x="12" y="108" font-size="12">AircraftDoor-0 / rmc</text>
+<rect x="325" y="94" width="108.0" height="17" fill="#356b9a"/>
+<text x="443.0" y="108" font-size="12">16.791 s</text>
+<text x="12" y="135" font-size="12">Election2-0 / lf-runtime</text>
+<rect x="325" y="121" width="0.0" height="17" fill="#356b9a"/>
+<text x="335.0" y="135" font-size="12">0.003 s</text>
+<text x="12" y="162" font-size="12">Election2-0 / lf-verifier</text>
+<rect x="325" y="148" width="51.1" height="17" fill="#356b9a"/>
+<text x="386.1" y="162" font-size="12">7.950 s</text>
+<text x="12" y="189" font-size="12">Election2-0 / rmc</text>
+<rect x="325" y="175" width="111.3" height="17" fill="#356b9a"/>
+<text x="446.3" y="189" font-size="12">17.309 s</text>
+<text x="12" y="216" font-size="12">ProcessMsg-0 / lf-runtime</text>
+<rect x="325" y="202" width="0.0" height="17" fill="#356b9a"/>
+<text x="335.0" y="216" font-size="12">0.003 s</text>
+<text x="12" y="243" font-size="12">ProcessMsg-0 / lf-verifier</text>
+<rect x="325" y="229" width="65.6" height="17" fill="#356b9a"/>
+<text x="400.6" y="243" font-size="12">10.208 s</text>
+<text x="12" y="270" font-size="12">ProcessMsg-0 / rmc</text>
+<rect x="325" y="256" width="95.8" height="17" fill="#356b9a"/>
+<text x="430.8" y="270" font-size="12">14.901 s</text>
+<text x="12" y="297" font-size="12">ProcessSync-1 / lf-runtime</text>
+<rect x="325" y="283" width="0.0" height="17" fill="#356b9a"/>
+<text x="335.0" y="297" font-size="12">0.003 s</text>
+<text x="12" y="324" font-size="12">ProcessSync-1 / lf-verifier</text>
+<rect x="325" y="310" width="26.0" height="17" fill="#356b9a"/>
+<text x="361.0" y="324" font-size="12">4.040 s</text>
+<text x="12" y="351" font-size="12">ProcessSync-1 / rmc</text>
+<rect x="325" y="337" width="91.0" height="17" fill="#356b9a"/>
+<text x="426.0" y="351" font-size="12">14.157 s</text>
+<text x="12" y="378" font-size="12">Ring-0 / lf-runtime</text>
+<rect x="325" y="364" width="0.0" height="17" fill="#356b9a"/>
+<text x="335.0" y="378" font-size="12">0.003 s</text>
+<text x="12" y="405" font-size="12">Ring-0 / lf-verifier</text>
+<rect x="325" y="391" width="75.3" height="17" fill="#356b9a"/>
+<text x="410.3" y="405" font-size="12">11.715 s</text>
+<text x="12" y="432" font-size="12">Ring-0 / rmc</text>
+<rect x="325" y="418" width="480.0" height="17" fill="#356b9a"/>
+<text x="815.0" y="432" font-size="12">74.641 s</text>
+<text x="12" y="459" font-size="12">SafeSend-0 / lf-runtime</text>
+<rect x="325" y="445" width="0.0" height="17" fill="#356b9a"/>
+<text x="335.0" y="459" font-size="12">0.003 s</text>
+<text x="12" y="486" font-size="12">SafeSend-0 / lf-verifier</text>
+<rect x="325" y="472" width="41.7" height="17" fill="#356b9a"/>
+<text x="376.7" y="486" font-size="12">6.488 s</text>
+<text x="12" y="513" font-size="12">SafeSend-0 / rmc</text>
+<rect x="325" y="499" width="102.9" height="17" fill="#356b9a"/>
+<text x="437.9" y="513" font-size="12">15.994 s</text>
+<text x="12" y="540" font-size="12">TrafficLight-0 / lf-runtime</text>
+<rect x="325" y="526" width="0.0" height="17" fill="#356b9a"/>
+<text x="335.0" y="540" font-size="12">0.003 s</text>
+<text x="12" y="567" font-size="12">TrafficLight-0 / lf-verifier</text>
+<rect x="325" y="553" width="72.5" height="17" fill="#356b9a"/>
+<text x="407.5" y="567" font-size="12">11.267 s</text>
+<text x="12" y="594" font-size="12">TrafficLight-0 / rmc</text>
+<rect x="325" y="580" width="108.2" height="17" fill="#356b9a"/>
+<text x="443.2" y="594" font-size="12">16.831 s</text>
+<text x="12" y="621" font-size="12">TrainDoor-0 / lf-runtime</text>
+<rect x="325" y="607" width="0.0" height="17" fill="#356b9a"/>
+<text x="335.0" y="621" font-size="12">0.003 s</text>
+<text x="12" y="648" font-size="12">TrainDoor-0 / lf-verifier</text>
+<rect x="325" y="634" width="32.7" height="17" fill="#356b9a"/>
+<text x="367.7" y="648" font-size="12">5.090 s</text>
+<text x="12" y="675" font-size="12">TrainDoor-0 / rmc</text>
+<rect x="325" y="661" width="104.4" height="17" fill="#356b9a"/>
+<text x="439.4" y="675" font-size="12">16.227 s</text>
+<text x="12" y="702" font-size="12">TrainDoor2-3 / lf-runtime</text>
+<rect x="325" y="688" width="0.0" height="17" fill="#356b9a"/>
+<text x="335.0" y="702" font-size="12">0.003 s</text>
+<text x="12" y="729" font-size="12">TrainDoor2-3 / lf-verifier</text>
+<rect x="325" y="715" width="44.7" height="17" fill="#356b9a"/>
+<text x="379.7" y="729" font-size="12">6.946 s</text>
+<text x="12" y="756" font-size="12">TrainDoor2-3 / rmc</text>
+<rect x="325" y="742" width="112.7" height="17" fill="#356b9a"/>
+<text x="447.7" y="756" font-size="12">17.521 s</text>
+<text x="12" y="783" font-size="12">UnsafeSend-0 / lf-runtime</text>
+<rect x="325" y="769" width="0.0" height="17" fill="#356b9a"/>
+<text x="335.0" y="783" font-size="12">0.003 s</text>
+<text x="12" y="810" font-size="12">UnsafeSend-0 / lf-verifier</text>
+<rect x="325" y="796" width="36.6" height="17" fill="#356b9a"/>
+<text x="371.6" y="810" font-size="12">5.688 s</text>
+<text x="12" y="837" font-size="12">UnsafeSend-0 / rmc</text>
+<rect x="325" y="823" width="100.1" height="17" fill="#356b9a"/>
+<text x="435.1" y="837" font-size="12">15.571 s</text>
+</svg>

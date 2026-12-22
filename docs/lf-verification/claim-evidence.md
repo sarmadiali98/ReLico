@@ -42,5 +42,7 @@ semantics of generated UCLID and RMC remain trusted.
 The [clean study report](m5-final-report.md) and
 [analysis](m5-data/analysis/) support agreement for ten selected inputs and
 their custom bounded queries. The [archive](m5-data/clean-study.tar.gz) binds
-all 40 groups to their retained evidence. Independent timed replication is
-tracked separately. The earlier working-study measurements remain historical.
+all 40 groups to their retained evidence. The
+[independent replication](m5-data/replication/comparison.json) matched all
+logical outcomes and native observations on a second host. Timings remain
+host-specific. The earlier working-study measurements remain historical.

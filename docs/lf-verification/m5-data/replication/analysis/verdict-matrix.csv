@@ -1,0 +1,11 @@
+case,rmc,lfVerifier,nativeAligned,nativeRuns
+AircraftDoor-0,assertion failed,assertion failed,3,3
+Election2-0,satisfied,satisfied,3,3
+ProcessMsg-0,satisfied,satisfied,3,3
+ProcessSync-1,assertion failed,assertion failed,3,3
+Ring-0,satisfied,satisfied,3,3
+SafeSend-0,assertion failed,assertion failed,3,3
+TrafficLight-0,satisfied,satisfied,3,3
+TrainDoor-0,assertion failed,assertion failed,3,3
+TrainDoor2-3,satisfied,satisfied,3,3
+UnsafeSend-0,satisfied,satisfied,3,3

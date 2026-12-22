@@ -14,9 +14,10 @@ levels. The claim remains bounded per-artifact translation validation. See the
   a clean tracked export.
 - [x] Validate all 40 groups, package the bundles and generate final tables
   and plots. See the [clean study report](m5-final-report.md).
-- [ ] Run the full study on an independent host and compare outcomes and
-  timings. The `M5 independent replication` workflow provides the procedure.
-- [ ] Review the replication comparison and resolve any discrepancies.
+- [x] Run the full study on an independent host and compare outcomes and
+  timings. The [GitHub run](https://github.com/sarmadiali98/ReLico/actions/runs/51089108984)
+  passed packaged validation with zero outcome differences.
+- [x] Review the replication comparison and record host-specific timing limits.
 
 ## Paper and release
 

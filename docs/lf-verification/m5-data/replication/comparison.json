@@ -1,0 +1,288 @@
+{
+  "baselineRepository": {
+    "revision": "7bf3ddd1e92e0a954dde818cb03e130d2e9235be",
+    "dirty": false,
+    "identitySource": "tracked archive supplied by container runner"
+  },
+  "replicationRepository": {
+    "revision": "d68bc9dcdff7f4bab793bc84e30823adf40e693c",
+    "dirty": false,
+    "identitySource": "tracked archive supplied by container runner"
+  },
+  "baselinePlatform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.39",
+  "replicationPlatform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.39",
+  "differences": [],
+  "timingComparisons": [
+    {
+      "case": "AircraftDoor-0",
+      "tool": "lf-runtime",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 0.0036787120006920304,
+      "replicationMedianSeconds": 0.003477487999987261,
+      "replicationOverBaseline": 0.9453004201832284
+    },
+    {
+      "case": "AircraftDoor-0",
+      "tool": "lf-verifier",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 6.187042260000453,
+      "replicationMedianSeconds": 5.289061889999971,
+      "replicationOverBaseline": 0.8548611222835875
+    },
+    {
+      "case": "AircraftDoor-0",
+      "tool": "rmc",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 20.576252448998275,
+      "replicationMedianSeconds": 16.791219769999998,
+      "replicationOverBaseline": 0.8160484914160088
+    },
+    {
+      "case": "Election2-0",
+      "tool": "lf-runtime",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 0.007907611998234643,
+      "replicationMedianSeconds": 0.0034596620000115763,
+      "replicationOverBaseline": 0.4375103382391471
+    },
+    {
+      "case": "Election2-0",
+      "tool": "lf-verifier",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 9.71437450799931,
+      "replicationMedianSeconds": 7.949647044999949,
+      "replicationOverBaseline": 0.818338539290801
+    },
+    {
+      "case": "Election2-0",
+      "tool": "rmc",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 19.73780543799876,
+      "replicationMedianSeconds": 17.308551988999966,
+      "replicationOverBaseline": 0.8769238324579869
+    },
+    {
+      "case": "ProcessMsg-0",
+      "tool": "lf-runtime",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 0.003721100998518523,
+      "replicationMedianSeconds": 0.0034842109999999593,
+      "replicationOverBaseline": 0.9363387345269918
+    },
+    {
+      "case": "ProcessMsg-0",
+      "tool": "lf-verifier",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 12.436905353999464,
+      "replicationMedianSeconds": 10.207778425000015,
+      "replicationOverBaseline": 0.8207651449013716
+    },
+    {
+      "case": "ProcessMsg-0",
+      "tool": "rmc",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 18.889309950998722,
+      "replicationMedianSeconds": 14.900781839000047,
+      "replicationOverBaseline": 0.7888473362793333
+    },
+    {
+      "case": "ProcessSync-1",
+      "tool": "lf-runtime",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 0.0034706369988271035,
+      "replicationMedianSeconds": 0.0034561490000442063,
+      "replicationOverBaseline": 0.9958255505292564
+    },
+    {
+      "case": "ProcessSync-1",
+      "tool": "lf-verifier",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 4.785335169999598,
+      "replicationMedianSeconds": 4.03967963499997,
+      "replicationOverBaseline": 0.844179036888718
+    },
+    {
+      "case": "ProcessSync-1",
+      "tool": "rmc",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 18.502553832000558,
+      "replicationMedianSeconds": 14.15704525700005,
+      "replicationOverBaseline": 0.7651400658278394
+    },
+    {
+      "case": "Ring-0",
+      "tool": "lf-runtime",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 0.003703711998241488,
+      "replicationMedianSeconds": 0.003475805000107357,
+      "replicationOverBaseline": 0.9384652483124118
+    },
+    {
+      "case": "Ring-0",
+      "tool": "lf-verifier",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 14.370737527999154,
+      "replicationMedianSeconds": 11.714894247000075,
+      "replicationOverBaseline": 0.8151908852399133
+    },
+    {
+      "case": "Ring-0",
+      "tool": "rmc",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 82.17339372599963,
+      "replicationMedianSeconds": 74.64132723199998,
+      "replicationOverBaseline": 0.9083393522833595
+    },
+    {
+      "case": "SafeSend-0",
+      "tool": "lf-runtime",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 0.0036281110005802475,
+      "replicationMedianSeconds": 0.0034710299999005656,
+      "replicationOverBaseline": 0.9567044666895363
+    },
+    {
+      "case": "SafeSend-0",
+      "tool": "lf-verifier",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 7.594570714998554,
+      "replicationMedianSeconds": 6.488081942999997,
+      "replicationOverBaseline": 0.8543052907765614
+    },
+    {
+      "case": "SafeSend-0",
+      "tool": "rmc",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 21.0836197360004,
+      "replicationMedianSeconds": 15.993907364999814,
+      "replicationOverBaseline": 0.7585939969164842
+    },
+    {
+      "case": "TrafficLight-0",
+      "tool": "lf-runtime",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 0.0036006170012115035,
+      "replicationMedianSeconds": 0.0034766890000810236,
+      "replicationOverBaseline": 0.9655814542094364
+    },
+    {
+      "case": "TrafficLight-0",
+      "tool": "lf-verifier",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 12.655747540000448,
+      "replicationMedianSeconds": 11.266777233000084,
+      "replicationOverBaseline": 0.8902498408244707
+    },
+    {
+      "case": "TrafficLight-0",
+      "tool": "rmc",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 20.539679983998212,
+      "replicationMedianSeconds": 16.831187522000164,
+      "replicationOverBaseline": 0.819447407900843
+    },
+    {
+      "case": "TrainDoor-0",
+      "tool": "lf-runtime",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 0.0037315539993869606,
+      "replicationMedianSeconds": 0.0034687280001435283,
+      "replicationOverBaseline": 0.929566609705605
+    },
+    {
+      "case": "TrainDoor-0",
+      "tool": "lf-verifier",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 5.835273626998969,
+      "replicationMedianSeconds": 5.089592848999928,
+      "replicationOverBaseline": 0.8722115147181987
+    },
+    {
+      "case": "TrainDoor-0",
+      "tool": "rmc",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 20.314330297002016,
+      "replicationMedianSeconds": 16.226735663,
+      "replicationOverBaseline": 0.7987827029372825
+    },
+    {
+      "case": "TrainDoor2-3",
+      "tool": "lf-runtime",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 0.003520300997479353,
+      "replicationMedianSeconds": 0.0034353650000866764,
+      "replicationOverBaseline": 0.9758725184427429
+    },
+    {
+      "case": "TrainDoor2-3",
+      "tool": "lf-verifier",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 7.69049171900042,
+      "replicationMedianSeconds": 6.946107774999973,
+      "replicationOverBaseline": 0.9032072367802771
+    },
+    {
+      "case": "TrainDoor2-3",
+      "tool": "rmc",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 21.680709692001983,
+      "replicationMedianSeconds": 17.520931909999945,
+      "replicationOverBaseline": 0.8081346117771883
+    },
+    {
+      "case": "UnsafeSend-0",
+      "tool": "lf-runtime",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 0.0034917840021080337,
+      "replicationMedianSeconds": 0.0034640599999420374,
+      "replicationOverBaseline": 0.9920602184587423
+    },
+    {
+      "case": "UnsafeSend-0",
+      "tool": "lf-verifier",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 6.687649692998093,
+      "replicationMedianSeconds": 5.688220495999985,
+      "replicationOverBaseline": 0.850555988594244
+    },
+    {
+      "case": "UnsafeSend-0",
+      "tool": "rmc",
+      "baselineN": 3,
+      "replicationN": 3,
+      "baselineMedianSeconds": 19.595313057001476,
+      "replicationMedianSeconds": 15.571258845000102,
+      "replicationOverBaseline": 0.7946420044275044
+    }
+  ],
+  "interpretation": "Timing ratios are descriptive across hosts. Each study must be validated separately."
+}

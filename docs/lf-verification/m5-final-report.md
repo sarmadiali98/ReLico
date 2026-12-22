@@ -6,9 +6,11 @@ The clean tracked-export study completed at revision
 `7bf3ddd1e92e0a954dde818cb03e130d2e9235be`. All 120 tool runs completed,
 all 40 groups aligned and passed evidence validation, and the 30 measured
 groups entered the timing summaries. Six selected queries were satisfied and
-four were violated. The independent full replication is pending. The earlier
-GitHub replay checked the archived working study on a separate runner and did
-not repeat the timed measurements.
+four were violated. The full independent
+[GitHub replication](https://github.com/sarmadiali98/ReLico/actions/runs/51089108984)
+also passed. It completed 120 tool runs and validated all 40 groups with zero
+logical or native-observation differences. The two studies ran on different
+hosts using the same frozen input plan.
 
 ## Evidence and protocol
 
@@ -47,6 +49,23 @@ Native LF parsing and execution, RMC semantics and XML fidelity remain trusted
 boundaries. A matching native run does not prove equivalence of arbitrary LF
 programs. See the [claim ledger](claim-evidence.md).
 
+## Independent replication
+
+The GitHub-hosted run used revision
+`d68bc9dcdff7f4bab793bc84e30823adf40e693c` on an AMD EPYC 9V74 runner.
+The baseline used an Intel i5-8500. Both used a two-CPU quota, 8 GiB memory
+and the same tool and query configuration. The replication reproduced six
+satisfied and four violated queries. Its per-case median RMC/LF-verifier
+wall-time ratios ranged from 1.46 to 6.41. The replication's RMC case medians
+were 0.76–0.91 times the baseline medians. Host differences and shared-runner
+load limit interpretation of these timings.
+
+The [replication archive](m5-data/replication/replication.tar.gz),
+[comparison](m5-data/replication/comparison.json),
+[provenance](m5-data/replication/PROVENANCE.txt) and
+[analysis](m5-data/replication/analysis/) preserve the independent evidence.
+The workflow replayed the packaged archive before publishing it.
+
 ## Replay
 
 From the repository root, build or load the artifact image as described in
@@ -67,7 +86,6 @@ docker run --rm --network none --cpus=2 --memory=8g \
 
 The `M5 independent replication` workflow runs a new study on a GitHub-hosted
 runner, validates its packaged evidence and compares logical outcomes and
-native observations with this archive. Its timing comparisons remain separate
-by host. Dispatch it from the Actions tab after this workflow is present on
-the default branch. The resulting `m5-replication` artifact contains the
-archive, analysis, provenance and comparison.
+native observations with the baseline. Timing comparisons remain separate
+by host. Dispatch it from the Actions tab to repeat the study. The
+`m5-replication` artifact contains the archive, analysis, provenance and comparison.
