@@ -36,3 +36,11 @@ Study reporting additionally checks recorded outcomes against replayed
 bundles and retained logs through `evaluation/m5/validate.py`. The check
 establishes consistency of supplied evidence. Tool provenance and the
 semantics of generated UCLID and RMC remain trusted.
+
+## M5 clean study
+
+The [clean study report](m5-final-report.md) and
+[analysis](m5-data/analysis/) support agreement for ten selected inputs and
+their custom bounded queries. The [archive](m5-data/clean-study.tar.gz) binds
+all 40 groups to their retained evidence. Independent timed replication is
+tracked separately. The earlier working-study measurements remain historical.

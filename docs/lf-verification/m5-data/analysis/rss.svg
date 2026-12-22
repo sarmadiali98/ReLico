@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="865">
+<rect width="100%" height="100%" fill="white"/>
+<text x="12" y="22" font-size="16">Aligned runs: median peak RSS</text>
+<text x="12" y="54" font-size="12">AircraftDoor-0 / lf-runtime</text>
+<rect x="325" y="40" width="0.4" height="17" fill="#356b9a"/>
+<text x="335.4" y="54" font-size="12">1.656 MiB</text>
+<text x="12" y="81" font-size="12">AircraftDoor-0 / lf-verifier</text>
+<rect x="325" y="67" width="110.1" height="17" fill="#356b9a"/>
+<text x="445.1" y="81" font-size="12">452.516 MiB</text>
+<text x="12" y="108" font-size="12">AircraftDoor-0 / rmc</text>
+<rect x="325" y="94" width="375.7" height="17" fill="#356b9a"/>
+<text x="710.7" y="108" font-size="12">1544.469 MiB</text>
+<text x="12" y="135" font-size="12">Election2-0 / lf-runtime</text>
+<rect x="325" y="121" width="0.4" height="17" fill="#356b9a"/>
+<text x="335.4" y="135" font-size="12">1.836 MiB</text>
+<text x="12" y="162" font-size="12">Election2-0 / lf-verifier</text>
+<rect x="325" y="148" width="247.0" height="17" fill="#356b9a"/>
+<text x="582.0" y="162" font-size="12">1015.348 MiB</text>
+<text x="12" y="189" font-size="12">Election2-0 / rmc</text>
+<rect x="325" y="175" width="375.2" height="17" fill="#356b9a"/>
+<text x="710.2" y="189" font-size="12">1542.406 MiB</text>
+<text x="12" y="216" font-size="12">ProcessMsg-0 / lf-runtime</text>
+<rect x="325" y="202" width="0.4" height="17" fill="#356b9a"/>
+<text x="335.4" y="216" font-size="12">1.648 MiB</text>
+<text x="12" y="243" font-size="12">ProcessMsg-0 / lf-verifier</text>
+<rect x="325" y="229" width="461.3" height="17" fill="#356b9a"/>
+<text x="796.3" y="243" font-size="12">1896.168 MiB</text>
+<text x="12" y="270" font-size="12">ProcessMsg-0 / rmc</text>
+<rect x="325" y="256" width="375.1" height="17" fill="#356b9a"/>
+<text x="710.1" y="270" font-size="12">1542.156 MiB</text>
+<text x="12" y="297" font-size="12">ProcessSync-1 / lf-runtime</text>
+<rect x="325" y="283" width="0.4" height="17" fill="#356b9a"/>
+<text x="335.4" y="297" font-size="12">1.652 MiB</text>
+<text x="12" y="324" font-size="12">ProcessSync-1 / lf-verifier</text>
+<rect x="325" y="310" width="50.9" height="17" fill="#356b9a"/>
+<text x="385.9" y="324" font-size="12">209.188 MiB</text>
+<text x="12" y="351" font-size="12">ProcessSync-1 / rmc</text>
+<rect x="325" y="337" width="375.2" height="17" fill="#356b9a"/>
+<text x="710.2" y="351" font-size="12">1542.520 MiB</text>
+<text x="12" y="378" font-size="12">Ring-0 / lf-runtime</text>
+<rect x="325" y="364" width="0.5" height="17" fill="#356b9a"/>
+<text x="335.5" y="378" font-size="12">1.891 MiB</text>
+<text x="12" y="405" font-size="12">Ring-0 / lf-verifier</text>
+<rect x="325" y="391" width="480.0" height="17" fill="#356b9a"/>
+<text x="815.0" y="405" font-size="12">1973.238 MiB</text>
+<text x="12" y="432" font-size="12">Ring-0 / rmc</text>
+<rect x="325" y="418" width="468.1" height="17" fill="#356b9a"/>
+<text x="803.1" y="432" font-size="12">1924.160 MiB</text>
+<text x="12" y="459" font-size="12">SafeSend-0 / lf-runtime</text>
+<rect x="325" y="445" width="0.4" height="17" fill="#356b9a"/>
+<text x="335.4" y="459" font-size="12">1.703 MiB</text>
+<text x="12" y="486" font-size="12">SafeSend-0 / lf-verifier</text>
+<rect x="325" y="472" width="170.6" height="17" fill="#356b9a"/>
+<text x="505.6" y="486" font-size="12">701.457 MiB</text>
+<text x="12" y="513" font-size="12">SafeSend-0 / rmc</text>
+<rect x="325" y="499" width="375.3" height="17" fill="#356b9a"/>
+<text x="710.3" y="513" font-size="12">1542.883 MiB</text>
+<text x="12" y="540" font-size="12">TrafficLight-0 / lf-runtime</text>
+<rect x="325" y="526" width="0.4" height="17" fill="#356b9a"/>
+<text x="335.4" y="540" font-size="12">1.703 MiB</text>
+<text x="12" y="567" font-size="12">TrafficLight-0 / lf-verifier</text>
+<rect x="325" y="553" width="462.6" height="17" fill="#356b9a"/>
+<text x="797.6" y="567" font-size="12">1901.672 MiB</text>
+<text x="12" y="594" font-size="12">TrafficLight-0 / rmc</text>
+<rect x="325" y="580" width="376.3" height="17" fill="#356b9a"/>
+<text x="711.3" y="594" font-size="12">1546.832 MiB</text>
+<text x="12" y="621" font-size="12">TrainDoor-0 / lf-runtime</text>
+<rect x="325" y="607" width="0.5" height="17" fill="#356b9a"/>
+<text x="335.5" y="621" font-size="12">1.852 MiB</text>
+<text x="12" y="648" font-size="12">TrainDoor-0 / lf-verifier</text>
+<rect x="325" y="634" width="113.3" height="17" fill="#356b9a"/>
+<text x="448.3" y="648" font-size="12">465.805 MiB</text>
+<text x="12" y="675" font-size="12">TrainDoor-0 / rmc</text>
+<rect x="325" y="661" width="375.2" height="17" fill="#356b9a"/>
+<text x="710.2" y="675" font-size="12">1542.328 MiB</text>
+<text x="12" y="702" font-size="12">TrainDoor2-3 / lf-runtime</text>
+<rect x="325" y="688" width="0.5" height="17" fill="#356b9a"/>
+<text x="335.5" y="702" font-size="12">1.859 MiB</text>
+<text x="12" y="729" font-size="12">TrainDoor2-3 / lf-verifier</text>
+<rect x="325" y="715" width="188.7" height="17" fill="#356b9a"/>
+<text x="523.7" y="729" font-size="12">775.648 MiB</text>
+<text x="12" y="756" font-size="12">TrainDoor2-3 / rmc</text>
+<rect x="325" y="742" width="375.4" height="17" fill="#356b9a"/>
+<text x="710.4" y="756" font-size="12">1543.297 MiB</text>
+<text x="12" y="783" font-size="12">UnsafeSend-0 / lf-runtime</text>
+<rect x="325" y="769" width="0.4" height="17" fill="#356b9a"/>
+<text x="335.4" y="783" font-size="12">1.781 MiB</text>
+<text x="12" y="810" font-size="12">UnsafeSend-0 / lf-verifier</text>
+<rect x="325" y="796" width="144.2" height="17" fill="#356b9a"/>
+<text x="479.2" y="810" font-size="12">592.633 MiB</text>
+<text x="12" y="837" font-size="12">UnsafeSend-0 / rmc</text>
+<rect x="325" y="823" width="374.6" height="17" fill="#356b9a"/>
+<text x="709.6" y="837" font-size="12">1540.055 MiB</text>
+</svg>

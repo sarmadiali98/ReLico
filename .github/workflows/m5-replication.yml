@@ -1,0 +1,67 @@
+name: M5 independent replication
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replicate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build pinned image
+        run: |
+          docker build --platform linux/amd64 --build-arg "RELICO_REVISION=$GITHUB_SHA" \
+            -f evaluation/m5/Dockerfile -t relico-m5:ci .
+      - name: Run study offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p m5-ci
+          git archive --format=tar HEAD | sha256sum > m5-ci/source-tar.sha256
+          docker image inspect relico-m5:ci --format '{{.Id}}' > m5-ci/image-id.txt
+          docker run --rm --network none --cpus=2 --memory=8g \
+            -v "$PWD/m5-ci:/results" relico-m5:ci study 2>&1 | tee m5-ci/run.log
+      - name: Package and compare
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c docs/lf-verification/m5-data/clean-study.sha256
+          {
+            echo "Source revision: $GITHUB_SHA"
+            echo "GitHub Actions independent replication"
+            echo "Linux amd64, 2 CPU quota, 8 GiB memory, network disabled"
+            cat m5-ci/source-tar.sha256 m5-ci/image-id.txt
+            lscpu | grep -E '^(Architecture|CPU\(s\)|Model name|Thread\(s\) per core|Core\(s\) per socket|Socket\(s\)):' || true
+          } > m5-ci/PROVENANCE.txt
+          python3 evaluation/m5/pack_pilot.py --study m5-ci/study \
+            --out m5-ci/replication.tar.gz --provenance m5-ci/PROVENANCE.txt
+          sha256sum m5-ci/replication.tar.gz > m5-ci/replication.sha256
+          python3 evaluation/m5/compare.py --baseline docs/lf-verification/m5-data/clean-study.tar.gz \
+            --study m5-ci/study --out m5-ci/comparison.json
+      - name: Validate packaged replication
+        run: |
+          docker run --rm --network none --cpus=2 --memory=8g \
+            -v "$PWD/m5-ci:/evidence:ro" relico-m5:ci bash -c '
+              set -e
+              mkdir /tmp/replication
+              tar -xzf /evidence/replication.tar.gz -C /tmp/replication
+              python3 evaluation/m5/validate.py --study /tmp/replication/pilot
+            '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m5-replication
+          path: |
+            m5-ci/replication.tar.gz
+            m5-ci/replication.sha256
+            m5-ci/PROVENANCE.txt
+            m5-ci/comparison.json
+            m5-ci/analysis/
+            m5-ci/run.log
+            m5-ci/study/environment.json
+            m5-ci/study/paired/raw.json
+          retention-days: 90

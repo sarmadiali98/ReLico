@@ -16,7 +16,7 @@ boundaries.
    to theorems, implementation and experiments.
 4. [M4.5 consolidated report](m45-consolidated-report.md) records the
    correctness scope and remaining assumptions.
-5. [M5 protocol](m5-protocol.md) and [working study](m5-working-study.md)
+5. [M5 clean study](m5-final-report.md) and [protocol](m5-protocol.md)
    describe selection, results, exclusions and measurement limits.
 
 ## Evidence

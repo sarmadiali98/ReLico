@@ -1,0 +1,14 @@
+M5 clean tracked-export measurement
+Source revision: 7bf3ddd1e92e0a954dde818cb03e130d2e9235be
+Source tar SHA-256: 71f76cb3d7d1603e8dca766d6a5007e0c7ac68c0ff4cf426f5702d7167a1f9a6
+Docker image ID: sha256:9c5f8179f5c9aa5b548a59f5e3f6c7a60dd3cea5f6a5efd7e2da9d6726f13c3c
+Execution: evaluation/m5/run-container.sh, Linux amd64, network disabled, 2 CPU quota, 8 GiB memory
+Protocol: one warm-up and three measured repetitions; 300 seconds per tool; seed 20261221
+Source: pinned LF benchmark revision in environment.json and input-plan.json
+Generated executables omitted; full verification bundles, variants, logs, UCLID inputs and raw records retained.
+Architecture:                            x86_64
+CPU(s):                                  6
+Model name:                              Intel(R) Core(TM) i5-8500 CPU @ 3.00GHz
+Thread(s) per core:                      1
+Core(s) per socket:                      6
+Socket(s):                               1

@@ -9,7 +9,7 @@ import tempfile
 import shutil
 
 
-def pack(study, output):
+def pack(study, output, provenance=None):
     if output.exists():
         raise ValueError("output must be new")
     with tempfile.TemporaryDirectory() as tmp:
@@ -52,10 +52,13 @@ def pack(study, output):
                 if bundle.exists():
                     for path in bundle.rglob("*.log"):
                         copy(path)
-        (root / "PROVENANCE.txt").write_text(
-            "Exploratory local pilot. The working tree changed during execution. "
-            "Timings are unsuitable for release comparisons. Full bundles, variants, "
-            "logs and raw records are retained. Generated executables are omitted.\n")
+        if provenance is not None:
+            shutil.copy2(provenance, root / "PROVENANCE.txt")
+        else:
+            (root / "PROVENANCE.txt").write_text(
+                "Exploratory local pilot. The working tree changed during execution. "
+                "Timings are unsuitable for release comparisons. Full bundles, variants, "
+                "logs and raw records are retained. Generated executables are omitted.\n")
         with tarfile.open(output, "w:gz") as tar:
             tar.add(root, arcname="pilot")
 
@@ -64,6 +67,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--study", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--provenance", type=Path, help="measurement provenance to include in the archive")
     args = ap.parse_args()
-    pack(args.study.resolve(), args.out)
+    pack(args.study.resolve(), args.out, args.provenance)
     print(hashlib.sha256(args.out.read_bytes()).hexdigest())

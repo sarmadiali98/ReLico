@@ -39,6 +39,11 @@ For a clean tracked export and a complete offline study rerun, use
 committed checkout. The runner records the revision, source archive hash and
 image ID. This full run can take hours.
 
+## Replay the clean M5 study
+
+The [clean study report](m5-final-report.md) gives archive validation commands,
+results and the independent replication workflow.
+
 ## Run the study again
 
 A new measurement run is substantially more expensive and depends on host performance. Use a fresh output directory. The command runs the selected paired cases with a 300-second per-tool timeout and skips the separate original-corpus screen.

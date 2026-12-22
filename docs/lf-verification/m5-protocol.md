@@ -1,5 +1,9 @@
 # M5 evaluation protocol
 
+The [clean study report](m5-final-report.md) records the frozen plan hash,
+completed measurements and remaining independent replication. Earlier pilot
+notes below retain their historical context.
+
 ## Questions
 
 1. Which inputs and queries can the restricted frontend and bounded validator handle?
