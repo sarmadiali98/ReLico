@@ -12,11 +12,12 @@ boundaries.
    offline replay, verification demo and full study commands.
 2. [Research guide](research-guide.md) explains the model, scheduling,
    proof structure, examples and paper organization.
-3. [Claim and evidence ledger](claim-evidence.md) maps scientific claims
+3. [Translator algorithm and code map](../../tools/reverse/README.md) explains the pipeline and proof files.
+4. [Claim and evidence ledger](claim-evidence.md) maps scientific claims
    to theorems, implementation and experiments.
-4. [M4.5 consolidated report](m45-consolidated-report.md) records the
+5. [M4.5 consolidated report](m45-consolidated-report.md) records the
    correctness scope and remaining assumptions.
-5. [M5 clean study](m5-final-report.md) and [protocol](m5-protocol.md)
+6. [M5 clean study](m5-final-report.md) and [protocol](m5-protocol.md)
    describe selection, results, exclusions and measurement limits.
 
 ## Evidence

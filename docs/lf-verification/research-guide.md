@@ -2,6 +2,8 @@
 
 Start with the [consolidated audit](m45-consolidated-report.md). Work from the repository root. Write the results and limitations first and write the abstract last. Treat the M0–M4 reports as records of development. When they conflict with the code or a reproduced result, cite the narrower result and log the discrepancy.
 
+Read the [translator algorithm and code map](../../tools/reverse/README.md) for the full pipeline and proof-file guide.
+
 ## The question
 
 Can we turn a closed LF model into a prioritized actor model, and check for each bounded instance whether the two systems allow the same published observations? Why bother if native execution is faster? Native execution shows one run. The validator attempts to account for every represented scheduling choice, detect extra or missing observations and transfer a selected invariant. Its cost and limited coverage are part of the result. The source checker also explores the LF graph, so demonstrate the additional benefit of RMC before claiming that it makes verification cheaper.
