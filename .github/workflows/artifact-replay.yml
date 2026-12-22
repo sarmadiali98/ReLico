@@ -51,7 +51,7 @@ jobs:
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          image="ghcr.io/${GITHUB_REPOSITORY,,}-artifact"
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/lf-verification"
           echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker tag relico-artifact:ci "$image:$GITHUB_SHA"
           docker push "$image:$GITHUB_SHA"

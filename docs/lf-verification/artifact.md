@@ -22,10 +22,10 @@ The replay checks the archived study's verification bundles and retained observa
 After a successful main-branch replay, the workflow publishes the validated image to GitHub Container Registry using the full commit SHA as its tag. If the package is public or your account has access, replace `COMMIT_SHA` with the revision shown in the workflow run.
 
 ~~~bash
-docker pull --platform linux/amd64 ghcr.io/sarmadiali98/relico-artifact:COMMIT_SHA
+docker pull --platform linux/amd64 ghcr.io/sarmadiali98/relico/lf-verification:COMMIT_SHA
 mkdir -p replay-results
 docker run --rm --platform linux/amd64 --network none --cpus=2 --memory=8g \
-  -v "$PWD/replay-results:/results" ghcr.io/sarmadiali98/relico-artifact:COMMIT_SHA replay
+  -v "$PWD/replay-results:/results" ghcr.io/sarmadiali98/relico/lf-verification:COMMIT_SHA replay
 ~~~
 
 The local build instructions remain available if registry access is unavailable.
