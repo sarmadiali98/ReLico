@@ -17,18 +17,23 @@ docker run --rm --platform linux/amd64 --network none --cpus=2 --memory=8g \
 
 The replay checks the archived study's verification bundles and retained observations, regenerates the tables and figures, and compares them with the archived analysis. It exits nonzero on a mismatch. Inspect `replay-results/build.log`, `replay-results/replay.log`, and `replay-results/analysis/`. This checks retained evidence; it does not rerun the original timed experiments. The GitHub Actions **Artifact replay** workflow runs the same offline replay on pushes to main, relevant pull requests and manual dispatches. Its artifact contains replay logs, tool versions, the image ID, generated analysis and the positive and negative demonstration bundles.
 
-## Use the published image
+## Use the CI-built image
 
-After a successful main-branch replay, the workflow publishes the validated image to GitHub Container Registry using the full commit SHA as its tag. If the package is public or your account has access, replace `COMMIT_SHA` with the revision shown in the workflow run.
+Successful main-branch runs upload the tested image as the `artifact-image`
+Actions artifact. Download it from the workflow run, extract the downloaded
+archive and load the image. GitHub requires sign-in for Actions downloads and
+retains artifacts for a limited period. The Dockerfile remains available for
+rebuilding after expiration.
 
 ~~~bash
-docker pull --platform linux/amd64 ghcr.io/sarmadiali98/relico/lf-verification:COMMIT_SHA
+gh run download RUN_ID --repo sarmadiali98/ReLico --name artifact-image --dir image-download
+docker load < image-download/relico-artifact.tar.gz
+docker tag relico-artifact:ci relico-artifact
 mkdir -p replay-results
 docker run --rm --platform linux/amd64 --network none --cpus=2 --memory=8g \
-  -v "$PWD/replay-results:/results" ghcr.io/sarmadiali98/relico/lf-verification:COMMIT_SHA replay
+  -v "$PWD/replay-results:/results" relico-artifact replay
 ~~~
 
-The local build instructions remain available if registry access is unavailable.
 For a clean tracked export and a complete offline study rerun, use
 `evaluation/m5/run-container.sh /absolute/path/to/new-results` from a clean
 committed checkout. The runner records the revision, source archive hash and

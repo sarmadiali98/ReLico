@@ -25,7 +25,7 @@ The archived working study and its analysis are in
 [`m45-data/`](m45-data/). The replay command checks the retained bundles and
 regenerates the analysis. The GitHub Actions Artifact replay workflow also
 runs fresh positive and negative verification examples. Successful main-branch
-runs publish a revision-tagged container image to GitHub Container Registry.
+runs upload the tested Docker image as an Actions artifact.
 
 The [remaining roadmap](remaining-roadmap.md) and
 [historical plan](historical-plan.md) preserve development context. Use the
